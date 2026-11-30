@@ -10,7 +10,7 @@ Originally written for a kinematics research project
 ([velocity-curvature-power-law-simulation](https://github.com/dagmarfraser/velocity-curvature-power-law-simulation)),
 then generalised into this standalone, dependency-light package.
 
-**Status:** v1.0.0 (2026-07-02).
+**Status:** v1.0.1 (2026-07-27).
 
 ---
 

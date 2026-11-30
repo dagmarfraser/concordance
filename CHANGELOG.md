@@ -31,7 +31,7 @@
   values (it shares the old interval). Check scripts and outputs are in
   `validation/`.
 
-## Unreleased
+## v1.0.1 -- 2026-07-27
 
 - **Fixed:** `tests/testLinCCC.m` had a hardcoded personal absolute path
   (`LegacyFunctionsDir`, pointing at a specific machine's Dropbox
@@ -47,6 +47,14 @@
   test now genuinely runs and has been confirmed passing (10/10, bit-
   identical match to `linCCC_v001.m` across all 11 output fields) for
   the first time since extraction.
+- **Docs converted to plain-text Live Code (`.m`) format.** `doc/GettingStarted`,
+  `doc/WhyValidatedAgainstR`, and `examples/AgreementAnalysisWorkedExample`
+  moved from binary `.mlx` to the R2025a+ plain-text Live Code (`.m`)
+  format, for real git diffability. No change to `linCCC.m` itself or
+  its behaviour -- documentation format only. `MinimumMatlabRelease`
+  bumped to `R2025a` accordingly (this format did not exist before).
+  Old `.mlx` originals removed; `.m` versions are now the only shipped
+  docs.
 
 ## v1.0.0 -- 2026-07-02
 
