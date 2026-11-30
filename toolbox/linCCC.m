@@ -102,7 +102,7 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %
 % Toolbox: concordance
 % Extracted from: src/functions/linCCC_v001.m (point estimates unchanged;
-% the interval, input checks and R comparison differ from v1.0.2)
+% the interval, input checks and R comparison differ from v1.1.0)
 % (PowerLawSimulationPreReg, session 52)
 
 arguments

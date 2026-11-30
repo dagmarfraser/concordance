@@ -2,7 +2,7 @@
 
 `concordance` follows semantic versioning.
 
-## v1.0.2 -- 2026-11-30 (not yet released)
+## v1.1.0 -- 2026-11-30 (not yet released)
 
 - **Fixed: the confidence interval of `linCCC` was wrong in v1.0.0 and
   v1.0.1.** The variance of the Z-transformed CCC was mis-transcribed
@@ -24,7 +24,9 @@
   (`linCCC:CompareRUntestedWindows`) and attempts the call.
 - **Added:** warning `linCCC:SmallSample` below 20 pairs (Lin 1989).
 - Documentation states what is validated and that intervals up to v1.0.1 were
-  wrong.
+  wrong. README rewritten.
+- Numbered 1.1.0, not a patch: intervals, input handling and warnings all
+  change.
 - **Tests:** bounds checked against stored DescTools values (no R needed) and
   live R; seeded coverage simulation; symmetry, closed forms, decomposition,
   degenerate inputs. The comparison with `linCCC_v001` is limited to point

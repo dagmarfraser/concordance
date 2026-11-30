@@ -49,7 +49,7 @@ else
     fprintf("R comparison unavailable: %s\n", resultChecked.rInfo.message);
 end
 %%
-%[text] See `doc/WhyValidatedAgainstR.m` for the full validation story behind this feature -- 7 test cases, including a canonical published dataset, all matching R to within the stated tolerance.
+%[text] See `doc/WhyValidatedAgainstR.m` for the full validation story behind this feature -- point values on 7 cases, including a canonical published dataset, and the confidence interval, which versions up to v1.0.1 got wrong.
 %[text] ## Where to go next
 %[text] - `doc/WhyValidatedAgainstR.m` -- the R cross-validation story
 %[text] - `examples/AgreementAnalysisWorkedExample.m` -- a full method- comparison worked example

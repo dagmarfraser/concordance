@@ -1,0 +1,85 @@
+Running testLinCCC
+
+================================================================================
+testLinCCC/testMatchesSourceForSameData was filtered.
+    Test Diagnostic: linCCC_v001 not on path; skipping source-equivalence test.
+================================================================================
+.....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
+variance (Lin 1989: on target from n = 20, may underestimate at n = 10); treat
+it as approximate.] 
+[> In linCCC (line 141)
+In testLinCCC/testNaNPairwiseDeletion (line 84)]
+..Rscript (R) version 4.6.0 (2026-04-24)
+.Rscript (R) version 4.6.0 (2026-04-24)
+.Rscript (R) version 4.6.0 (2026-04-24)
+. zsh:1: command not found: Rscript
+[Warning: CompareR: Rscript not found (PATH or CONCORDANCE_RSCRIPT). Install R
+from https://www.r-project.org Returning rInfo.available=false.] 
+[> In linCCC>unavailable (line 296)
+In linCCC>linCCCCompareR (line 253)
+In linCCC (line 213)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 155)]
+.......... 
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = 0.9536 [0.9031, 0.9781]
+Precision (r)  = 0.9770
+Accuracy (Cb)  = 0.9761
+Location shift = -0.1520
+Scale shift    = 0.8516
+N              = 20
+
+Interpretation (McBride 2005):
+  Substantial agreement
+......Rscript (R) version 4.6.0 (2026-04-24)
+.... .....
+Done testLinCCC
+__________
+
+Running testToolboxSelfContained
+.
+Done testToolboxSelfContained
+__________
+
+Failure Summary:
+
+     Name                                     Failed  Incomplete  Reason(s)
+    ======================================================================================
+     testLinCCC/testMatchesSourceForSameData              X       Filtered by assumption.
+SUITE pass 35 fail 0 incomplete 1 of 36 (legacy dir: '')
+  incomplete testLinCCC/testMatchesSourceForSameData
+  pass       testLinCCC/testPEFRCanonicalDataset
+  pass       testLinCCC/testAlphaOutOfRangeErrors
+  pass       testLinCCC/testUnequalLengthErrorsWithClearMessage
+  pass       testLinCCC/testInsufficientDataErrors
+  pass       testLinCCC/testNaNPairwiseDeletion
+  pass       testLinCCC/testDefaultRInfoWhenNotRequested
+  pass       testLinCCC/testCompareRSuccessPathWhenAvailable
+  pass       testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha
+  pass       testLinCCC/testCompareRPEFRAgreesWithinValidatedThreshold
+  pass       testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable
+  pass       testLinCCC/testIntervalAndDecompositionMatchStoredDescTools
+  pass       testLinCCC/testIntervalCoverageBySimulation
+  pass       testLinCCC/testSymmetry
+  pass       testLinCCC/testIdenticalVectorsGiveOneAndNoInterval
+  pass       testLinCCC/testClosedFormsAndDecomposition
+  pass       testLinCCC/testZeroCorrelationGivesFiniteInterval
+  pass       testLinCCC/testConstantInputErrors
+  pass       testLinCCC/testInfiniteInputErrors
+  pass       testLinCCC/testSmallSampleWarnsBelowTwenty
+  pass       testLinCCC/testNoSmallSampleWarningAtTwenty
+  pass       testLinCCC/testSmallSampleCountsPairsAfterNaNRemoval
+  pass       testLinCCC/testBadRscriptPathIsReported
+  pass       testLinCCC/testFailingRCallIsNotReportedAvailable
+  pass       testLinCCC/testRSucceedingWithoutOutputIsNotAvailable
+  pass       testLinCCC/testMissingDescToolsIsReported
+  pass       testLinCCC/testCompareRWithUndefinedIntervalStaysNumeric
+  pass       testLinCCC/testUnixCommandQuoting
+  pass       testLinCCC/testWindowsCommandQuoting
+  pass       testLinCCC/testUnixCommandRunsWithSpacesAndApostrophe
+  pass       testLinCCC/testRScriptTextUsesForwardSlashes
+  pass       testLinCCC/testNonFiniteRResultIsNotAvailable
+  pass       testLinCCC/testFindRscriptSplitsWindowsStylePath
+  pass       testLinCCC/testUntestedWindowsWarning
+  pass       testLinCCC/testFindRscriptOnUnixSplitsPathAndHonoursOverride
+  pass       testToolboxSelfContained/testCoreFunctionWorksWithOnlyToolboxOnPath
