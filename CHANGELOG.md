@@ -2,7 +2,38 @@
 
 `concordance` follows semantic versioning.
 
-## Unreleased
+## v1.1.0 -- 2026-11-30
+
+- **Fixed: the confidence interval of `linCCC` was wrong in v1.0.0 and
+  v1.0.1.** The variance of the Z-transformed CCC was mis-transcribed
+  (missing divisors, one wrong sign, a stray `+ 2`), so intervals were far
+  too wide: in simulation a nominal 95% interval covered 99.6 to 100%. It now
+  follows Lin (1989) eq. 2 with the coefficients used by R `DescTools::CCC`.
+  `LowerCI`, `UpperCI` and `seZ` change; recompute any reported interval.
+  **Point estimates (`ccc`, `r`, `Cb`, `u`, `v`) are unchanged.**
+- **Changed:** constant input now errors (`linCCC:ConstantInput`) and `Inf`
+  now errors (`linCCC:NonFiniteInput`); previously both returned misleading
+  output without a warning. The interval is `NaN` at |CCC| = 1.
+- `CompareR` also returns R's bounds (`rInfo.LowerCI`, `rInfo.UpperCI`).
+- **Fixed:** `rInfo.available` could be true after a failed R call. Every
+  failure now warns (`linCCC:NoR`, `linCCC:NoDescTools`, `linCCC:RFailed`) and
+  returns `available = false`.
+- **Changed:** `CompareR` finds Rscript from `CONCORDANCE_RSCRIPT` or PATH,
+  quotes paths for each platform and uses unique temporary files.
+  **`CompareR` is untested on Windows**; there it now warns
+  (`linCCC:CompareRUntestedWindows`) and attempts the call.
+- **Added:** warning `linCCC:SmallSample` below 20 pairs (Lin 1989).
+- Documentation states what is validated and that intervals up to v1.0.1 were
+  wrong. README rewritten.
+- Numbered 1.1.0, not a patch: intervals, input handling and warnings all
+  change.
+- **Tests:** bounds checked against stored DescTools values (no R needed) and
+  live R; seeded coverage simulation; symmetry, closed forms, decomposition,
+  degenerate inputs. The comparison with `linCCC_v001` is limited to point
+  values (it shares the old interval). Check scripts and outputs are in
+  `validation/`.
+
+## v1.0.1 -- 2026-07-27
 
 - **Fixed:** `tests/testLinCCC.m` had a hardcoded personal absolute path
   (`LegacyFunctionsDir`, pointing at a specific machine's Dropbox
@@ -18,6 +49,14 @@
   test now genuinely runs and has been confirmed passing (10/10, bit-
   identical match to `linCCC_v001.m` across all 11 output fields) for
   the first time since extraction.
+- **Docs converted to plain-text Live Code (`.m`) format.** `doc/GettingStarted`,
+  `doc/WhyValidatedAgainstR`, and `examples/AgreementAnalysisWorkedExample`
+  moved from binary `.mlx` to the R2025a+ plain-text Live Code (`.m`)
+  format, for real git diffability. No change to `linCCC.m` itself or
+  its behaviour -- documentation format only. `MinimumMatlabRelease`
+  bumped to `R2025a` accordingly (this format did not exist before).
+  Old `.mlx` originals removed; `.m` versions are now the only shipped
+  docs.
 
 ## v1.0.0 -- 2026-07-02
 

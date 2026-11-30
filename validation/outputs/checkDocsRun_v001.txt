@@ -1,0 +1,70 @@
+CCC = 0.9708
+        ccc: 0.9708
+          r: 0.9715
+         Cb: 0.9993
+    LowerCI: 0.9400
+    UpperCI: 0.9859
+          n: 30
+          u: 0.0288
+          v: 0.9783
+          Z: 2.1064
+        seZ: 0.1881
+      alpha: 0.0500
+      rInfo: [1×1 struct]
+
+
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = 0.9708 [0.9400, 0.9859]
+Precision (r)  = 0.9715
+Accuracy (Cb)  = 0.9993
+Location shift = 0.0288
+Scale shift    = 0.9783
+N              = 30
+
+Interpretation (McBride 2005):
+  Substantial agreement
+Pearson r = 1.0000 (looks great)
+CCC       = 0.1344 (correctly flags the disagreement)
+Cb        = 0.1344 (the accuracy penalty driving that gap)
+MATLAB: 0.9708, R: 0.9708, gap: 0.000000
+DOC OK toolbox/doc/GettingStarted.m (last warning: '' )
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance (Lin 1989: on target from n = 20, may underestimate at n = 10); treat
+it as approximate.] 
+[> In linCCC (line 141)
+In WhyValidatedAgainstR (line 48)
+In run (line 100)
+In checkDocsRun_v001>runOne_local (line 15)
+In checkDocsRun_v001 (line 8)] 
+                Case                MATLAB_ccc     R_ccc         gap    
+    ____________________________    __________    ________    __________
+
+    "Near-perfect agreement"                1            1    3.3307e-16
+    "Location shift (+5)"             0.89418      0.89418             0
+    "Scale shift (x1.2)"              0.36983      0.36983    2.0539e-15
+    "Moderate agreement"              0.91113      0.91113    1.6653e-15
+    "No agreement (independent)"     -0.09793     -0.09793    3.8858e-16
+    "Larger sample (n=200)"           0.97873      0.97873    5.5511e-16
+    "Bland-Altman (1986) PEFR"        0.94274      0.94274    3.3307e-16
+
+Max gap across all 7 cases: 0.000000 (criterion: < 0.001)
+All cases pass: 1
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance (Lin 1989: on target from n = 20, may underestimate at n = 10); treat
+it as approximate.] 
+[> In linCCC (line 141)
+In WhyValidatedAgainstR (line 62)
+In run (line 100)
+In checkDocsRun_v001>runOne_local (line 15)
+In checkDocsRun_v001 (line 8)] 
+linCCC    [0.850492, 0.978726]
+DescTools [0.850492, 0.978726]
+DOC OK toolbox/doc/WhyValidatedAgainstR.m (last warning: 'linCCC:SmallSample' Only 17 pairs. The confidence interval rests on a large-sample variance (Lin 1989: on target from n = 20, may underestimate at n = 10); treat it as approximate.)
+Scenario 1 (good agreement): CCC=0.987 [0.975, 0.993], r=0.987, Cb=1.000
+Scenario 2 (systematic bias): CCC=0.902 [0.849, 0.938], r=0.990, Cb=0.912, u=-0.437
+Scenario 3 (proportional bias): CCC=0.902 [0.852, 0.935], r=0.990, Cb=0.910, v=0.780
+
+Example reportable sentence:
+"Agreement between Device A and Device B was moderate agreement (CCC = 0.902, 95% CI [0.849, 0.938], n = 40)."
+DOC OK toolbox/examples/AgreementAnalysisWorkedExample.m (last warning: '' )

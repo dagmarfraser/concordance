@@ -1,30 +1,36 @@
 # concordance
 
 A small, standalone MATLAB toolbox for Lin's Concordance Correlation
-Coefficient (CCC): a measure of agreement between two continuous
-variables, distinct from (and stricter than) Pearson correlation -- two
-variables can correlate perfectly while disagreeing completely, and CCC
-catches that where Pearson's r doesn't.
+Coefficient (CCC). The CCC measures agreement between two continuous
+variables: how close paired values fall to the 45-degree identity line. It is
+stricter than Pearson correlation. Two variables can correlate perfectly while
+disagreeing completely, and the CCC catches that. The toolbox has one public
+function, `linCCC`, which returns the CCC, a confidence interval, and a split
+into precision (Pearson r) and accuracy (bias correction factor Cb).
 
 Originally written for a kinematics research project
 ([velocity-curvature-power-law-simulation](https://github.com/dagmarfraser/velocity-curvature-power-law-simulation)),
-then generalised into this standalone, dependency-light package.
+then generalised into this standalone, dependency-light package. Also on
+[MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/184267).
 
-**Status:** v1.0.0 (2026-07-02).
+**Status:** v1.1.0 (2026-11-30).
 
 ---
 
-## What's in it
+## Correction in 1.1.0: confidence intervals
 
-One function: `linCCC.m` -- computes CCC, its confidence interval, and a
-precision/accuracy decomposition (Pearson r and bias correction Cb).
-Optionally cross-validates against R's `DescTools::CCC()` for an
-independent second opinion, via `CompareR=true`.
+> **Versions up to 1.0.1 returned wrong confidence intervals. They were far too
+> wide.** In simulation a nominal 95% interval covered the true value 99.6 to
+> 100% of the time.
+>
+> - **Affected:** `LowerCI`, `UpperCI` and `seZ`.
+> - **Not affected:** `ccc`, `r`, `Cb`, `u` and `v`.
+> - **Who should rerun:** anyone who reported an interval or standard error
+>   from an earlier version, or made a decision from one (for example a
+>   threshold on the lower bound).
 
-No optional-toolbox dependencies for the core computation. `CompareR`
-needs R (with the DescTools package) installed and degrades visibly, not
-silently, when it isn't: a warning and a clearly-flagged unavailable
-result, never an error and never a silent skip.
+For example, on the Bland-Altman peak flow data (n = 17) the old 95% interval
+was [0.718, 0.989]. The correct one is [0.850, 0.979].
 
 ## Installation
 
@@ -32,42 +38,100 @@ result, never an error and never a silent skip.
 addpath('/path/to/concordance/toolbox');
 ```
 
-## Quick example
+Needs MATLAB and the Statistics and Machine Learning Toolbox (`norminv`).
+The declared minimum release is R2025a. This version was tested on R2026a
+(macOS).
+
+## Quick start
 
 ```matlab
+rng(1);
 methodA = randn(30, 1) * 10 + 100;
 methodB = methodA + randn(30, 1) * 3;
 
 result = linCCC(methodA, methodB);
-fprintf('CCC = %.4f\n', result.ccc);
+fprintf('CCC = %.4f, 95%% CI [%.4f, %.4f]\n', ...
+    result.ccc, result.LowerCI, result.UpperCI);
+% CCC = 0.9708, 95% CI [0.9400, 0.9859]
 
-% Or with no output argument, for a printed interpretation:
-linCCC(methodA, methodB);
+linCCC(methodA, methodB, 0.01)   % 99% interval
+
+linCCC(methodA, methodB);        % no output: prints a summary
 ```
 
-See `doc/GettingStarted.m` for a full tour, and
-`examples/AgreementAnalysisWorkedExample.m` for a realistic
-method-comparison scenario distinguishing good agreement from systematic
-bias and proportional (scale) bias.
+See `toolbox/doc/GettingStarted.m` for a tour, and
+`toolbox/examples/AgreementAnalysisWorkedExample.m` for a method-comparison
+example that separates good agreement from offset and scale bias.
 
-## Why CCC and not just Pearson r
+## Outputs
 
-Pearson r measures whether two variables move together linearly -- it's
-blind to systematic offsets or scale differences. Two measurement methods
-can correlate at r=0.99 while one consistently reads higher than the
-other; Pearson won't flag this, but CCC will, because CCC specifically
-penalises deviation from the 45-degree identity line, not just linear
-association. See `doc/GettingStarted.m` for a worked demonstration of
-exactly this.
+| Field | Meaning |
+|---|---|
+| `ccc` | Concordance correlation coefficient (Lin 1989, 1/n moments) |
+| `LowerCI`, `UpperCI` | Confidence interval, via the Z-transformation |
+| `r` | Pearson correlation (precision) |
+| `Cb` | Bias correction factor (accuracy); `ccc = r * Cb` |
+| `u`, `v` | Location shift and scale shift |
+| `n` | Pairs used, after removing pairs with `NaN` |
+| `Z`, `seZ` | `atanh(ccc)` and its standard error |
+| `alpha` | Significance level used |
+| `rInfo` | R comparison (see below) |
+
+`u` is `(mean(y1) - mean(y2))` scaled, and `v` is `std(y1) / std(y2)`. R's
+`DescTools` defines both the other way round.
+
+The interval uses the large-sample variance of Lin (1989), assuming bivariate
+normal data, with the coefficients used by R's `DescTools::CCC()`. Two
+coefficients differ from the 1989 print; we understand this to be Lin's 2000
+correction. The bounds match `DescTools`.
+
+## Input checks
+
+- `Inf` in either input is an error (`linCCC:NonFiniteInput`).
+- A constant input is an error (`linCCC:ConstantInput`).
+- Unequal lengths, or fewer than 3 pairs, are errors.
+- Fewer than 20 pairs gives a warning (`linCCC:SmallSample`). Treat the
+  interval as approximate.
+- At |CCC| = 1 the interval is `NaN`.
+
+## Optional comparison with R
+
+```matlab
+result = linCCC(methodA, methodB, 0.05, CompareR=true);
+```
+
+This computes the CCC and its interval again with `DescTools::CCC()` and
+returns them in `result.rInfo`. It needs R with the `DescTools` package. Rscript
+is taken from the environment variable `CONCORDANCE_RSCRIPT` if set, otherwise
+from the PATH. If R or the package is missing, or the call fails, `linCCC`
+warns and returns `rInfo.available = false`.
+
+**`CompareR` is untested on Windows.** There it warns
+(`linCCC:CompareRUntestedWindows`) and attempts the call.
 
 ## Validation
 
-Cross-validated against R's `DescTools::CCC()` across 7 test cases
-(|MATLAB - R| < 0.001 for every case), including the canonical
-Bland-Altman (1986) Peak Expiratory Flow Rate dataset -- the same worked
-example used in `DescTools`' and `epiR`'s own documentation. See
-`doc/WhyValidatedAgainstR.m` for the full comparison, reproducible live
-if you have R installed.
+**Tested**
+
+- CCC, interval bounds, Cb and shifts against stored `DescTools` 0.99.60
+  values: the Bland-Altman PEFR data, and cases with location shift, scale
+  shift, negative agreement and several levels. Also against live R when
+  present.
+- Interval coverage by seeded simulation with a known CCC. The nominal 95%
+  interval covered 91.3 to 95.3% for n = 10 to 100, lowest at small n.
+- Closed forms, symmetry, `ccc = r * Cb`, behaviour at |CCC| = 1 and at zero
+  correlation, input checks and R failure paths.
+- Mutation checks: 29 deliberate errors introduced into a copy of the code.
+  The tests caught all of them.
+
+**Not tested**
+
+- Coverage for non-normal data.
+- `CompareR` on Windows.
+- MATLAB releases other than R2026a.
+
+Earlier releases checked the point value only, which is why the interval error
+went unnoticed. The check scripts and their saved output are in `validation/`.
 
 ## Testing
 
@@ -75,37 +139,48 @@ if you have R installed.
 results = runtests('/path/to/concordance/tests');
 ```
 
-10 tests, covering source-equivalence against the original internal
-function, the canonical PEFR dataset, `arguments`-block validation, error
-paths, NaN-pair handling, and both branches of the `CompareR` feature
-(genuinely verified -- both the R-available success path and the
-R-unavailable degraded-mode path were tested directly against real
-environment states, not just inferred from reading the code).
+There are 36 tests. Live R tests need Rscript on the PATH. One comparison with
+the original internal function is skipped unless `CONCORDANCE_LEGACY_DIR` is
+set; it covers point values only and is not validation. Check that all 36 are
+listed: a test file that fails to load is not counted.
 
-## Credits
+## Relation to the intraclass correlation
+
+With observers treated as fixed, the CCC is the absolute-agreement intraclass
+correlation (Carrasco and Jover, 2003). For two sets of n paired values the
+sample estimates are related exactly:
+`ICC(A,1) = CCC / (1 - (1 - CCC) / n)`.
+
+## Why CCC and not just Pearson r
+
+Pearson r measures whether two variables move together linearly. It is blind to
+systematic offsets and scale differences. Two methods can correlate at r = 0.99
+while one consistently reads higher than the other. The CCC penalises that
+departure from the identity line.
+
+## References
 
 - Lin LI-K (1989). A concordance correlation coefficient to evaluate
-  reproducibility. Biometrics 45(1):255-268.
+  reproducibility. Biometrics 45(1):255-268. doi:10.2307/2532051
 - Lin LI-K (2000). A note on the concordance correlation coefficient.
-  Biometrics 56(1):324-325. [Correction to the variance formula]
-- McBride GB (2005). A proposal for strength-of-agreement criteria for
-  Lin's concordance correlation coefficient. NIWA Client Report.
+  Biometrics 56(1):324-325.
+- Carrasco JL, Jover L (2003). Estimating the generalized concordance
+  correlation coefficient through variance components. Biometrics
+  59(4):849-858. doi:10.1111/j.0006-341X.2003.00099.x
+- McBride GB (2005). A proposal for strength-of-agreement criteria for Lin's
+  concordance correlation coefficient. NIWA Client Report.
 - Bland JM, Altman DG (1986). Statistical methods for assessing agreement
-  between two methods of clinical measurement. Lancet 327:307-310.
-  (Source of the canonical PEFR validation dataset.)
-- Signorell A (2025). DescTools: Tools for Descriptive Statistics. R
-  package version 0.99.60. (Reference implementation for `CompareR`;
-  version as verified installed and tested against on this machine,
-  2026-07-20.)
+  between two methods of clinical measurement. Lancet 327:307-310. (Source of
+  the PEFR data.)
+- Signorell A (2025). DescTools: Tools for Descriptive Statistics. R package
+  version 0.99.60.
 
 ## Origin
 
 Extracted and generalised from `linCCC_v001.m`, an internal function of
 [velocity-curvature-power-law-simulation](https://github.com/dagmarfraser/velocity-curvature-power-law-simulation)
-(University of Birmingham, School of Psychology). Each
-extraction/generalisation change is documented in `linCCC.m`'s own
-docstring and in `CHANGELOG.md`. `concordance` has no dependency back on
-that project.
+(University of Birmingham, School of Psychology). Changes are recorded in
+`CHANGELOG.md`. `concordance` has no dependency back on that project.
 
 ## License
 

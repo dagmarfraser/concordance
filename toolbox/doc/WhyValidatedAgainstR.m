@@ -1,5 +1,6 @@
 %[text] # Why `linCCC` Is Validated Against R's `DescTools::CCC()`
 %[text] Lin's Concordance Correlation Coefficient has a well-known formula (Lin, 1989), but the confidence-interval construction and the precision/accuracy decomposition (Cb, u, v) have enough room for subtle implementation differences -- normalisation conventions (N vs N-1), the exact variance-of-Z approximation used for the CI, sign conventions on the location shift -- that independent cross-validation against a trusted reference implementation is worth doing, not just assuming the formula transcription is correct.
+%[text] **Correction (v1.1.0).** Versions up to v1.0.1 returned a wrong confidence interval, far wider than it should have been. The comparison below, which those versions passed, looks at the point value only and could not detect it. The interval is now compared separately (last section). Point values were never affected.
 %[text] `linCCC` was checked against R's `DescTools::CCC()` (Signorell, 2024), a widely-used, actively-maintained R package specifically for descriptive and agreement statistics, across 7 test cases spanning near-perfect agreement through independence, plus one canonical published dataset. This document shows that comparison and lets you reproduce it yourself if you have R installed.
 %[text] ## Validation criterion
 %[text] `abs(MATLAB_ccc - R_ccc) < 0.001` for every test case. This is a tight tolerance -- tight enough that agreement within it rules out anything but genuine numerical noise as the source of any residual difference.
@@ -54,15 +55,22 @@ disp(comparisonTable)
 fprintf("Max gap across all 7 cases: %.6f (criterion: < 0.001)\n", max(gap));
 fprintf("All cases pass: %d\n", all(gap < 0.001));
 %%
-%[text] If R and the DescTools package are installed on your machine, the table above was computed live, right here, via `linCCC`'s own `CompareR` option -- not from a static historical record. If R isn't available, `CompareR` degrades visibly (a warning, not a silent skip or an error) and the table above would show NaN in the `R_ccc` and `gap` columns instead.
+%[text] If R and the DescTools package are installed on your machine, the table above was computed live, right here, via `linCCC`'s own `CompareR` option -- not from a static historical record. If R isn't available, or the call fails, `CompareR` warns and the table above shows NaN in the `R_ccc` and `gap` columns instead.
+%%
+%[text] ## The confidence interval
+%[text] A matching point value says nothing about the interval, so the bounds are compared in their own right, here on the PEFR data. The test suite also compares them with stored DescTools values for cases with location and scale shifts and several levels, so R is not needed to catch a change.
+res = linCCC(y1, y2, 0.05, CompareR=true);
+fprintf("linCCC    [%.6f, %.6f]\n", res.LowerCI, res.UpperCI);
+fprintf("DescTools [%.6f, %.6f]\n", res.rInfo.LowerCI, res.rInfo.UpperCI);
+%[text] Agreement with another program is not proof of correctness. The suite therefore also simulates data with a known CCC and checks that the nominal 95% interval covers it about 95% of the time. In the fuller simulation in `validation/` coverage was 91.3 to 95.3% for n = 10 to 100, lowest at small n, for bivariate normal data. Non-normal data were not tested. `linCCC` warns below 20 pairs. `validation/` also holds a mutation check: deliberate errors introduced into a copy of the code, which the tests must catch.
 %[text] ## What this means for using this toolbox
-%[text] - Trust `linCCC`'s core computation on its own -- it's validated, and  `CompareR` doesn't need to be true every time you use it.
+%[text] - `CompareR` doesn't need to be true every time you use it: the stored references in the tests cover the point value and the interval.
 %[text] - `CompareR=true` gives you a live second opinion for any specific dataset you're worried about, at the cost of an R + DescTools dependency and the shell-out overhead of calling R.
 %[text] - The Bland-Altman PEFR case is worth knowing by name: if you ever want to sanity-check a **different** CCC implementation (not this one), that dataset and its expected CCC value (~0.9427) is a portable, citable check anyone can run against any implementation. \
 %[text] ## Cross-references
-%[text] - `linCCC.m` docstring -- states this same validation criterion
+%[text] - `linCCC.m` docstring -- states what is validated
 %[text] - Lin LI-K (1989). A concordance correlation coefficient to evaluate reproducibility. Biometrics 45(1):255-268.
-%[text] - Signorell A (2024). DescTools: Tools for Descriptive Statistics. R package version 0.99.54.
+%[text] - Signorell A (2025). DescTools: Tools for Descriptive Statistics. R package version 0.99.60.
 %[text] - Bland JM, Altman DG (1986). Statistical methods for assessing agreement between two methods of clinical measurement. Lancet 327:307-310. \
 
 %[appendix]{"version":"1.0"}
