@@ -1,12 +1,18 @@
-# Validation checks (v001, 2026-11-30)
+# Validation checks (2026-11-30)
 
-Run from the repository root; saved results are in `outputs/` (local paths replaced by `<repo>`, `<legacy>`).
+Run from the repository root; saved results are in `outputs/` (local paths replaced by `<repo>`, `<legacy>`, `<home>`).
 
 | Script | Command | Output |
 |---|---|---|
+| `runSuite_v001.m` | `matlab -batch "cd validation; runSuite_v001"` | `suite_v002.txt`, `suite_v002_legacy.txt` (CONCORDANCE_LEGACY_DIR set) |
+| `mutationCheck_v002.m` | `mutationCheck_v002()` | `mutationCheck_v002.txt` |
+| `coverageCheck_v002.m` | `coverageCheck_v002()` | `coverageCheck_v002_worktree.txt` |
+| `checkDocsRun_v001.m` | `checkDocsRun_v001()` | `checkDocsRun_v001.txt` |
 | `descToolsReference_v001.R` | `Rscript validation/descToolsReference_v001.R` | `descToolsReference_v001.txt` |
-| `runSuite_v001.m` | `matlab -batch "cd validation; runSuite_v001"` | `suiteAfterFix_v001.txt`, `suiteAfterFix_legacy_v001.txt` (CONCORDANCE_LEGACY_DIR set) |
-| `coverageCheck_v001.m` | `coverageCheck_v001("ce2f616")`, `coverageCheck_v001()` | `coverageCheck_v001_<ref>.txt` |
-| `mutationCheck_v001.m` | `mutationCheck_v001("ce2f616")`, `mutationCheck_v001()` | `mutationCheck_v001_<ref>.txt` |
 
-`testsAgainstUnfixed_v001.txt` is the new `tests/testLinCCC.m` run against the unfixed `toolbox/linCCC.m` of ce2f616 (7 failures).
+Record of the interval defect (code at ce2f616): `coverageCheck_v001("ce2f616")`, `mutationCheck_v001("ce2f616")`,
+with outputs `*_ce2f616.txt`. `*_v001_worktree.txt` and `suiteAfterFix*` are the first fix (18b8624);
+`mutationCheck_v001()` no longer runs on current code, use v002. `testsAgainstUnfixed_v00N.txt` are new tests run
+before the matching code change.
+
+A test file that fails to load makes `runtests` report only the remaining files: check the test count (36).

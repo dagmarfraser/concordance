@@ -15,6 +15,16 @@
   now errors (`linCCC:NonFiniteInput`); previously both returned misleading
   output without a warning. The interval is `NaN` at |CCC| = 1.
 - `CompareR` also returns R's bounds (`rInfo.LowerCI`, `rInfo.UpperCI`).
+- **Fixed:** `rInfo.available` could be true after a failed R call. Every
+  failure now warns (`linCCC:NoR`, `linCCC:NoDescTools`, `linCCC:RFailed`) and
+  returns `available = false`.
+- **Changed:** `CompareR` finds Rscript from `CONCORDANCE_RSCRIPT` or PATH,
+  quotes paths for each platform and uses unique temporary files.
+  **`CompareR` is untested on Windows**; there it now warns
+  (`linCCC:CompareRUntestedWindows`) and attempts the call.
+- **Added:** warning `linCCC:SmallSample` below 20 pairs (Lin 1989).
+- Documentation states what is validated and that intervals up to v1.0.1 were
+  wrong.
 - **Tests:** bounds checked against stored DescTools values (no R needed) and
   live R; seeded coverage simulation; symmetry, closed forms, decomposition,
   degenerate inputs. The comparison with `linCCC_v001` is limited to point

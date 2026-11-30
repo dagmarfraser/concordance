@@ -21,10 +21,20 @@ precision/accuracy decomposition (Pearson r and bias correction Cb).
 Optionally cross-validates against R's `DescTools::CCC()` for an
 independent second opinion, via `CompareR=true`.
 
-No optional-toolbox dependencies for the core computation. `CompareR`
-needs R (with the DescTools package) installed and degrades visibly, not
-silently, when it isn't: a warning and a clearly-flagged unavailable
-result, never an error and never a silent skip.
+The core computation needs no R; the confidence interval uses `norminv`
+(Statistics and Machine Learning Toolbox). `CompareR` needs R with the
+DescTools package. If either is missing, or the R call fails, it warns and
+returns `rInfo.available = false`; it never errors and never skips silently.
+Set the environment variable `CONCORDANCE_RSCRIPT` to point at a particular
+Rscript. **`CompareR` is untested on Windows:** there it warns
+(`linCCC:CompareRUntestedWindows`) and attempts the call.
+
+`linCCC` errors on constant or `Inf` input, and warns
+(`linCCC:SmallSample`) below 20 pairs, where the interval is approximate.
+
+**Correction:** versions up to v1.0.1 returned a wrong confidence interval,
+far too wide. Recompute any interval obtained from them. Point values (CCC,
+r, Cb) were not affected.
 
 ## Installation
 
@@ -62,12 +72,22 @@ exactly this.
 
 ## Validation
 
-Cross-validated against R's `DescTools::CCC()` across 7 test cases
-(|MATLAB - R| < 0.001 for every case), including the canonical
-Bland-Altman (1986) Peak Expiratory Flow Rate dataset -- the same worked
-example used in `DescTools`' and `epiR`'s own documentation. See
-`doc/WhyValidatedAgainstR.m` for the full comparison, reproducible live
-if you have R installed.
+What is checked, and against what:
+
+- **CCC, confidence bounds, Cb and shifts** against stored R
+  `DescTools::CCC()` 0.99.60 values (Bland-Altman PEFR data and cases with
+  location shift, scale shift, negative agreement and several levels), and
+  against live R when present.
+- **Interval coverage** by seeded simulation with a known CCC: the nominal 95%
+  interval covered 91.3 to 95.3% for n = 10 to 100, lowest at small n,
+  bivariate normal data only.
+- **Mathematical properties:** closed forms, symmetry, `ccc = r * Cb`,
+  behaviour at |CCC| = 1 and zero correlation.
+- **Mutation checks:** deliberate errors in a copy of the code must be caught
+  by the tests.
+
+The scripts and their saved output are in `validation/`. Comparison with the
+original internal function covers point values only and is not validation.
 
 ## Testing
 
@@ -75,12 +95,9 @@ if you have R installed.
 results = runtests('/path/to/concordance/tests');
 ```
 
-10 tests, covering source-equivalence against the original internal
-function, the canonical PEFR dataset, `arguments`-block validation, error
-paths, NaN-pair handling, and both branches of the `CompareR` feature
-(genuinely verified -- both the R-available success path and the
-R-unavailable degraded-mode path were tested directly against real
-environment states, not just inferred from reading the code).
+Live R tests are skipped when Rscript is unavailable, and the legacy
+comparison is skipped unless `CONCORDANCE_LEGACY_DIR` is set; the stored
+references run everywhere.
 
 ## Credits
 
