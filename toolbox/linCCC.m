@@ -41,10 +41,16 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %         .available - logical, whether R + DescTools were found
 %         .ccc       - R's computed CCC (NaN if unavailable)
 %         .gap       - abs(cccResults.ccc - rInfo.ccc) (NaN if unavailable)
+%         .LowerCI, .UpperCI - R's confidence bounds (NaN if unavailable)
 %         .message   - string, empty on success; explains why
 %                      available=false otherwise
 %         When CompareR=false (default), rInfo has available=false and
 %         message="CompareR not requested".
+%
+% ERRORS:
+%   linCCC:UnequalLength, linCCC:InsufficientData (fewer than 3 pairs after
+%   NaN removal), linCCC:NonFiniteInput (Inf), linCCC:ConstantInput.
+%   At |CCC| = 1 the interval is NaN.
 %
 % INTERPRETATION (McBride, 2005):
 %   CCC > 0.99   : Almost perfect agreement
@@ -76,6 +82,11 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   Rate dataset -- the same worked example used in DescTools' and
 %   epiR's own documentation. See doc/WhyValidatedAgainstR.mlx for the
 %   full comparison.
+%
+%   The 7-case comparison above checked the point value only. Releases up to
+%   v1.0.1 returned a wrong (far too wide) confidence interval; from v1.0.2
+%   the tests check the bounds against stored DescTools values and the
+%   coverage by simulation.
 %
 % REFERENCES:
 %   Lin LI-K (1989). A concordance correlation coefficient to evaluate
@@ -119,6 +130,16 @@ if n < 3
     error("linCCC:InsufficientData", "Need at least 3 valid pairs, got %d.", n);
 end
 
+if any(isinf(y1)) || any(isinf(y2))
+    error("linCCC:NonFiniteInput", ...
+        "y1 and y2 must not contain Inf (NaN pairs are removed; Inf is not).");
+end
+
+if all(y1 == y1(1)) || all(y2 == y2(1))
+    error("linCCC:ConstantInput", ...
+        "y1 and y2 must each vary: Pearson r and the interval are undefined for a constant input.");
+end
+
 %% Compute sample statistics
 mu1 = mean(y1);
 mu2 = mean(y2);
@@ -139,33 +160,31 @@ ccc = numerator / denominator;
 %% Decomposition into precision (r) and accuracy (Cb)
 r = sigma12 / (sigma1 * sigma2);
 
-if sigma1 > 0 && sigma2 > 0
-    u = (mu1 - mu2) / sqrt(sigma1 * sigma2);
-    v = sigma1 / sigma2;
-else
-    u = 0;
-    v = 1;
-end
+u = (mu1 - mu2) / sqrt(sigma1 * sigma2);
+v = sigma1 / sigma2;
 
 Cb = 2 / (v + 1 / v + u^2);
 
-%% Confidence interval via Z-transformation (Lin 1989 Appendix, Lin 2000 correction)
+%% Confidence interval via Z-transformation
+% Large-sample variance of Z = atanh(ccc) under bivariate normality (Lin
+% 1989, eq. 2), with the coefficients of the u^2 and u^4 terms as in R
+% DescTools::CCC (2 and 1/2, where the 1989 print has 4 and 2; understood to
+% be Lin's 2000 correction). Written with Cb = ccc / r, so that ccc^2/r^2 =
+% Cb^2 and nothing is divided by r (finite at r = 0).
 if abs(ccc) < 1
     Z = atanh(ccc);
 else
     Z = sign(ccc) * Inf;
 end
 
-if abs(r) > eps && n > 2
-    r2 = r^2;
-    ccc2 = ccc^2;
-    term1 = (1 - r2) * ccc2 / (1 - ccc2);
-    term2 = 4 * ccc^3 * (1 - ccc) * u^2 / r;
-    term3 = ccc^4 * u^4 / (2 * r2);
-    varZ = (1 / (n - 2)) * (term1 + term2 + term3 + 2);
+if 1 - abs(ccc) > 1e-12
+    q = 1 - ccc^2;
+    varZ = (1 / (n - 2)) * ( (1 - r^2) * Cb^2 / q ...
+        + 2 * ccc^2 * Cb * (1 - ccc) * u^2 / q^2 ...
+        - ccc^2 * Cb^2 * u^4 / (2 * q^2) );
     seZ = sqrt(varZ);
 else
-    seZ = NaN;
+    seZ = NaN;   % no asymptotic interval at |ccc| = 1
 end
 
 zCrit = norminv(1 - alpha / 2);
@@ -191,7 +210,7 @@ if options.CompareR
     cccResults.rInfo = linCCCCompareR(y1, y2, alpha, ccc);
 else
     cccResults.rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
-        "message", "CompareR not requested");
+        "LowerCI", NaN, "UpperCI", NaN, "message", "CompareR not requested");
 end
 
 %% Display if no output requested
@@ -233,7 +252,7 @@ if isempty(which_rscript())
         "path. Returning rInfo.available=false. Install R from " + ...
         "https://www.r-project.org to enable this comparison.");
     rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
-        "message", "Rscript not found on system path");
+        "LowerCI", NaN, "UpperCI", NaN, "message", "Rscript not found on system path");
     return
 end
 
@@ -244,7 +263,7 @@ if descToolsStatus ~= 0
         "package is not installed. Returning rInfo.available=false. " + ...
         "Install it with: Rscript -e ""install.packages('DescTools')""");
     rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
-        "message", "R found but DescTools package not installed");
+        "LowerCI", NaN, "UpperCI", NaN, "message", "R found but DescTools package not installed");
     return
 end
 
@@ -261,7 +280,7 @@ rScript = ['library(DescTools)' nl ...
     'y2 <- data$V2' nl ...
     sprintf('ccc_result <- CCC(y1, y2, ci="z-transform", conf.level=1-%f)', alpha) nl ...
     'ccc_val <- as.numeric(ccc_result$rho.c$est)' nl ...
-    'result_df <- data.frame(ccc = ccc_val)' nl ...
+    'result_df <- data.frame(ccc = ccc_val, lo = ccc_result$rho.c$lwr.ci, hi = ccc_result$rho.c$upr.ci)' nl ...
     sprintf('write.csv(result_df, "%s", row.names=FALSE)', strrep(tempResults, '\', '/')) nl];
 
 fid = fopen(tempScript, 'w');
@@ -270,6 +289,8 @@ fclose(fid);
 
 message = "";
 cccR = NaN;
+loR = NaN;
+hiR = NaN;
 try
     [status, cmdout] = system(sprintf('Rscript "%s" 2>&1', tempScript));
     if status ~= 0
@@ -277,6 +298,8 @@ try
     else
         resultsTable = readtable(tempResults);
         cccR = resultsTable.ccc(1);
+        loR = resultsTable.lo(1);
+        hiR = resultsTable.hi(1);
     end
 catch ME
     message = "R call failed: " + string(ME.message);
@@ -292,7 +315,8 @@ else
     gap = NaN;
 end
 
-rInfo = struct("available", true, "ccc", cccR, "gap", gap, "message", message);
+rInfo = struct("available", true, "ccc", cccR, "gap", gap, ...
+    "LowerCI", loR, "UpperCI", hiR, "message", message);
 
 end
 

@@ -1,0 +1,526 @@
+Running testLinCCC
+
+================================================================================
+testLinCCC/testMatchesSourceForSameData was filtered.
+    Test Diagnostic: linCCC_v001 not on path; skipping source-equivalence test.
+================================================================================
+.......
+================================================================================
+Error occurred in testLinCCC/testCompareRSuccessPathWhenAvailable and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "LowerCI".
+    
+    Error in testLinCCC/testCompareRSuccessPathWhenAvailable (line 107)
+                    [result.rInfo.LowerCI result.rInfo.UpperCI], "AbsTol", 1e-6,
+                    ...
+================================================================================
+.
+================================================================================
+Error occurred in testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "LowerCI".
+    
+    Error in testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha (line 120)
+                        [result.rInfo.LowerCI result.rInfo.UpperCI], "AbsTol",
+                        1e-6);
+================================================================================
+.. [Warning: CompareR=true requested but Rscript not found on the system path.
+Returning rInfo.available=false. Install R from https://www.r-project.org to
+enable this comparison.] 
+[> In linCCC>linCCCCompareR (line 231)
+In linCCC (line 191)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 151)]
+.
+================================================================================
+Verification failed in testLinCCC/testIntervalAndDecompositionMatchStoredDescTools.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    DescTools reference case 1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected             Error             RelativeError       AbsoluteTolerance
+            _____    _________________    ______________    __________________    __________________    _________________
+                                                                                                                         
+              2      0.717863972474313    0.850491873169    -0.132627900694687    -0.155942584378267          1e-09      
+              3      0.989477845266479    0.97872627917     0.0107515660964792    0.0109852635259748          1e-09      
+    
+    Actual Value:
+       0.942742431427485   0.717863972474313   0.989477845266479   0.999430693136343   0.972509121336188   0.019030250091597
+    Expected Value:
+       0.942742431427000   0.850491873169000   0.978726279170000   0.999430693136000   0.972509121336000   0.019030250092000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalAndDecompositionMatchStoredDescTools) at 181
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalAndDecompositionMatchStoredDescTools.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    DescTools reference case 2
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected              Error             RelativeError       AbsoluteTolerance
+            _____    _________________    ______________    ___________________    __________________    _________________
+                                                                                                                          
+              2      0.778407246426252    0.871430224645    -0.0930229782187477    -0.106747477408926          1e-09      
+              3      0.986154012365079    0.975028565697    0.0111254466680795     0.0114103802283233          1e-09      
+    
+    Actual Value:
+       0.942742431427485   0.778407246426252   0.986154012365079   0.999430693136343   0.972509121336188   0.019030250091597
+    Expected Value:
+       0.942742431427000   0.871430224645000   0.975028565697000   0.999430693136000   0.972509121336000   0.019030250092000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalAndDecompositionMatchStoredDescTools) at 181
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalAndDecompositionMatchStoredDescTools.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    DescTools reference case 3
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index         Actual             Expected             Error             RelativeError       AbsoluteTolerance
+            _____    _________________    ______________    __________________    __________________    _________________
+                                                                                                                         
+              2      0.328183375810536    0.687155040861    -0.358971665050464    -0.522402723846245          1e-09      
+              3      0.974254288941877    0.931297961832    0.0429563271098767    0.0461252240103429          1e-09      
+    
+    Actual Value:
+       0.849767338799025   0.328183375810536   0.974254288941877   0.853375254703276   1.077281825028219   0.581455791344592
+    Expected Value:
+       0.849767338799000   0.687155040861000   0.931297961832000   0.853375254703000   1.077281825028000   0.581455791345000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalAndDecompositionMatchStoredDescTools) at 181
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalAndDecompositionMatchStoredDescTools.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    DescTools reference case 4
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index          Actual             Expected             Error             RelativeError      AbsoluteTolerance
+            _____    __________________    ______________    __________________    _________________    _________________
+                                                                                                                         
+              2      -0.285152626123302    0.337887103956    -0.623039730079302    -1.8439287051347           1e-09      
+              3      0.927207047918549     0.758688175399    0.168518872519549     0.222118754428884          1e-09      
+    
+    Actual Value:
+       0.586563641274352  -0.285152626123302   0.927207047918549   0.593324553297961   1.766634230251555   1.018898443899787
+    Expected Value:
+       0.586563641274000   0.337887103956000   0.758688175399000   0.593324553298000   1.766634230252000   1.018898443900000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalAndDecompositionMatchStoredDescTools) at 181
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalAndDecompositionMatchStoredDescTools.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    DescTools reference case 5
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index          Actual             Expected             Error             RelativeError      AbsoluteTolerance
+            _____    __________________    ______________    __________________    _________________    _________________
+                                                                                                                         
+              2      -0.534714739238402    0.245794898094    -0.780509637332402    -3.1754509283342           1e-09      
+              3      0.959656468154539     0.798293457391    0.161363010763539     0.202134953342733          1e-09      
+    
+    Actual Value:
+       0.586563641274352  -0.534714739238402   0.959656468154539   0.593324553297961   1.766634230251555   1.018898443899787
+    Expected Value:
+       0.586563641274000   0.245794898094000   0.798293457391000   0.593324553298000   1.766634230252000   1.018898443900000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalAndDecompositionMatchStoredDescTools) at 181
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalAndDecompositionMatchStoredDescTools.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    DescTools reference case 6
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Index          Actual             Expected               Error              RelativeError        AbsoluteTolerance
+            _____    __________________    _______________    ___________________    ____________________    _________________
+                                                                                                                              
+              2      -0.994310729703719    -0.998985850413    0.00467512070928133    -0.00467986679425794          1e-09      
+              3      -0.686081785991118    0.022917439803     -0.708999225794118     -30.9371043139516             1e-09      
+    
+    Actual Value:
+      -0.954945774801659  -0.994310729703719  -0.686081785991118   0.989209141824672   0.950401706260781  -0.138667849864432
+    Expected Value:
+      -0.954945774802000  -0.998985850413000   0.022917439803000   0.989209141825000   0.950401706261000  -0.138667849864000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalAndDecompositionMatchStoredDescTools) at 181
+================================================================================
+.
+================================================================================
+Verification failed in testLinCCC/testIntervalCoverageBySimulation.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    over-coverage, set 1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       0.997750000000000
+    Maximum Value (Exclusive):
+       0.970000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalCoverageBySimulation) at 204
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalCoverageBySimulation.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    over-coverage, set 2
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       0.999500000000000
+    Maximum Value (Exclusive):
+       0.970000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalCoverageBySimulation) at 204
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalCoverageBySimulation.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    over-coverage, set 3
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       0.998750000000000
+    Maximum Value (Exclusive):
+       0.970000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalCoverageBySimulation) at 204
+================================================================================
+
+================================================================================
+Verification failed in testLinCCC/testIntervalCoverageBySimulation.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    over-coverage, set 4
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1
+    Maximum Value (Exclusive):
+       0.970000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testIntervalCoverageBySimulation) at 204
+================================================================================
+....
+================================================================================
+Verification failed in testLinCCC/testZeroCorrelationGivesFiniteInterval.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+            Actual        Expected         Error    RelativeError    AbsoluteTolerance
+            ______    _________________    _____    _____________    _________________
+                                                                                      
+             NaN      0.707106781186548     NaN          NaN               1e-12      
+    
+    Actual Value:
+       NaN
+    Expected Value:
+       0.707106781186548
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testZeroCorrelationGivesFiniteInterval) at 246
+================================================================================
+.
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = 0.0000 [NaN, NaN]
+Precision (r)  = 0.0000
+Accuracy (Cb)  = 0.0000
+Location shift = -855303307.1188
+Scale shift    = 0.0000
+N              = 10
+
+Interpretation (McBride 2005):
+  Poor agreement
+
+================================================================================
+Verification failed in testLinCCC/testConstantInputErrors.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'linCCC:ConstantInput'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()linCCC(0.1*ones(10,1),x)
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testConstantInputErrors) at 251
+================================================================================
+
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = 0.0000 [NaN, NaN]
+Precision (r)  = NaN
+Accuracy (Cb)  = 1.0000
+Location shift = 0.0000
+Scale shift    = 1.0000
+N              = 10
+
+Interpretation (McBride 2005):
+  Poor agreement
+
+================================================================================
+Verification failed in testLinCCC/testConstantInputErrors.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'linCCC:ConstantInput'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()linCCC(x,ones(10,1))
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testConstantInputErrors) at 252
+================================================================================
+
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = NaN [NaN, NaN]
+Precision (r)  = NaN
+Accuracy (Cb)  = 1.0000
+Location shift = 0.0000
+Scale shift    = 1.0000
+N              = 10
+
+Interpretation (McBride 2005):
+  Poor agreement
+
+================================================================================
+Verification failed in testLinCCC/testConstantInputErrors.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'linCCC:ConstantInput'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()linCCC(ones(10,1),ones(10,1))
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testConstantInputErrors) at 253
+================================================================================
+.
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = NaN [NaN, NaN]
+Precision (r)  = NaN
+Accuracy (Cb)  = 1.0000
+Location shift = 0.0000
+Scale shift    = 1.0000
+N              = 10
+
+Interpretation (McBride 2005):
+  Poor agreement
+
+================================================================================
+Verification failed in testLinCCC/testInfiniteInputErrors.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'linCCC:NonFiniteInput'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()linCCC(x,y)
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testInfiniteInputErrors) at 258
+================================================================================
+
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = NaN [NaN, NaN]
+Precision (r)  = NaN
+Accuracy (Cb)  = 1.0000
+Location shift = 0.0000
+Scale shift    = 1.0000
+N              = 10
+
+Interpretation (McBride 2005):
+  Poor agreement
+
+================================================================================
+Verification failed in testLinCCC/testInfiniteInputErrors.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyError failed.
+    --> The function did not throw any exception.
+        
+        Expected Exception:
+            'linCCC:NonFiniteInput'
+    
+    Evaluated Function:
+      function_handle with value:
+    
+        @()linCCC(-y,x)
+    ------------------
+    Stack Information:
+    ------------------
+    In <repo>/tests/testLinCCC.m (testLinCCC.testInfiniteInputErrors) at 259
+================================================================================
+.
+Done testLinCCC
+__________
+
+Failure Summary:
+
+     Name                                                         Failed  Incomplete  Reason(s)
+    ==========================================================================================================
+     testLinCCC/testMatchesSourceForSameData                                  X       Filtered by assumption.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testCompareRSuccessPathWhenAvailable                X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testIntervalAndDecompositionMatchStoredDescTools    X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testIntervalCoverageBySimulation                    X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testZeroCorrelationGivesFiniteInterval              X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testConstantInputErrors                             X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     testLinCCC/testInfiniteInputErrors                             X                 Failed by verification.
+PREFIX pass 11 fail 7 incomplete 3 of 19
+FAIL testLinCCC/testCompareRSuccessPathWhenAvailable
+FAIL testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha
+FAIL testLinCCC/testIntervalAndDecompositionMatchStoredDescTools
+FAIL testLinCCC/testIntervalCoverageBySimulation
+FAIL testLinCCC/testZeroCorrelationGivesFiniteInterval
+FAIL testLinCCC/testConstantInputErrors
+FAIL testLinCCC/testInfiniteInputErrors

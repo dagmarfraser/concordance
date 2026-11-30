@@ -1,0 +1,37 @@
+Running testLinCCC
+.......... [Warning: CompareR=true requested but Rscript not found on the system path.
+Returning rInfo.available=false. Install R from https://www.r-project.org to
+enable this comparison.] 
+[> In linCCC>linCCCCompareR (line 250)
+In linCCC (line 210)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 151)]
+.........
+Done testLinCCC
+__________
+
+Running testToolboxSelfContained
+.
+Done testToolboxSelfContained
+__________
+
+SUITE pass 20 fail 0 incomplete 0 of 20 (legacy dir: '<legacy>')
+  pass       testLinCCC/testMatchesSourceForSameData
+  pass       testLinCCC/testPEFRCanonicalDataset
+  pass       testLinCCC/testAlphaOutOfRangeErrors
+  pass       testLinCCC/testUnequalLengthErrorsWithClearMessage
+  pass       testLinCCC/testInsufficientDataErrors
+  pass       testLinCCC/testNaNPairwiseDeletion
+  pass       testLinCCC/testDefaultRInfoWhenNotRequested
+  pass       testLinCCC/testCompareRSuccessPathWhenAvailable
+  pass       testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha
+  pass       testLinCCC/testCompareRPEFRAgreesWithinValidatedThreshold
+  pass       testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable
+  pass       testLinCCC/testIntervalAndDecompositionMatchStoredDescTools
+  pass       testLinCCC/testIntervalCoverageBySimulation
+  pass       testLinCCC/testSymmetry
+  pass       testLinCCC/testIdenticalVectorsGiveOneAndNoInterval
+  pass       testLinCCC/testClosedFormsAndDecomposition
+  pass       testLinCCC/testZeroCorrelationGivesFiniteInterval
+  pass       testLinCCC/testConstantInputErrors
+  pass       testLinCCC/testInfiniteInputErrors
+  pass       testToolboxSelfContained/testCoreFunctionWorksWithOnlyToolboxOnPath

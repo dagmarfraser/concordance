@@ -2,6 +2,25 @@
 
 `concordance` follows semantic versioning.
 
+## v1.0.2 -- 2026-11-30 (not yet released)
+
+- **Fixed: the confidence interval of `linCCC` was wrong in v1.0.0 and
+  v1.0.1.** The variance of the Z-transformed CCC was mis-transcribed
+  (missing divisors, one wrong sign, a stray `+ 2`), so intervals were far
+  too wide: in simulation a nominal 95% interval covered 99.6 to 100%. It now
+  follows Lin (1989) eq. 2 with the coefficients used by R `DescTools::CCC`.
+  `LowerCI`, `UpperCI` and `seZ` change; recompute any reported interval.
+  **Point estimates (`ccc`, `r`, `Cb`, `u`, `v`) are unchanged.**
+- **Changed:** constant input now errors (`linCCC:ConstantInput`) and `Inf`
+  now errors (`linCCC:NonFiniteInput`); previously both returned misleading
+  output without a warning. The interval is `NaN` at |CCC| = 1.
+- `CompareR` also returns R's bounds (`rInfo.LowerCI`, `rInfo.UpperCI`).
+- **Tests:** bounds checked against stored DescTools values (no R needed) and
+  live R; seeded coverage simulation; symmetry, closed forms, decomposition,
+  degenerate inputs. The comparison with `linCCC_v001` is limited to point
+  values (it shares the old interval). Check scripts and outputs are in
+  `validation/`.
+
 ## Unreleased
 
 - **Fixed:** `tests/testLinCCC.m` had a hardcoded personal absolute path
