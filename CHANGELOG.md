@@ -2,7 +2,7 @@
 
 `concordance` follows semantic versioning.
 
-## v1.1.0 -- 2026-11-30 (not yet released)
+## v1.1.0 -- 2026-11-30
 
 - **Fixed: the confidence interval of `linCCC` was wrong in v1.0.0 and
   v1.0.1.** The variance of the Z-transformed CCC was mis-transcribed
