@@ -158,6 +158,19 @@ systematic offsets and scale differences. Two methods can correlate at r = 0.99
 while one consistently reads higher than the other. The CCC penalises that
 departure from the identity line.
 
+## Related MATLAB code
+
+`concordance` is not the first MATLAB code for agreement, and it did not get there first on the interval either.
+
+- **`f_CCC`** (Matthew, 2018; File Exchange 66896, MIT) computes Lin's CCC with a confidence interval, returning it in the form
+  of R's `DescTools::CCC`, and its source quotes R's output for one example. Reading its source, its variance formula is the one
+  `concordance` uses since 1.1.0. Earlier versions of `concordance` had that formula wrong.
+- **Intraclass Correlation Coefficient (ICC)** (Salarian, 2016; File Exchange 22099, version 1.3.1) computes six forms of the ICC with
+  intervals and a test. Its absolute-agreement form `'A-1'` is the ICC that the CCC maps to above.
+
+What `concordance` adds is mostly checking: stored and live comparison with `DescTools`, a coverage simulation, and tests that
+deliberately break the code (see Validation). We have not run either of the two packages against it.
+
 ## References
 
 - Lin LI-K (1989). A concordance correlation coefficient to evaluate
@@ -174,6 +187,11 @@ departure from the identity line.
   the PEFR data.)
 - Signorell A (2025). DescTools: Tools for Descriptive Statistics. R package
   version 0.99.60.
+
+- Matthew R (2018). f_CCC. MATLAB Central File Exchange 66896. https://www.mathworks.com/matlabcentral/fileexchange/66896-f_ccc
+  (https://github.com/robertpetermatthew/f_CCC)
+- Salarian A (2016). Intraclass Correlation Coefficient (ICC), version 1.3.1. MATLAB Central File Exchange 22099.
+  https://www.mathworks.com/matlabcentral/fileexchange/22099-intraclass-correlation-coefficient-icc
 
 ## Origin
 

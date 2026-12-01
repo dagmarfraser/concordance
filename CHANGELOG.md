@@ -2,6 +2,10 @@
 
 `concordance` follows semantic versioning.
 
+## Unreleased
+
+- README: credit prior MATLAB code on File Exchange (f_CCC by Matthew; ICC by Salarian). Documentation only.
+
 ## v1.1.0 -- 2026-11-30
 
 - **Fixed: the confidence interval of `linCCC` was wrong in v1.0.0 and
