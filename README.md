@@ -151,6 +151,24 @@ correlation (Carrasco and Jover, 2003). For two sets of n paired values the
 sample estimates are related exactly:
 `ICC(A,1) = CCC / (1 - (1 - CCC) / n)`.
 
+The consistency form, ICC(3,1) (ICC(C,1) in McGraw and Wong, 1996), is a
+different measure. It ignores a shift between the two visits: add a constant
+to every second-visit value and ICC(3,1) does not change, while the CCC and
+ICC(A,1) fall. It equals the CCC exactly only when the two visit means are
+equal. In general CCC = r × C<sub>b</sub>, where C<sub>b</sub> carries both
+the shift and any difference in scale.
+
+The same choice matters for the standard error of measurement,
+SEM = SD × √(1 − ICC) (Weir, 2005). The ICC form decides whether a visit bias
+is inside the SEM: with ICC(3,1) it is left out, and with ICC(A,1) it is
+included. A cleaner route reads the SEM off the variance components of the
+same two-way fit: SEM = √(error variance) leaves the bias out, and
+SEM = √(visit variance + error variance) puts it in. The two routes agree
+exactly when SD is the total SD from that fit, and only roughly when it is
+the raw SD of all the values. In small samples the visit variance can be
+estimated below zero, as it is for the PEFR data. `tests/testICCRelation.m`
+checks each statement here.
+
 ## Why CCC and not just Pearson r
 
 Pearson r measures whether two variables move together linearly. It is blind to
@@ -182,6 +200,12 @@ deliberately break the code (see Validation). We have not run either of the two 
   59(4):849-858. doi:10.1111/j.0006-341X.2003.00099.x
 - McBride GB (2005). A proposal for strength-of-agreement criteria for Lin's
   concordance correlation coefficient. NIWA Client Report.
+- McGraw KO, Wong SP (1996). Forming inferences about some intraclass
+  correlation coefficients. Psychological Methods 1(1):30-46.
+  doi:10.1037/1082-989X.1.1.30
+- Weir JP (2005). Quantifying test-retest reliability using the intraclass
+  correlation coefficient and the SEM. Journal of Strength and Conditioning
+  Research 19(1):231-240. doi:10.1519/15184.1
 - Bland JM, Altman DG (1986). Statistical methods for assessing agreement
   between two methods of clinical measurement. Lancet 327:307-310. (Source of
   the PEFR data.)

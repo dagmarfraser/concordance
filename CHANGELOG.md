@@ -5,6 +5,7 @@
 ## Unreleased
 
 - README: credit prior MATLAB code on File Exchange (f_CCC by Matthew; ICC by Salarian). Documentation only.
+- README: how ICC(3,1) (consistency) differs from the CCC, and how the ICC form decides whether visit bias is inside the SEM. New test `tests/testICCRelation.m` checks these statements. Documentation and tests only.
 
 ## v1.1.0 -- 2026-11-30
 
