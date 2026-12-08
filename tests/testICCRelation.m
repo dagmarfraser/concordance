@@ -79,6 +79,48 @@ classdef testICCRelation < matlab.unittest.TestCase
             t = mean(d) / (std(d) / sqrt(numel(d)));
             testCase.verifyEqual(m.fVisits, t^2, "RelTol", 1e-12);
         end
+
+        function testAttenuationOfGroupEffectBySqrtICC(testCase)
+            % Simulation: true effect size 0.5, reliability 0.6.
+            rng(20261208);
+            n = 2e5; icc = 0.6; dTrue = 0.5;
+            sdErr = sqrt((1 - icc) / icc);           % true-score SD is 1
+            a = randn(n, 1) + sdErr * randn(n, 1);
+            b = dTrue + randn(n, 1) + sdErr * randn(n, 1);
+            dObs = (mean(b) - mean(a)) / sqrt((var(a) + var(b)) / 2);
+            testCase.verifyEqual(dObs, dTrue * sqrt(icc), "AbsTol", 0.01);
+        end
+
+        function testANCOVASlopeAndResidualSD(testCase)
+            % Simulation: two visits with equal spread, reliability 0.7.
+            rng(20261209);
+            n = 2e5; icc = 0.7;
+            sdErr = sqrt((1 - icc) / icc);
+            t = randn(n, 1);
+            y1 = t + sdErr * randn(n, 1);
+            y2 = 3 + t + sdErr * randn(n, 1);       % a visit shift does not matter here
+            beta = [ones(n, 1) y1] \ y2;
+            resid = y2 - [ones(n, 1) y1] * beta;
+            m = iccForms(y1, y2);
+            sdAll = sqrt((var(y1) + var(y2)) / 2);
+            testCase.verifyEqual(beta(2), m.iccC, "AbsTol", 0.005);
+            testCase.verifyEqual(std(resid), sdAll * sqrt(1 - m.iccC^2), "RelTol", 0.005);
+        end
+
+        function testMixedModelGivesICCAndSEM(testCase)
+            % Balanced data with subject variance above error: REML equals the ANOVA estimates.
+            testCase.assumeTrue(exist("fitlme", "file") == 2, ...
+                "Statistics and Machine Learning Toolbox not available.");
+            y1 = testCase.Pefr1; y2 = testCase.Pefr2 + 30;
+            n = numel(y1);
+            tbl = table([y1; y2], categorical([ones(n,1); 2*ones(n,1)]), ...
+                categorical([(1:n)'; (1:n)']), 'VariableNames', {'y', 'visit', 'subject'});
+            lme = fitlme(tbl, 'y ~ visit + (1|subject)', 'FitMethod', 'REML');
+            [psi, mse] = covarianceParameters(lme);
+            m = iccForms(y1, y2);
+            testCase.verifyEqual(sqrt(mse), sqrt(m.varError), "RelTol", 1e-6);
+            testCase.verifyEqual(psi{1} / (psi{1} + mse), m.iccC, "RelTol", 1e-6);
+        end
     end
 end
 

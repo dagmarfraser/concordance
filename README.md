@@ -184,7 +184,10 @@ person's change is real. A linear mixed model with a random intercept per
 subject gives the same quantities: the ICC is the subject variance over the
 total, and the residual SD is the error-only SEM.
 
-`tests/testICCRelation.m` checks each exact statement in this section.
+`tests/testICCRelation.m` checks each statement in this section: the exact
+ones on the PEFR data, the "about" ones by seeded simulation, and the mixed
+model with `fitlme` where the Statistics and Machine Learning Toolbox is
+installed.
 
 ## Why CCC and not just Pearson r
 
