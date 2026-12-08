@@ -68,6 +68,17 @@ classdef testICCRelation < matlab.unittest.TestCase
             % The bias-in route is Weir's (2005) 1-way SEM, sqrt of the within-subjects mean square.
             testCase.verifyEqual(sqrt(m.varVisit + m.varError), sqrt(m.msW), "RelTol", 1e-12);
         end
+
+        function testRepeatedMeasuresANOVALinks(testCase)
+            % Two visits: SEM = sqrt(MS_error) = SD of the differences / sqrt(2),
+            % and the visits F test is the paired t-test squared.
+            y1 = testCase.Pefr1; y2 = testCase.Pefr2 + 30;
+            m = iccForms(y1, y2);
+            d = y2 - y1;
+            testCase.verifyEqual(sqrt(m.varError), std(d) / sqrt(2), "RelTol", 1e-12);
+            t = mean(d) / (std(d) / sqrt(numel(d)));
+            testCase.verifyEqual(m.fVisits, t^2, "RelTol", 1e-12);
+        end
     end
 end
 
@@ -87,6 +98,7 @@ m.iccA = (msR - msE) / (msR + (k - 1) * msE + k * (msC - msE) / n); % ICC(A,1)
 varSubject = (msR - msE) / k;
 m.varVisit = (msC - msE) / n;
 m.varError = msE;
+m.fVisits = msC / msE;                                          % visits F test
 m.msW = (ssCols + ssErr) / (n * (k - 1));                       % 1-way within-subjects MS
 m.sdC = sqrt(varSubject + m.varError);              % total SD the C form refers to
 m.sdA = sqrt(varSubject + m.varVisit + m.varError); % total SD the A form refers to

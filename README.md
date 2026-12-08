@@ -169,8 +169,22 @@ first, once any trend between visits has been designed
 out of the measurement schedule. The two routes agree
 exactly when SD is the total SD from that fit, and only roughly when it is
 the raw SD of all the values. In small samples the visit variance can be
-estimated below zero, as it is for the PEFR data. `tests/testICCRelation.m`
-checks each statement here.
+estimated below zero, as it is for the PEFR data.
+
+All of these come from one repeated-measures ANOVA (subjects by visits), as
+Weir sets out. The visits F test is the test for bias; with two visits it is
+the paired t-test squared, and √(error mean square) is the SD of the
+differences divided by √2. In a between-group comparison, unreliability
+shrinks the observed effect size by about √ICC, so the sample size needed
+grows roughly as 1/ICC. In an ANCOVA of the retest on the baseline, the
+slope is close to the ICC when the two visits have similar spread. Its
+residual SD, about SD × √(1 − ICC²), is the standard error of prediction
+that Weir says should strictly replace SEM × √2 when judging whether one
+person's change is real. A linear mixed model with a random intercept per
+subject gives the same quantities: the ICC is the subject variance over the
+total, and the residual SD is the error-only SEM.
+
+`tests/testICCRelation.m` checks each exact statement in this section.
 
 ## Why CCC and not just Pearson r
 
