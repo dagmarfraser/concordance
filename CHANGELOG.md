@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-- README: define the ICC and the SEM before using them, and spell out ANOVA and ANCOVA; relate the SEM to the minimal detectable change (MDC = 1.96 × √2 × SEM), with a test.
+- README: define the ICC and the SEM before using them, and spell out every acronym on first use (PEFR, SD, ANOVA, ANCOVA); relate the SEM to the minimal detectable change (MDC = 1.96 × √2 × SEM), with a test.
 
 ## v1.1.1 -- 2026-12-08
 

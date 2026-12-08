@@ -114,7 +114,7 @@ warns and returns `rInfo.available = false`.
 **Tested**
 
 - CCC, interval bounds, Cb and shifts against stored `DescTools` 0.99.60
-  values: the Bland-Altman PEFR data, and cases with location shift, scale
+  values: the Bland-Altman peak expiratory flow rate (PEFR) data, and cases with location shift, scale
   shift, negative agreement and several levels. Also against live R when
   present.
 - Interval coverage by seeded simulation with a known CCC. The nominal 95%
@@ -161,12 +161,12 @@ The consistency form, ICC(3,1) (ICC(C,1) in McGraw and Wong, 1996), is a
 different measure. It ignores a shift between the two visits: add a constant
 to every second-visit value and ICC(3,1) does not change, while the CCC and
 ICC(A,1) fall. It equals the CCC exactly only when the two visit means are
-equal. In general CCC = r × C<sub>b</sub>, where C<sub>b</sub> carries both
+equal. In general CCC = r × Cb, where Cb, the bias correction factor, carries both
 the shift and any difference in scale.
 
 The same choice matters for the standard error of measurement (SEM). The SEM
 is the typical size of the error in one person's single score, in the units
-of the measurement: the SD you would see if you measured the same person
+of the measurement: the standard deviation (SD) you would see if you measured the same person
 many times. It is usually estimated as SEM = SD × √(1 − ICC), where SD is the
 SD of all the scores (Weir, 2005). The ICC form decides whether a visit bias
 is inside the SEM: with ICC(3,1) it is left out, and with ICC(A,1) it is
@@ -219,7 +219,7 @@ departure from the identity line.
 
 `concordance` is not the first MATLAB code for agreement, and it did not get there first on the interval either.
 
-- **`f_CCC`** (Matthew, 2018; File Exchange 66896, MIT) computes Lin's CCC with a confidence interval, returning it in the form
+- **`f_CCC`** (Matthew, 2018; File Exchange 66896, MIT licence) computes Lin's CCC with a confidence interval, returning it in the form
   of R's `DescTools::CCC`, and its source quotes R's output for one example. Reading its source, its variance formula is the one
   `concordance` uses since 1.1.0. Earlier versions of `concordance` had that formula wrong.
 - **Intraclass Correlation Coefficient (ICC)** (Salarian, 2016; File Exchange 22099, version 1.3.1) computes six forms of the ICC with
