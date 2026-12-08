@@ -80,6 +80,20 @@ classdef testICCRelation < matlab.unittest.TestCase
             testCase.verifyEqual(m.fVisits, t^2, "RelTol", 1e-12);
         end
 
+        function testMDCFromSEM(testCase)
+            % Exact: with two visits, 1.96 x sqrt(2) x SEM = 1.96 x SD of the differences.
+            m = iccForms(testCase.Pefr1, testCase.Pefr2);
+            d = testCase.Pefr2 - testCase.Pefr1;
+            mdc = 1.96 * sqrt(2) * sqrt(m.varError);
+            testCase.verifyEqual(mdc, 1.96 * std(d), "RelTol", 1e-12);
+            % Simulation: with no real change, about 5% of people exceed the MDC.
+            rng(20261210);
+            n = 2e5; sem = 0.7;
+            t = 10 * randn(n, 1);
+            y1 = t + sem * randn(n, 1); y2 = t + sem * randn(n, 1);
+            testCase.verifyEqual(mean(abs(y2 - y1) > 1.96 * sqrt(2) * sem), 0.05, "AbsTol", 0.003);
+        end
+
         function testAttenuationOfGroupEffectBySqrtICC(testCase)
             % Simulation: true effect size 0.5, reliability 0.6.
             rng(20261208);

@@ -172,6 +172,13 @@ SD of all the scores (Weir, 2005). The ICC form decides whether a visit bias
 is inside the SEM: with ICC(3,1) it is left out, and with ICC(A,1) it is
 included.
 
+The SEM sets the minimal detectable change (MDC), the smallest change in one
+person's score that is unlikely to be measurement error alone. Both visits
+carry error, so the difference between them has SD √2 × SEM, and at 95%
+confidence MDC = 1.96 × √2 × SEM ≈ 2.77 × SEM (Weir's "minimal difference").
+Read the other way, a change of size MDC can be detected only if
+SEM < MDC / 2.77. Because the SEM depends on the ICC form, so does the MDC.
+
 A cleaner route reads the SEM off the variance components of the same
 two-way fit: SEM = √(error variance) leaves the bias out, and
 SEM = √(visit variance + error variance) puts it in. The second equals the
@@ -191,7 +198,7 @@ about √ICC, so the sample size needed grows roughly as 1/ICC. In an analysis
 of covariance (ANCOVA) of the retest on the baseline, the slope is close to
 the ICC when the two visits have similar spread. Its residual SD, about
 SD × √(1 − ICC²), is the standard error of prediction that Weir says should
-strictly replace SEM × √2 when judging whether one person's change is real.
+strictly replace SEM × √2 in the MDC.
 A linear mixed model with a random intercept per subject gives the same
 quantities: the ICC is the subject variance over the total, and the residual
 SD is the error-only SEM.
