@@ -114,7 +114,7 @@ warns and returns `rInfo.available = false`.
 **Tested**
 
 - CCC, interval bounds, Cb and shifts against stored `DescTools` 0.99.60
-  values: the Bland-Altman PEFR data, and cases with location shift, scale
+  values: the Bland-Altman peak expiratory flow rate (PEFR) data, and cases with location shift, scale
   shift, negative agreement and several levels. Also against live R when
   present.
 - Interval coverage by seeded simulation with a known CCC. The nominal 95%
@@ -146,8 +146,14 @@ listed: a test file that fails to load is not counted.
 
 ## Relation to the intraclass correlation
 
-With observers treated as fixed, the CCC is the absolute-agreement intraclass
-correlation (Carrasco and Jover, 2003). For two sets of n paired values the
+The intraclass correlation coefficient (ICC) is the share of the total
+variance in a set of scores that comes from real differences between
+subjects, with the rest put down to measurement error. Below, the two sets of
+values are called two visits (test and retest), but the same holds for two
+methods or two raters.
+
+With observers treated as fixed, the CCC is the absolute-agreement ICC,
+ICC(A,1) (Carrasco and Jover, 2003). For two sets of n paired values the
 sample estimates are related exactly:
 `ICC(A,1) = CCC / (1 - (1 - CCC) / n)`.
 
@@ -155,34 +161,47 @@ The consistency form, ICC(3,1) (ICC(C,1) in McGraw and Wong, 1996), is a
 different measure. It ignores a shift between the two visits: add a constant
 to every second-visit value and ICC(3,1) does not change, while the CCC and
 ICC(A,1) fall. It equals the CCC exactly only when the two visit means are
-equal. In general CCC = r × C<sub>b</sub>, where C<sub>b</sub> carries both
+equal. In general CCC = r × Cb, where Cb, the bias correction factor, carries both
 the shift and any difference in scale.
 
-The same choice matters for the standard error of measurement,
-SEM = SD × √(1 − ICC) (Weir, 2005). The ICC form decides whether a visit bias
+The same choice matters for the standard error of measurement (SEM). The SEM
+is the typical size of the error in one person's single score, in the units
+of the measurement: the standard deviation (SD) you would see if you measured the same person
+many times. It is usually estimated as SEM = SD × √(1 − ICC), where SD is the
+SD of all the scores (Weir, 2005). The ICC form decides whether a visit bias
 is inside the SEM: with ICC(3,1) it is left out, and with ICC(A,1) it is
-included. A cleaner route reads the SEM off the variance components of the
-same two-way fit: SEM = √(error variance) leaves the bias out, and
+included.
+
+The SEM sets the minimal detectable change (MDC), the smallest change in one
+person's score that is unlikely to be measurement error alone. Both visits
+carry error, so the difference between them has SD √2 × SEM, and at 95%
+confidence MDC = 1.96 × √2 × SEM ≈ 2.77 × SEM (Weir's "minimal difference").
+Read the other way, a change of size MDC can be detected only if
+SEM < MDC / 2.77. Because the SEM depends on the ICC form, so does the MDC.
+
+A cleaner route reads the SEM off the variance components of the same
+two-way fit: SEM = √(error variance) leaves the bias out, and
 SEM = √(visit variance + error variance) puts it in. The second equals the
 square root of the one-way within-subjects mean square. Weir prefers the
-first, once any trend between visits has been designed
-out of the measurement schedule. The two routes agree
-exactly when SD is the total SD from that fit, and only roughly when it is
-the raw SD of all the values. In small samples the visit variance can be
-estimated below zero, as it is for the PEFR data.
+first, once any trend between visits has been designed out of the
+measurement schedule. The two routes agree exactly when SD is the total SD
+from that fit, and only roughly when it is the raw SD of all the values. In
+small samples the visit variance can be estimated below zero, as it is for
+the PEFR data.
 
-All of these come from one repeated-measures ANOVA (subjects by visits), as
-Weir sets out. The visits F test is the test for bias; with two visits it is
-the paired t-test squared, and √(error mean square) is the SD of the
-differences divided by √2. In a between-group comparison, unreliability
-shrinks the observed effect size by about √ICC, so the sample size needed
-grows roughly as 1/ICC. In an ANCOVA of the retest on the baseline, the
-slope is close to the ICC when the two visits have similar spread. Its
-residual SD, about SD × √(1 − ICC²), is the standard error of prediction
-that Weir says should strictly replace SEM × √2 when judging whether one
-person's change is real. A linear mixed model with a random intercept per
-subject gives the same quantities: the ICC is the subject variance over the
-total, and the residual SD is the error-only SEM.
+All of these come from one repeated-measures analysis of variance (ANOVA),
+with subjects and visits as its two factors, as Weir sets out. The visits F
+test is the test for bias; with two visits it is the paired t-test squared,
+and √(error mean square) is the SD of the differences divided by √2. In a
+between-group comparison, unreliability shrinks the observed effect size by
+about √ICC, so the sample size needed grows roughly as 1/ICC. In an analysis
+of covariance (ANCOVA) of the retest on the baseline, the slope is close to
+the ICC when the two visits have similar spread. Its residual SD, about
+SD × √(1 − ICC²), is the standard error of prediction that Weir says should
+strictly replace SEM × √2 in the MDC.
+A linear mixed model with a random intercept per subject gives the same
+quantities: the ICC is the subject variance over the total, and the residual
+SD is the error-only SEM.
 
 `tests/testICCRelation.m` checks each statement in this section: the exact
 ones on the PEFR data, the "about" ones by seeded simulation, and the mixed
@@ -200,7 +219,7 @@ departure from the identity line.
 
 `concordance` is not the first MATLAB code for agreement, and it did not get there first on the interval either.
 
-- **`f_CCC`** (Matthew, 2018; File Exchange 66896, MIT) computes Lin's CCC with a confidence interval, returning it in the form
+- **`f_CCC`** (Matthew, 2018; File Exchange 66896, MIT licence) computes Lin's CCC with a confidence interval, returning it in the form
   of R's `DescTools::CCC`, and its source quotes R's output for one example. Reading its source, its variance formula is the one
   `concordance` uses since 1.1.0. Earlier versions of `concordance` had that formula wrong.
 - **Intraclass Correlation Coefficient (ICC)** (Salarian, 2016; File Exchange 22099, version 1.3.1) computes six forms of the ICC with
