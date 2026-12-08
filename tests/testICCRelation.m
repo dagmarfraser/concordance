@@ -65,6 +65,8 @@ classdef testICCRelation < matlab.unittest.TestCase
             testCase.verifyEqual(m.sdA * sqrt(1 - m.iccA), ...
                 sqrt(m.varVisit + m.varError), "RelTol", 1e-12);
             testCase.verifyGreaterThan(m.sdA * sqrt(1 - m.iccA), m.sdC * sqrt(1 - m.iccC));
+            % The bias-in route is Weir's (2005) 1-way SEM, sqrt of the within-subjects mean square.
+            testCase.verifyEqual(sqrt(m.varVisit + m.varError), sqrt(m.msW), "RelTol", 1e-12);
         end
     end
 end
@@ -85,6 +87,7 @@ m.iccA = (msR - msE) / (msR + (k - 1) * msE + k * (msC - msE) / n); % ICC(A,1)
 varSubject = (msR - msE) / k;
 m.varVisit = (msC - msE) / n;
 m.varError = msE;
+m.msW = (ssCols + ssErr) / (n * (k - 1));                       % 1-way within-subjects MS
 m.sdC = sqrt(varSubject + m.varError);              % total SD the C form refers to
 m.sdA = sqrt(varSubject + m.varVisit + m.varError); % total SD the A form refers to
 end

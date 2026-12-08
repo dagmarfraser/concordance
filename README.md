@@ -163,7 +163,10 @@ SEM = SD × √(1 − ICC) (Weir, 2005). The ICC form decides whether a visit bi
 is inside the SEM: with ICC(3,1) it is left out, and with ICC(A,1) it is
 included. A cleaner route reads the SEM off the variance components of the
 same two-way fit: SEM = √(error variance) leaves the bias out, and
-SEM = √(visit variance + error variance) puts it in. The two routes agree
+SEM = √(visit variance + error variance) puts it in. The second equals the
+square root of the one-way within-subjects mean square. Weir prefers the
+first, once any trend between visits has been designed
+out of the measurement schedule. The two routes agree
 exactly when SD is the total SD from that fit, and only roughly when it is
 the raw SD of all the values. In small samples the visit variance can be
 estimated below zero, as it is for the PEFR data. `tests/testICCRelation.m`
