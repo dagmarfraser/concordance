@@ -13,7 +13,7 @@ Originally written for a kinematics research project
 then generalised into this standalone, dependency-light package. Also on
 [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/184267).
 
-**Status:** v1.1.0 (2026-11-30).
+**Status:** v1.1.1 (2026-12-08).
 
 ---
 
@@ -151,6 +151,44 @@ correlation (Carrasco and Jover, 2003). For two sets of n paired values the
 sample estimates are related exactly:
 `ICC(A,1) = CCC / (1 - (1 - CCC) / n)`.
 
+The consistency form, ICC(3,1) (ICC(C,1) in McGraw and Wong, 1996), is a
+different measure. It ignores a shift between the two visits: add a constant
+to every second-visit value and ICC(3,1) does not change, while the CCC and
+ICC(A,1) fall. It equals the CCC exactly only when the two visit means are
+equal. In general CCC = r × C<sub>b</sub>, where C<sub>b</sub> carries both
+the shift and any difference in scale.
+
+The same choice matters for the standard error of measurement,
+SEM = SD × √(1 − ICC) (Weir, 2005). The ICC form decides whether a visit bias
+is inside the SEM: with ICC(3,1) it is left out, and with ICC(A,1) it is
+included. A cleaner route reads the SEM off the variance components of the
+same two-way fit: SEM = √(error variance) leaves the bias out, and
+SEM = √(visit variance + error variance) puts it in. The second equals the
+square root of the one-way within-subjects mean square. Weir prefers the
+first, once any trend between visits has been designed
+out of the measurement schedule. The two routes agree
+exactly when SD is the total SD from that fit, and only roughly when it is
+the raw SD of all the values. In small samples the visit variance can be
+estimated below zero, as it is for the PEFR data.
+
+All of these come from one repeated-measures ANOVA (subjects by visits), as
+Weir sets out. The visits F test is the test for bias; with two visits it is
+the paired t-test squared, and √(error mean square) is the SD of the
+differences divided by √2. In a between-group comparison, unreliability
+shrinks the observed effect size by about √ICC, so the sample size needed
+grows roughly as 1/ICC. In an ANCOVA of the retest on the baseline, the
+slope is close to the ICC when the two visits have similar spread. Its
+residual SD, about SD × √(1 − ICC²), is the standard error of prediction
+that Weir says should strictly replace SEM × √2 when judging whether one
+person's change is real. A linear mixed model with a random intercept per
+subject gives the same quantities: the ICC is the subject variance over the
+total, and the residual SD is the error-only SEM.
+
+`tests/testICCRelation.m` checks each statement in this section: the exact
+ones on the PEFR data, the "about" ones by seeded simulation, and the mixed
+model with `fitlme` where the Statistics and Machine Learning Toolbox is
+installed.
+
 ## Why CCC and not just Pearson r
 
 Pearson r measures whether two variables move together linearly. It is blind to
@@ -182,6 +220,12 @@ deliberately break the code (see Validation). We have not run either of the two 
   59(4):849-858. doi:10.1111/j.0006-341X.2003.00099.x
 - McBride GB (2005). A proposal for strength-of-agreement criteria for Lin's
   concordance correlation coefficient. NIWA Client Report.
+- McGraw KO, Wong SP (1996). Forming inferences about some intraclass
+  correlation coefficients. Psychological Methods 1(1):30-46.
+  doi:10.1037/1082-989X.1.1.30
+- Weir JP (2005). Quantifying test-retest reliability using the intraclass
+  correlation coefficient and the SEM. Journal of Strength and Conditioning
+  Research 19(1):231-240. PMID 15705040, https://pubmed.ncbi.nlm.nih.gov/15705040/
 - Bland JM, Altman DG (1986). Statistical methods for assessing agreement
   between two methods of clinical measurement. Lancet 327:307-310. (Source of
   the PEFR data.)
