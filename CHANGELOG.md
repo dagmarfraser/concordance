@@ -2,6 +2,10 @@
 
 `concordance` follows semantic versioning.
 
+## Unreleased
+
+- README: define the ICC and the SEM before using them, and spell out ANOVA and ANCOVA. Documentation only.
+
 ## v1.1.1 -- 2026-12-08
 
 - README: credit prior MATLAB code on File Exchange (f_CCC by Matthew; ICC by Salarian). Documentation only.
