@@ -13,7 +13,7 @@ Originally written for a kinematics research project
 then generalised into this standalone, dependency-light package. Also on
 [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/184267).
 
-**Status:** v1.1.0 (2026-11-30).
+**Status:** v1.1.1 (2026-12-08).
 
 ---
 

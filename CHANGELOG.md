@@ -2,7 +2,7 @@
 
 `concordance` follows semantic versioning.
 
-## Unreleased
+## v1.1.1 -- 2026-12-08
 
 - README: credit prior MATLAB code on File Exchange (f_CCC by Matthew; ICC by Salarian). Documentation only.
 - README: how ICC(3,1) (consistency) differs from the CCC, and how the ICC form decides whether visit bias is inside the SEM. Also how these follow from the repeated-measures ANOVA and relate to between-group ANOVA, ANCOVA and mixed models. New test `tests/testICCRelation.m` checks every statement (exact ones on PEFR, approximate ones by seeded simulation, the mixed model with `fitlme` when available). Documentation and tests only.
