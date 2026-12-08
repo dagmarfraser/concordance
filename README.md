@@ -205,7 +205,7 @@ deliberately break the code (see Validation). We have not run either of the two 
   doi:10.1037/1082-989X.1.1.30
 - Weir JP (2005). Quantifying test-retest reliability using the intraclass
   correlation coefficient and the SEM. Journal of Strength and Conditioning
-  Research 19(1):231-240. doi:10.1519/15184.1
+  Research 19(1):231-240. doi:10.1519/15184.1, PMID 15705040
 - Bland JM, Altman DG (1986). Statistical methods for assessing agreement
   between two methods of clinical measurement. Lancet 327:307-310. (Source of
   the PEFR data.)
