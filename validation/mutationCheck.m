@@ -1,5 +1,5 @@
-function mutationCheck_v002()
-%MUTATIONCHECK_V002 Mutate a temporary copy of the toolbox and run its tests.
+function mutationCheck()
+%MUTATIONCHECK Mutate a temporary copy of the toolbox and run its tests.
 %   The 12 mutations of v001 plus mutations of the warning and R-comparison
 %   code. The repository is never modified. Legacy test left disabled.
 root = fileparts(fileparts(mfilename("fullpath")));

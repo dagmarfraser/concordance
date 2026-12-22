@@ -1,5 +1,5 @@
-function checkReadmeQuickStart_v001()
-%CHECKREADMEQUICKSTART_V001 Run the README quick start and the figures it quotes.
+function checkReadmeQuickStart()
+%CHECKREADMEQUICKSTART Run the README quick start and the figures it quotes.
 root = fileparts(fileparts(mfilename("fullpath"))); addpath(fullfile(root, "toolbox"));
 rng(1);
 methodA = randn(30, 1) * 10 + 100;

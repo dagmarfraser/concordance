@@ -7,7 +7,7 @@ classdef testToolboxSelfContained < matlab.unittest.TestCase
 % paths for its own CompareR / source-comparison purposes. This class
 % adds ONLY the toolbox directory to a freshly restored default path and
 % confirms the public function still resolves and runs correctly -- see
-% docs/README_MakingToolboxes_v001.md ("Self-containment is not proven
+% docs/README_MakingToolboxes_v002.md ("Self-containment is not proven
 % by tests that add convenience paths").
 
     properties (Constant)

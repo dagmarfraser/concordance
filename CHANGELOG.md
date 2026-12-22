@@ -4,6 +4,18 @@
 
 ## Unreleased
 
+- Files in `release/` and `validation/` have plain names, edited in place; git keeps earlier versions (tag `v1.1.1`
+  holds the old ones). Scripts: `release/buildToolbox_v001.m`, `runSuite_v001.m`, `checkDocsRun_v001.m`,
+  `checkReadmeQuickStart_v001.m`, `descToolsReference_v001.R` lose `_v001`; `coverageCheck_v002.m` and
+  `mutationCheck_v002.m` become `coverageCheck.m` and `mutationCheck.m`, and their superseded `_v001` versions are
+  removed. Outputs: `suite_v110.txt`, `suite_v110_legacy.txt`, `mutationCheck_v110.txt`,
+  `coverageCheck_v002_worktree.txt`, `checkDocsRun_v110.txt`, `checkReadmeQuickStart_v110.txt`,
+  `descToolsReference_v001.txt` become `suite.txt`, `suiteLegacy.txt`, `mutationCheck.txt`, `coverageCheck.txt`,
+  `checkDocsRun.txt`, `checkReadmeQuickStart.txt`, `descToolsReference.txt`; the defect records become
+  `coverageCheck_ce2f616.txt` and `mutationCheck_ce2f616.txt`; `testsAgainstUnfixed_v001.txt` and `_v002.txt` become
+  `testsAgainstUnfixedInterval.txt` and `testsAgainstUnfixedWarnings.txt`. Removed as superseded: `suite_v002*.txt`,
+  `suiteAfterFix*.txt`, `mutationCheck_v002.txt`, `*_v001_worktree.txt`, `checkDocsRun_v001.txt`.
+  `release/installCheck.m` (used for v1.1.0, not committed then) and its output are now in the repository.
 - README: define the ICC and the SEM before using them, and spell out every acronym on first use (PEFR, SD, ANOVA, ANCOVA); relate the SEM to the minimal detectable change (MDC = 1.96 × √2 × SEM), with a test.
 
 ## v1.1.1 -- 2026-12-08
@@ -117,6 +129,6 @@ comparison scenario distinguishing good agreement, systematic bias, and
 proportional/scale bias -- deliberately new content, not reusing the
 PEFR dataset already covered in the validation doc), and a 10-test suite.
 
-See `docs/README_MakingToolboxes_v001.md` (in the parent
+See `docs/README_MakingToolboxes_v002.md` (in the parent
 `PowerLawSimulationPreReg` project) for the general lessons this
 extraction drew on, from building `fractalnoise` first.

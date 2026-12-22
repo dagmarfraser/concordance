@@ -1,12 +1,13 @@
-function coverageCheck_v001(ref)
-%COVERAGECHECK_V001 Interval coverage and PEFR bounds for linCCC.
-%   coverageCheck_v001()          current working-tree linCCC
-%   coverageCheck_v001("ce2f616") linCCC at that commit (extracted to tempdir)
+function coverageCheck(ref)
+%COVERAGECHECK As v001, with the small-sample warning switched off.
+%   coverageCheck()          current working-tree linCCC
+%   coverageCheck("ce2f616") linCCC at that commit (extracted to tempdir)
 %   Also evaluates the variance as printed in Lin (1989) eq. 2 (coefficients
 %   4 and 2) and the DescTools form (2 and 1/2), computed here independently.
 arguments, ref (1,1) string = "worktree", end
 root = fileparts(fileparts(mfilename("fullpath")));
 cleanup = useVersion_local(root, ref); %#ok<NASGU>
+ws = warning("off", "linCCC:SmallSample"); restoreWarning = onCleanup(@() warning(ws)); %#ok<NASGU>
 p1 = [494,395,516,434,476,557,413,442,650,433,417,656,267,478,178,423,427]';
 p2 = [512,430,520,428,500,600,364,380,658,445,432,626,260,477,259,350,451]';
 L = linCCC(p1, p2);

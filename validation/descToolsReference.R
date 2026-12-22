@@ -1,4 +1,4 @@
-# Reference values stored in tests/testLinCCC.m. Run: Rscript validation/descToolsReference_v001.R
+# Reference values stored in tests/testLinCCC.m. Run: Rscript validation/descToolsReference.R
 suppressMessages(library(DescTools))
 cat("DescTools", as.character(packageVersion("DescTools")), "\n")
 cat("case alpha ccc lower upper C.b s.shift l.shift\n")

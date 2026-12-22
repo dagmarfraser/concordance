@@ -1,6 +1,6 @@
-function out = buildToolbox_v001(version)
-%BUILDTOOLBOX_V001 Package toolbox/ as release/Concordance Toolbox.mltbx (saved build script).
-%   out = buildToolbox_v001("1.1.0") builds the .mltbx with the same GUID as
+function out = buildToolbox(version)
+%BUILDTOOLBOX Package toolbox/ as release/Concordance Toolbox.mltbx (saved build script).
+%   out = buildToolbox("1.1.0") builds the .mltbx with the same GUID as
 %   v1.0.x, minimum release R2025a. The .mltbx is ignored by git; attach it to
 %   the GitHub Release.
 arguments

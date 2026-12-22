@@ -1,5 +1,5 @@
-function checkDocsRun_v001()
-%CHECKDOCSRUN_V001 Run the three shipped Live Code documents; report warnings.
+function checkDocsRun()
+%CHECKDOCSRUN Run the three shipped Live Code documents; report warnings.
 root = fileparts(fileparts(mfilename("fullpath")));
 addpath(fullfile(root, "toolbox"));
 set(groot, "defaultFigureVisible", "off");

@@ -1,5 +1,5 @@
-function runSuite_v001()
-%RUNSUITE_V001 Full test suite, results printed. Run: matlab -batch "cd validation; runSuite_v001"
+function runSuite()
+%RUNSUITE Full test suite, results printed. Run: matlab -batch "cd validation; runSuite"
 %   Set CONCORDANCE_LEGACY_DIR beforehand to include the legacy point-value test.
 root = fileparts(fileparts(mfilename("fullpath")));
 R = runtests(fullfile(root, "tests"));

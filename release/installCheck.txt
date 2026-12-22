@@ -1,0 +1,60 @@
+WARNING: package sun.awt.X11 not in java.desktop
+WARNING: package sun.awt.X11 not in java.desktop
+installed Concordance Toolbox 1.1.0 e638943e-982c-4acb-8c31-b3ee0ff5f824
+linCCC resolves to ~/Library/Application Support/MathWorks/MATLAB Add-Ons/Toolboxes/Concordance Toolbox/linCCC.m
+PEFR ccc 0.942742 CI [0.850492, 0.978726]; R CI [0.850492, 0.978726]
+Running testLinCCC
+[Warning: Name is nonexistent or not a directory:
+/private/var/folders/v8/z08hj8yx18d4w48h8r8x5r7r0000gp/T/tp138098d7_9ffa_43fe_a80e_200f4a59a20f/tests/../toolbox] 
+[> In path (line 89)
+In addpath (line 70)
+In testLinCCC/addToolboxAndLegacyPaths (line 22)]
+
+================================================================================
+testLinCCC/testMatchesSourceForSameData was filtered.
+    Test Diagnostic: linCCC_v001 not on path; skipping source-equivalence test.
+================================================================================
+.....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
+variance (Lin 1989: on target from n = 20, may underestimate at n = 10); treat
+it as approximate.] 
+[> In linCCC (line 141)
+In testLinCCC/testNaNPairwiseDeletion (line 84)]
+..Rscript (R) version 4.6.0 (2026-04-24)
+.Rscript (R) version 4.6.0 (2026-04-24)
+.Rscript (R) version 4.6.0 (2026-04-24)
+. zsh:1: command not found: Rscript
+[Warning: CompareR: Rscript not found (PATH or CONCORDANCE_RSCRIPT). Install R
+from https://www.r-project.org Returning rInfo.available=false.] 
+[> In linCCC>unavailable (line 296)
+In linCCC>linCCCCompareR (line 253)
+In linCCC (line 213)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 155)]
+.......... 
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = 0.9536 [0.9031, 0.9781]
+Precision (r)  = 0.9770
+Accuracy (Cb)  = 0.9761
+Location shift = -0.1520
+Scale shift    = 0.8516
+N              = 20
+
+Interpretation (McBride 2005):
+  Substantial agreement
+......Rscript (R) version 4.6.0 (2026-04-24)
+.... .....[Warning:
+"/private/var/folders/v8/z08hj8yx18d4w48h8r8x5r7r0000gp/T/tp138098d7_9ffa_43fe_a80e_200f4a59a20f/tests/../toolbox"
+not found in path.] 
+[> In rmpath (line 57)
+In testLinCCC>@()rmpath(toolboxDir) (line 23)]
+
+Done testLinCCC
+__________
+
+Failure Summary:
+
+     Name                                     Failed  Incomplete  Reason(s)
+    ======================================================================================
+     testLinCCC/testMatchesSourceForSameData              X       Filtered by assumption.
+INSTALLED TESTS pass 34 fail 0 incomplete 1 of 35
+uninstalled; environment as found
