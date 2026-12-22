@@ -61,7 +61,8 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testAlphaOutOfRangeErrors(testCase)
-            y1 = randn(20, 1); y2 = y1 + randn(20, 1) * 0.1;
+            y1 = randn(20, 1);
+            y2 = y1 + randn(20, 1) * 0.1;
             testCase.verifyError(@() linCCC(y1, y2, 0), "MATLAB:validators:mustBeInRange");
             testCase.verifyError(@() linCCC(y1, y2, 1), "MATLAB:validators:mustBeInRange");
             testCase.verifyError(@() linCCC(y1, y2, 1.5), "MATLAB:validators:mustBeInRange");
@@ -86,7 +87,8 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testDefaultRInfoWhenNotRequested(testCase)
-            y1 = randn(20, 1); y2 = y1 + randn(20, 1) * 0.1;
+            y1 = randn(20, 1);
+            y2 = y1 + randn(20, 1) * 0.1;
             result = linCCC(y1, y2);
             testCase.verifyFalse(result.rInfo.available);
             testCase.verifyEqual(result.rInfo.message, "CompareR not requested");
@@ -173,12 +175,18 @@ classdef testLinCCC < matlab.unittest.TestCase
             negY = [11.1,9.2,10.4,7.1,8.3,6.2,6.9,3.8,4.4,2.1,2.5,0.4]';
             % columns: alpha, ccc, lower, upper, C.b, s.shift, l.shift
             cases = {
-              pefr1, pefr2, [0.05 0.942742431427 0.850491873169 0.978726279170 0.999430693136 0.972509121336 0.019030250092]
-              pefr1, pefr2, [0.10 0.942742431427 0.871430224645 0.975028565697 0.999430693136 0.972509121336 0.019030250092]
-              x, shiftY,    [0.05 0.849767338799 0.687155040861 0.931297961832 0.853375254703 1.077281825028 0.581455791345]
-              x, scaleY,    [0.05 0.586563641274 0.337887103956 0.758688175399 0.593324553298 1.766634230252 1.018898443900]
-              x, scaleY,    [0.01 0.586563641274 0.245794898094 0.798293457391 0.593324553298 1.766634230252 1.018898443900]
-              x, negY,      [0.05 -0.954945774802 -0.998985850413 0.022917439803 0.989209141825 0.950401706261 -0.138667849864]
+              pefr1, pefr2, [0.05 0.942742431427 0.850491873169 0.978726279170 ...
+                             0.999430693136 0.972509121336 0.019030250092]
+              pefr1, pefr2, [0.10 0.942742431427 0.871430224645 0.975028565697 ...
+                             0.999430693136 0.972509121336 0.019030250092]
+              x, shiftY,    [0.05 0.849767338799 0.687155040861 0.931297961832 ...
+                             0.853375254703 1.077281825028 0.581455791345]
+              x, scaleY,    [0.05 0.586563641274 0.337887103956 0.758688175399 ...
+                             0.593324553298 1.766634230252 1.018898443900]
+              x, scaleY,    [0.01 0.586563641274 0.245794898094 0.798293457391 ...
+                             0.593324553298 1.766634230252 1.018898443900]
+              x, negY,      [0.05 -0.954945774802 -0.998985850413 0.022917439803 ...
+                             0.989209141825 0.950401706261 -0.138667849864]
               };
             for i = 1:size(cases, 1)
                 ref = cases{i, 3};
@@ -194,10 +202,13 @@ classdef testLinCCC < matlab.unittest.TestCase
             % 95% interval must cover it about 95% of the time at n = 30.
             % Monte Carlo SE at 4000 draws is about 0.0035.
             stream = RandStream("mt19937ar", "Seed", 20261130);
-            n = 30; M = 4000;
+            n = 30;
+            M = 4000;
             pars = [0.9 0 1; 0.9 0.5 1; 0.7 0.5 1.25; 0.5 1 1];   % rho, shift, sd2
             for k = 1:size(pars, 1)
-                rho = pars(k, 1); mu = pars(k, 2); sd2 = pars(k, 3);
+                rho = pars(k, 1);
+                mu = pars(k, 2);
+                sd2 = pars(k, 3);
                 truth = 2 * rho * sd2 / (1 + sd2^2 + mu^2);
                 hit = false(M, 1);
                 for m = 1:M
@@ -211,8 +222,11 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testSymmetry(testCase)
-            rng(7); a = randn(25, 1); b = 0.3 + 1.2 * a + 0.5 * randn(25, 1);
-            ab = linCCC(a, b); ba = linCCC(b, a);
+            rng(7);
+            a = randn(25, 1);
+            b = 0.3 + 1.2 * a + 0.5 * randn(25, 1);
+            ab = linCCC(a, b);
+            ba = linCCC(b, a);
             testCase.verifyEqual([ab.ccc ab.LowerCI ab.UpperCI], ...
                 [ba.ccc ba.LowerCI ba.UpperCI], "AbsTol", 1e-12);
             testCase.verifyEqual(ab.u, -ba.u, "AbsTol", 1e-12);
@@ -220,7 +234,8 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testIdenticalVectorsGiveOneAndNoInterval(testCase)
-            rng(8); a = randn(25, 1);
+            rng(8);
+            a = randn(25, 1);
             res = linCCC(a, a);
             testCase.verifyEqual(res.ccc, 1, "AbsTol", 1e-12);
             testCase.verifyTrue(all(isnan([res.LowerCI res.UpperCI res.seZ])), ...
@@ -229,8 +244,11 @@ classdef testLinCCC < matlab.unittest.TestCase
 
         function testClosedFormsAndDecomposition(testCase)
             suppressSmallSample(testCase);
-            x = [2 4 5 7 11 12 15]'; s = var(x, 1); m = mean(x);
-            c = 1.7; k = 1.4;
+            x = [2 4 5 7 11 12 15]';
+            s = var(x, 1);
+            m = mean(x);
+            c = 1.7;
+            k = 1.4;
             shifted = linCCC(x, x + c);
             testCase.verifyEqual(shifted.ccc, 2*s / (2*s + c^2), "AbsTol", 1e-12);
             testCase.verifyEqual(shifted.u, -c / sqrt(s), "AbsTol", 1e-12);
@@ -263,7 +281,9 @@ classdef testLinCCC < matlab.unittest.TestCase
 
         function testInfiniteInputErrors(testCase)
             suppressSmallSample(testCase);
-            x = (1:10)'; y = x; y(4) = Inf;
+            x = (1:10)';
+            y = x;
+            y(4) = Inf;
             testCase.verifyError(@() linCCC(x, y), "linCCC:NonFiniteInput");
             testCase.verifyError(@() linCCC(-y, x), "linCCC:NonFiniteInput");
         end
@@ -271,18 +291,25 @@ classdef testLinCCC < matlab.unittest.TestCase
         function testSmallSampleWarnsBelowTwenty(testCase)
             % Lin (1989, p. 260): the asymptotic variance was on target for
             % n of 20 or larger and could underestimate at n = 10.
-            rng(9); a = randn(19, 1); b = a + 0.3 * randn(19, 1);
+            rng(9);
+            a = randn(19, 1);
+            b = a + 0.3 * randn(19, 1);
             testCase.verifyWarning(@() linCCC(a, b), "linCCC:SmallSample");
             testCase.verifyWarning(@() linCCC(a(1:3), b(1:3)), "linCCC:SmallSample");
         end
 
         function testNoSmallSampleWarningAtTwenty(testCase)
-            rng(9); a = randn(20, 1); b = a + 0.3 * randn(20, 1);
+            rng(9);
+            a = randn(20, 1);
+            b = a + 0.3 * randn(20, 1);
             testCase.verifyWarningFree(@() linCCC(a, b));
         end
 
         function testSmallSampleCountsPairsAfterNaNRemoval(testCase)
-            rng(9); a = randn(20, 1); b = a + 0.3 * randn(20, 1); a(4) = NaN;
+            rng(9);
+            a = randn(20, 1);
+            b = a + 0.3 * randn(20, 1);
+            a(4) = NaN;
             testCase.verifyWarning(@() linCCC(a, b), "linCCC:SmallSample");
         end
 
@@ -308,7 +335,8 @@ classdef testLinCCC < matlab.unittest.TestCase
 
         function testCompareRWithUndefinedIntervalStaysNumeric(testCase)
             testCase.assumeTrue(~isempty(which_test_rscript()), "Rscript not available.");
-            rng(8); a = randn(25, 1);
+            rng(8);
+            a = randn(25, 1);
             res = linCCC(a, a, 0.05, CompareR=true);
             testCase.verifyTrue(res.rInfo.available);
             testCase.verifyClass(res.rInfo.LowerCI, "double");
@@ -345,7 +373,8 @@ classdef testLinCCC < matlab.unittest.TestCase
 
         function testNonFiniteRResultIsNotAvailable(testCase)
             testCase.assumeFalse(ispc, "Unix shell stand-in.");
-            d = tempFolder(testCase); exe = fullfile(d, "Rscript");
+            d = tempFolder(testCase);
+            exe = fullfile(d, "Rscript");
             % writes NA values to the result file named in the R script
             writelines(["#!/bin/sh"
                 "out=$(sed -n 's/^write.csv(result_df, ""\([^""]*\)"".*/\1/p' ""$1"")"
@@ -353,13 +382,15 @@ classdef testLinCCC < matlab.unittest.TestCase
             fileattrib(exe, "+x", "u");
             useRscript(testCase, exe);
             verifyUnavailable(testCase, "linCCC:RFailed");
-            rng(4); a = randn(25, 1);
+            rng(4);
+            a = randn(25, 1);
             res = testCase.verifyWarning(@() linCCC(a, a + randn(25, 1), 0.05, CompareR=true), "linCCC:RFailed");
             testCase.verifySubstring(res.rInfo.message, "no finite CCC");
         end
 
         function testFindRscriptSplitsWindowsStylePath(testCase)
-            root = tempFolder(testCase); touch(fullfile(root, "Rscript.exe"));
+            root = tempFolder(testCase);
+            touch(fullfile(root, "Rscript.exe"));
             testCase.verifyEqual(concordance.internal.findRscript(true, "C:\nowhere;" + root, ""), ...
                 string(fullfile(root, "Rscript.exe")));
         end
@@ -372,7 +403,8 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testFindRscriptOnUnixSplitsPathAndHonoursOverride(testCase)
-            root = tempFolder(testCase); touch(fullfile(root, "Rscript"));
+            root = tempFolder(testCase);
+            touch(fullfile(root, "Rscript"));
             exe = string(fullfile(root, "Rscript"));
             testCase.verifyEqual(concordance.internal.findRscript(false, "/nowhere:" + root, ""), exe);
             testCase.verifyEqual(concordance.internal.findRscript(false, "/nowhere", exe), exe);
@@ -398,7 +430,10 @@ end
 function exe = fakeRscript(testCase, exitCode, subfolder)
 % A stand-in for Rscript that only returns the given exit code.
 d = tempFolder(testCase);
-if nargin > 2, d = fullfile(d, subfolder); mkdir(d); end
+if nargin > 2
+    d = fullfile(d, subfolder);
+    mkdir(d);
+end
 if ispc
     exe = fullfile(d, "Rscript.bat");
     writelines(["@echo off"; "exit /b " + exitCode], exe);
@@ -417,7 +452,9 @@ testCase.addTeardown(@() setenv("CONCORDANCE_RSCRIPT", old));
 end
 
 function verifyUnavailable(testCase, warningId)
-rng(4); a = randn(25, 1); b = a + 0.2 * randn(25, 1);
+rng(4);
+a = randn(25, 1);
+b = a + 0.2 * randn(25, 1);
 res = testCase.verifyWarning(@() linCCC(a, b, 0.05, CompareR=true), warningId);
 testCase.verifyFalse(res.rInfo.available);
 testCase.verifyTrue(all(isnan([res.rInfo.ccc res.rInfo.gap res.rInfo.LowerCI res.rInfo.UpperCI])));

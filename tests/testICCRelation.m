@@ -33,12 +33,14 @@ classdef testICCRelation < matlab.unittest.TestCase
         end
 
         function testVisitShiftLowersCCCButNotConsistencyICC(testCase)
-            y1 = testCase.Pefr1; y2 = testCase.Pefr2;
+            y1 = testCase.Pefr1;
+            y2 = testCase.Pefr2;
             before = iccForms(y1, y2);
             after = iccForms(y1, y2 + 50);
             testCase.verifyEqual(after.iccC, before.iccC, "RelTol", 1e-12);
             testCase.verifyLessThan(after.iccA, before.iccA - 0.05);
-            sBefore = linCCC(y1, y2); sAfter = linCCC(y1, y2 + 50);
+            sBefore = linCCC(y1, y2);
+            sAfter = linCCC(y1, y2 + 50);
             testCase.verifyLessThan(sAfter.ccc, sBefore.ccc - 0.05);
             testCase.verifyEqual(sAfter.r, sBefore.r, "RelTol", 1e-12);
         end
@@ -72,7 +74,8 @@ classdef testICCRelation < matlab.unittest.TestCase
         function testRepeatedMeasuresANOVALinks(testCase)
             % Two visits: SEM = sqrt(MS_error) = SD of the differences / sqrt(2),
             % and the visits F test is the paired t-test squared.
-            y1 = testCase.Pefr1; y2 = testCase.Pefr2 + 30;
+            y1 = testCase.Pefr1;
+            y2 = testCase.Pefr2 + 30;
             m = iccForms(y1, y2);
             d = y2 - y1;
             testCase.verifyEqual(sqrt(m.varError), std(d) / sqrt(2), "RelTol", 1e-12);
@@ -88,16 +91,20 @@ classdef testICCRelation < matlab.unittest.TestCase
             testCase.verifyEqual(mdc, 1.96 * std(d), "RelTol", 1e-12);
             % Simulation: with no real change, about 5% of people exceed the MDC.
             rng(20261210);
-            n = 2e5; sem = 0.7;
+            n = 2e5;
+            sem = 0.7;
             t = 10 * randn(n, 1);
-            y1 = t + sem * randn(n, 1); y2 = t + sem * randn(n, 1);
+            y1 = t + sem * randn(n, 1);
+            y2 = t + sem * randn(n, 1);
             testCase.verifyEqual(mean(abs(y2 - y1) > 1.96 * sqrt(2) * sem), 0.05, "AbsTol", 0.003);
         end
 
         function testAttenuationOfGroupEffectBySqrtICC(testCase)
             % Simulation: true effect size 0.5, reliability 0.6.
             rng(20261208);
-            n = 2e5; icc = 0.6; dTrue = 0.5;
+            n = 2e5;
+            icc = 0.6;
+            dTrue = 0.5;
             sdErr = sqrt((1 - icc) / icc);           % true-score SD is 1
             a = randn(n, 1) + sdErr * randn(n, 1);
             b = dTrue + randn(n, 1) + sdErr * randn(n, 1);
@@ -108,7 +115,8 @@ classdef testICCRelation < matlab.unittest.TestCase
         function testANCOVASlopeAndResidualSD(testCase)
             % Simulation: two visits with equal spread, reliability 0.7.
             rng(20261209);
-            n = 2e5; icc = 0.7;
+            n = 2e5;
+            icc = 0.7;
             sdErr = sqrt((1 - icc) / icc);
             t = randn(n, 1);
             y1 = t + sdErr * randn(n, 1);
@@ -125,7 +133,8 @@ classdef testICCRelation < matlab.unittest.TestCase
             % Balanced data with subject variance above error: REML equals the ANOVA estimates.
             testCase.assumeTrue(exist("fitlme", "file") == 2, ...
                 "Statistics and Machine Learning Toolbox not available.");
-            y1 = testCase.Pefr1; y2 = testCase.Pefr2 + 30;
+            y1 = testCase.Pefr1;
+            y2 = testCase.Pefr2 + 30;
             n = numel(y1);
             tbl = table([y1; y2], categorical([ones(n,1); 2*ones(n,1)]), ...
                 categorical([(1:n)'; (1:n)']), 'VariableNames', {'y', 'visit', 'subject'});

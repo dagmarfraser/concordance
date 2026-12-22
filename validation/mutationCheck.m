@@ -1,16 +1,24 @@
 function mutationCheck()
 %MUTATIONCHECK Mutate a temporary copy of the toolbox and run its tests.
-%   The 12 mutations of v001 plus mutations of the warning and R-comparison
-%   code. The repository is never modified. Legacy test left disabled.
+%   The 12 mutations of the first check plus mutations of the warning and
+%   R-comparison code. The repository is never modified. The legacy test
+%   stays disabled. Prints one line per mutant.
 root = fileparts(fileparts(mfilename("fullpath")));
 setenv("CONCORDANCE_LEGACY_DIR", "");
-tmp = string(tempname); mkdir(tmp);
-clean = onCleanup(@() rmdir(tmp, "s"));
-copyfile(fullfile(root,"toolbox"), fullfile(tmp,"toolbox"));
-mkdir(fullfile(tmp,"tests")); copyfile(fullfile(root,"tests","testLinCCC.m"), fullfile(tmp,"tests"));
-L = "linCCC.m"; F = "+concordance/+internal/findRscript.m";
-C = "+concordance/+internal/rscriptCommand.m"; T = "+concordance/+internal/rscriptText.m";
-mut = [ ...
+copyFolder = string(tempname);
+mkdir(copyFolder);
+removeCopy = onCleanup(@() rmdir(copyFolder, "s"));
+copyfile(fullfile(root, "toolbox"), fullfile(copyFolder, "toolbox"));
+mkdir(fullfile(copyFolder, "tests"));
+copyfile(fullfile(root, "tests", "testLinCCC.m"), fullfile(copyFolder, "tests"));
+
+L = "linCCC.m";
+F = "+concordance/+internal/findRscript.m";
+C = "+concordance/+internal/rscriptCommand.m";
+T = "+concordance/+internal/rscriptText.m";
+W = "+concordance/+internal/warnIfUntestedPlatform.m";
+% Each row: mutant name, file, the exact text replaced, the replacement. The first row changes nothing.
+mutants = [ ...
  "none (control)",  L, "linCCC", "linCCC"
  "n-1 variances",   L, "var1 = var(y1, 1);", "var1 = var(y1, 0);"
  "cov n-1",         L, "(y2 - mu2)) / n;", "(y2 - mu2)) / (n - 1);"
@@ -29,33 +37,52 @@ mut = [ ...
  "no Inf check",    L, "if any(isinf(y1)) || any(isinf(y2))", "if false"
  "small n <= 20",   L, "if n < 20", "if n <= 20"
  "small n < 10",    L, "if n < 20", "if n < 10"
- "fail = available",L, "struct(""available"", false, ""ccc"", NaN, ""gap""", "struct(""available"", true, ""ccc"", NaN, ""gap"""
+ "fail = available", L, ...
+     "struct(""available"", false, ""ccc"", NaN, ""gap""", ...
+     "struct(""available"", true, ""ccc"", NaN, ""gap"""
  "silent failure",  L, "warning(id, ""%s"",", "disp("""" + "
  "DescTools code",  L, "if status == 3", "if status == 33"
  "no CCC check",    L, "if ~isfinite(values(1))", "if false"
- "R bounds swapped",L, """LowerCI"", values(2), ""UpperCI"", values(3)", """LowerCI"", values(3), ""UpperCI"", values(2)"
- "override falls back", F, "    return" + newline + "end" + newline + "if isWindows", "    if exe ~= """", return, end" + newline + "end" + newline + "if isWindows"
+ "R bounds swapped", L, ...
+     """LowerCI"", values(2), ""UpperCI"", values(3)", ...
+     """LowerCI"", values(3), ""UpperCI"", values(2)"
+ "override falls back", F, ...
+     "    return" + newline + "end" + newline + "if isWindows", ...
+     "    if exe ~= """", return, end" + newline + "end" + newline + "if isWindows"
  "win separator",   F, "separator = "";""", "separator = "":"""
- "no Windows warn", "+concordance/+internal/warnIfUntestedPlatform.m", "if isWindows", "if false"
+ "no Windows warn", W, "if isWindows", "if false"
  "no call",         C, """call """"""", """"""""""
  "no unix escape",  C, "replace(s, ""'"", ""'\''"")", "s"
  "backslashes kept",T, "replace(f, ""\"", ""/"")", "f"
  "alpha not 1-a",   T, "conf.level = 1 - %.17g", "conf.level = 0.95 + 0*%.17g"];
-addpath(fullfile(tmp,"toolbox")); back = onCleanup(@() rmpath(fullfile(tmp,"toolbox")));
-survived = 0;
-for i = 1:size(mut,1)
-    file = fullfile(tmp, "toolbox", mut(i,2)); src = string(fileread(file));
-    assert(contains(src, mut(i,3)), "mutation target missing: %s", mut(i,1));
-    writelines(replace(src, mut(i,3), mut(i,4)), file); clear linCCC testLinCCC; clear functions; rehash
-    evalc('R = runtests(fullfile(tmp,"tests","testLinCCC.m"));');
-    writelines(src, file);
-    n = sum([R.Failed]);
+addpath(fullfile(copyFolder, "toolbox"));
+removePath = onCleanup(@() rmpath(fullfile(copyFolder, "toolbox")));
+nSurvived = 0;
+for i = 1:size(mutants, 1)
+    [name, file, original, replacement] = deal(mutants(i, 1), mutants(i, 2), mutants(i, 3), mutants(i, 4));
+    target = fullfile(copyFolder, "toolbox", file);
+    src = string(fileread(target));
+    assert(contains(src, original), "mutation target missing: %s", name);
+    writelines(replace(src, original, replacement), target);
+    % Clear cached functions so the tests load the mutant.
+    clear linCCC testLinCCC
+    clear functions %#ok<CLFUNC>
+    rehash
+    evalc('results = runtests(fullfile(copyFolder, "tests", "testLinCCC.m"));');
+    writelines(src, target);
+    nFailed = sum([results.Failed]);
     if i == 1
-        fprintf("%-20s failed %2d of %d (incomplete %d)\n", mut(i,1), n, numel(R), sum([R.Incomplete]));
+        fprintf("%-20s failed %2d of %d (incomplete %d)\n", name, nFailed, numel(results), ...
+            sum([results.Incomplete]));
     else
-        if n == 0, st = "SURVIVED"; survived = survived + 1; else, st = "caught"; end
-        fprintf("%-20s failed %2d : %s\n", mut(i,1), n, st);
+        if nFailed == 0
+            state = "SURVIVED";
+            nSurvived = nSurvived + 1;
+        else
+            state = "caught";
+        end
+        fprintf("%-20s failed %2d : %s\n", name, nFailed, state);
     end
 end
-fprintf("MUTATION %d of %d survived (first 12 are the v001 set)\n", survived, size(mut,1)-1);
+fprintf("MUTATION %d of %d survived (first 12 are the v001 set)\n", nSurvived, size(mutants, 1) - 1);
 end
