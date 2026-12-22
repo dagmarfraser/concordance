@@ -81,9 +81,10 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   Point values and confidence bounds are tested against R DescTools::CCC()
 %   0.99.60 (stored reference values, and live when R is present), against
 %   closed forms and symmetry properties, and by a seeded coverage simulation.
-%   validation/ holds the coverage and mutation checks. In simulation the
-%   nominal 95% interval covered 91.3 to 95.3% for n = 10 to 100, lowest at
-%   small n, under bivariate normal data; non-normal data were not tested.
+%   validation/ holds the coverage and mutation checks. In simulation, under
+%   bivariate normal data, the nominal 95% interval covers a little less than
+%   95% at small n (validation/outputs/coverageCheck.txt); non-normal data
+%   were not tested.
 %   Releases up to v1.0.1 returned a wrong (far too wide) interval: their
 %   validation compared the point value only.
 %
@@ -259,7 +260,7 @@ base = string(tempname);
 dataFile = base + "_data.csv";
 resultFile = base + "_result.csv";
 scriptFile = base + "_ccc.R";
-cleanup = onCleanup(@() deleteIfPresent([dataFile resultFile scriptFile])); %#ok<NASGU>
+cleanup = onCleanup(@() deleteIfPresent([dataFile resultFile scriptFile]));
 
 try
     writematrix([y1, y2], dataFile);
@@ -293,6 +294,7 @@ rInfo = struct("available", true, "ccc", values(1), "gap", abs(cccMatlab - value
 end
 
 function rInfo = unavailable(id, message)
+% Warns with the given identifier and returns an empty rInfo.
 warning(id, "%s", "CompareR: " + message + " Returning rInfo.available=false.");
 rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
     "LowerCI", NaN, "UpperCI", NaN, "message", string(message));
@@ -300,12 +302,16 @@ end
 
 function x = asNumber(x)
 % read.csv writes NA for an undefined bound, which may be imported as text.
-if ~isnumeric(x), x = str2double(string(x)); end
+if ~isnumeric(x)
+    x = str2double(string(x));
+end
 x = double(x(1));
 end
 
 function deleteIfPresent(files)
 for f = files
-    if isfile(f), delete(f); end
+    if isfile(f)
+        delete(f);
+    end
 end
 end
