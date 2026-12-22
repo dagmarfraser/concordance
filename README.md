@@ -118,7 +118,9 @@ warns and returns `rInfo.available = false`.
   shift, negative agreement and several levels. Also against live R when
   present.
 - Interval coverage by seeded simulation with a known CCC. The nominal 95%
-  interval covered 91.3 to 95.3% for n = 10 to 100, lowest at small n.
+  interval covered 91.0 to 95.4% for n = 10 to 100, lowest at small n, with
+  each case drawn from its own random substream; two further master seeds give
+  91.1 to 95.4% and 90.8 to 95.4%.
 - Closed forms, symmetry, `ccc = r * Cb`, behaviour at |CCC| = 1 and at zero
   correlation, input checks and R failure paths.
 - Mutation checks: 29 deliberate errors introduced into a copy of the code.

@@ -7,7 +7,7 @@ The scripts print their results; each output file is the console text of one run
 |---|---|---|
 | `runSuite.m` | `matlab -batch "cd validation; runSuite"` | `suite.txt`, `suiteLegacy.txt` (CONCORDANCE_LEGACY_DIR set) |
 | `mutationCheck.m` | `mutationCheck()` | `mutationCheck.txt` |
-| `coverageCheck.m` | `coverageCheck()` | `coverageCheck.txt` |
+| `coverageCheck.m` | `coverageCheck()` | `coverageCheck.txt`, `coverageCheckManifest.csv` (three master seeds, one substream per cell) |
 | `checkDocsRun.m` | `checkDocsRun()` | `checkDocsRun.txt` |
 | `checkReadmeQuickStart.m` | `checkReadmeQuickStart()` | `checkReadmeQuickStart.txt` |
 | `descToolsReference.R` | `Rscript validation/descToolsReference.R` | `descToolsReference.txt` |

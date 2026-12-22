@@ -16,6 +16,10 @@
   `testsAgainstUnfixedInterval.txt` and `testsAgainstUnfixedWarnings.txt`. Removed as superseded: `suite_v002*.txt`,
   `suiteAfterFix*.txt`, `mutationCheck_v002.txt`, `*_v001_worktree.txt`, `checkDocsRun_v001.txt`.
   `release/installCheck.m` (used for v1.1.0, not committed then) and its output are now in the repository.
+- `validation/coverageCheck.m` follows the seed practice: each case and sample size draws from its own substream
+  (threefry4x64_20, numbered from the cell's identity), three master seeds are run (20261130, 1729, 271828) and a
+  manifest is saved. Coverage of the nominal 95% interval, quoted in the README and `WhyValidatedAgainstR`, moves from
+  91.3 to 95.3% to 91.0 to 95.4% (the other two masters: 91.1 to 95.4%, 90.8 to 95.4%). `linCCC` is unchanged.
 - README: define the ICC and the SEM before using them, and spell out every acronym on first use (PEFR, SD, ANOVA, ANCOVA); relate the SEM to the minimal detectable change (MDC = 1.96 × √2 × SEM), with a test.
 
 ## v1.1.1 -- 2026-12-08
