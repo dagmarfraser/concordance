@@ -21,7 +21,7 @@
   manifest is saved. Coverage of the nominal 95% interval, quoted in the README and `WhyValidatedAgainstR`, moves from
   91.3 to 95.3% to 91.0 to 95.4% (the other two masters: 91.1 to 95.4%, 90.8 to 95.4%). `linCCC` is unchanged.
 - Sources checked, no change to any computed value. The two variance coefficients that differ from the 1989 print are
-  Lin's (2000) correction, as stated by McBride (2005, footnote 23). The help, README and documents now say that McBride
+  Lin's (2000, item 3) correction, checked in the letter itself. The help, README and documents now say that McBride
   compares the lower one-sided 95% limit, not the CCC, with the agreement bands. The limit of 20 pairs for
   `linCCC:SmallSample` is labelled as our own convention, based on `validation/coverageCheck.m`; the warning text no
   longer credits it to Lin (1989). DescTools is cited as Signorell (2025) throughout.

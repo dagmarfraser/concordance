@@ -82,8 +82,8 @@ example that separates good agreement from offset and scale bias.
 
 The interval uses the large-sample variance of Lin (1989), assuming bivariate
 normal data. Two of its coefficients differ from the 1989 print: they are the
-corrected ones of Lin (2000), as given by McBride (2005, eq. A.9 and footnote
-23). The bounds match R's `DescTools::CCC()`.
+corrected ones of Lin (2000, item 3), also given by McBride (2005, eq. A.9).
+The bounds match R's `DescTools::CCC()`.
 
 With no output argument, `linCCC` prints one of McBride's (2005) bands (almost
 perfect above 0.99, substantial above 0.95, moderate above 0.90, otherwise
@@ -243,7 +243,8 @@ deliberately break the code (see Validation). We have not run either of the two 
 - Lin LI-K (1989). A concordance correlation coefficient to evaluate
   reproducibility. Biometrics 45(1):255-268. doi:10.2307/2532051
 - Lin LI-K (2000). A note on the concordance correlation coefficient.
-  Biometrics 56(1):324-325. doi:10.1111/j.0006-341X.2000.00324.x
+  Biometrics 56(1):324-325. doi:10.1111/j.0006-341X.2000.00324.x (A letter,
+  printed under "Corrections".)
 - Carrasco JL, Jover L (2003). Estimating the generalized concordance
   correlation coefficient through variance components. Biometrics
   59(4):849-858. doi:10.1111/j.0006-341X.2003.00099.x

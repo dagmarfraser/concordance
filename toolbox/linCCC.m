@@ -100,8 +100,8 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   reproducibility. Biometrics 45(1):255-268.
 %   Lin LI-K (2000). A note on the concordance correlation coefficient.
 %   Biometrics 56(1):324-325. doi:10.1111/j.0006-341X.2000.00324.x
-%   [Corrects two coefficients of the variance; we have this from McBride
-%   (2005, footnote 23), not from the note itself]
+%   [Letter, printed under "Corrections". Its item 3 corrects two
+%   coefficients of the variance of Z]
 %   McBride GB (2005). A proposal for strength-of-agreement criteria
 %   for Lin's concordance correlation coefficient. NIWA Client Report
 %   HAM2005-062.
@@ -182,8 +182,8 @@ Cb = 2 / (v + 1 / v + u^2);
 %% Confidence interval via Z-transformation
 % Large-sample variance of Z = atanh(ccc) under bivariate normality (Lin
 % 1989, eq. 2). The coefficients of the u^2 and u^4 terms are 2 and 1/2, as
-% corrected by Lin (2000); the 1989 print has 4 and 2 (McBride, 2005, eq. A.9
-% and footnote 23). R's DescTools::CCC uses the same. Written with Cb = ccc / r,
+% corrected by Lin (2000, item 3); the 1989 print has 4 and 2. McBride (2005,
+% eq. A.9) and R's DescTools::CCC use the same. Written with Cb = ccc / r,
 % so that ccc^2/r^2 = Cb^2 and nothing is divided by r (finite at r = 0).
 if abs(ccc) < 1
     Z = atanh(ccc);
