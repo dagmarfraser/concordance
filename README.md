@@ -81,9 +81,15 @@ example that separates good agreement from offset and scale bias.
 `DescTools` defines both the other way round.
 
 The interval uses the large-sample variance of Lin (1989), assuming bivariate
-normal data, with the coefficients used by R's `DescTools::CCC()`. Two
-coefficients differ from the 1989 print; we understand this to be Lin's 2000
-correction. The bounds match `DescTools`.
+normal data. Two of its coefficients differ from the 1989 print: they are the
+corrected ones of Lin (2000), as given by McBride (2005, eq. A.9 and footnote
+23). The bounds match R's `DescTools::CCC()`.
+
+With no output argument, `linCCC` prints one of McBride's (2005) bands (almost
+perfect above 0.99, substantial above 0.95, moderate above 0.90, otherwise
+poor). McBride compares the lower one-sided 95% confidence limit with these
+bands; `linCCC` prints the band of the CCC itself, which is more generous. For
+McBride's reading, compare `LowerCI` from `linCCC(y1, y2, 0.10)` with the bands.
 
 ## Input checks
 
@@ -91,7 +97,9 @@ correction. The bounds match `DescTools`.
 - A constant input is an error (`linCCC:ConstantInput`).
 - Unequal lengths, or fewer than 3 pairs, are errors.
 - Fewer than 20 pairs gives a warning (`linCCC:SmallSample`). Treat the
-  interval as approximate.
+  interval as approximate. The limit of 20 is our own convention, based on
+  `validation/coverageCheck.m`: the nominal 95% interval covered as little as
+  91% at 10 pairs. McBride (2005) advises at least 25, preferably 50.
 - At |CCC| = 1 the interval is `NaN`.
 
 ## Optional comparison with R
@@ -235,12 +243,12 @@ deliberately break the code (see Validation). We have not run either of the two 
 - Lin LI-K (1989). A concordance correlation coefficient to evaluate
   reproducibility. Biometrics 45(1):255-268. doi:10.2307/2532051
 - Lin LI-K (2000). A note on the concordance correlation coefficient.
-  Biometrics 56(1):324-325.
+  Biometrics 56(1):324-325. doi:10.1111/j.0006-341X.2000.00324.x
 - Carrasco JL, Jover L (2003). Estimating the generalized concordance
   correlation coefficient through variance components. Biometrics
   59(4):849-858. doi:10.1111/j.0006-341X.2003.00099.x
 - McBride GB (2005). A proposal for strength-of-agreement criteria for Lin's
-  concordance correlation coefficient. NIWA Client Report.
+  concordance correlation coefficient. NIWA Client Report HAM2005-062.
 - McGraw KO, Wong SP (1996). Forming inferences about some intraclass
   correlation coefficients. Psychological Methods 1(1):30-46.
   doi:10.1037/1082-989X.1.1.30

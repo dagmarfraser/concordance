@@ -289,8 +289,7 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testSmallSampleWarnsBelowTwenty(testCase)
-            % Lin (1989, p. 260): the asymptotic variance was on target for
-            % n of 20 or larger and could underestimate at n = 10.
+            % The limit of 20 is our own convention: see validation/coverageCheck.m.
             rng(9);
             a = randn(19, 1);
             b = a + 0.3 * randn(19, 1);

@@ -28,7 +28,8 @@ disp(result)
 %[text] - CCC 0.95-0.99: substantial agreement
 %[text] - CCC 0.90-0.95: moderate agreement
 %[text] - CCC \< 0.90: poor agreement \
-%[text] Calling with no output argument prints this interpretation directly:
+%[text] McBride compares the lower one-sided 95% confidence limit with these bands, not the CCC itself. That limit is `LowerCI` from `linCCC(methodA, methodB, 0.10)`.
+%[text] Calling with no output argument prints the band of the CCC itself, which is the more generous reading:
 linCCC(methodA, methodB);
 %%
 %[text] ## Why CCC, not just Pearson r

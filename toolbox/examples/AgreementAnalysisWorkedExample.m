@@ -53,7 +53,7 @@ end
 %%
 %[text] All three scatter plots look like a strong linear relationship at a glance -- the visual difference between them is subtle. The CCC values make the distinction explicit and quantifiable in a way eyeballing a scatter plot does not reliably do.
 %[text] ## Reporting the result
-%[text] A defensible write-up states the CCC, its confidence interval, the sample size, and the McBride (2005) interpretation band -- not just a bare number:
+%[text] A defensible write-up states the CCC, its confidence interval, the sample size, and the McBride (2005) interpretation band -- not just a bare number. The sentence below takes the band of the CCC itself; McBride takes the band of the lower one-sided 95% limit, which is stricter:
 fprintf("\nExample reportable sentence:\n");
 fprintf("""Agreement between Device A and Device B was %s (CCC = %.3f, 95%% CI [%.3f, %.3f], n = %d).""\n", ...
     lower(string(interpretCCC(result2.ccc))), result2.ccc, result2.LowerCI, result2.UpperCI, result2.n);

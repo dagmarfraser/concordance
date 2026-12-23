@@ -20,7 +20,7 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %           "alpha" (spectral exponent) terminology used in the
 %           unrelated fractalnoise toolbox, if you have both installed.
 %   CompareR - Name-value, default false. If true, also computes CCC via
-%           R's DescTools::CCC() (Signorell, 2024) on the same data for
+%           R's DescTools::CCC() (Signorell, 2025) on the same data for
 %           independent cross-validation, returned in rInfo. See
 %           R DEPENDENCY POLICY below.
 %
@@ -52,11 +52,15 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   NaN removal), linCCC:NonFiniteInput (Inf), linCCC:ConstantInput.
 %   At |CCC| = 1 the interval is NaN.
 %
-% INTERPRETATION (McBride, 2005):
+% INTERPRETATION (bands from McBride, 2005):
 %   CCC > 0.99   : Almost perfect agreement
 %   CCC 0.95-0.99: Substantial agreement
 %   CCC 0.90-0.95: Moderate agreement
 %   CCC < 0.90   : Poor agreement
+%   McBride compares the lower one-sided 95% confidence limit with these
+%   bands, not the CCC itself. The printed label uses the CCC, so it is the
+%   more generous of the two. For McBride's reading, compare LowerCI from
+%   linCCC(y1, y2, 0.10) with the bands.
 %
 % FORMULA:
 %   rho_c = 2*sigma_12 / (sigma_1^2 + sigma_2^2 + (mu_1 - mu_2)^2)
@@ -75,7 +79,10 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   (linCCC:CompareRUntestedWindows) and attempts the call.
 %
 % WARNINGS:
-%   linCCC:SmallSample when fewer than 20 pairs remain (interval approximate).
+%   linCCC:SmallSample when fewer than 20 pairs remain. The limit of 20 is our
+%   own convention: in validation/coverageCheck.m the nominal 95% interval
+%   covered as little as 91% at n = 10, 93% at n = 17 and 94% at n = 30.
+%   McBride (2005) advises at least 25 pairs, and preferably 50.
 %
 % VALIDATION:
 %   Point values and confidence bounds are tested against R DescTools::CCC()
@@ -92,9 +99,12 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   Lin LI-K (1989). A concordance correlation coefficient to evaluate
 %   reproducibility. Biometrics 45(1):255-268.
 %   Lin LI-K (2000). A note on the concordance correlation coefficient.
-%   Biometrics 56(1):324-325. [Correction to variance formula]
+%   Biometrics 56(1):324-325. doi:10.1111/j.0006-341X.2000.00324.x
+%   [Corrects two coefficients of the variance; we have this from McBride
+%   (2005, footnote 23), not from the note itself]
 %   McBride GB (2005). A proposal for strength-of-agreement criteria
-%   for Lin's concordance correlation coefficient. NIWA Client Report.
+%   for Lin's concordance correlation coefficient. NIWA Client Report
+%   HAM2005-062.
 %   Bland JM, Altman DG (1986). Statistical methods for assessing
 %   agreement between two methods of clinical measurement. Lancet
 %   327:307-310.
@@ -141,7 +151,7 @@ end
 if n < 20
     warning("linCCC:SmallSample", ...
         "Only %d pairs. The confidence interval rests on a large-sample variance " + ...
-        "(Lin 1989: on target from n = 20, may underestimate at n = 10); treat it as approximate.", n);
+        "and covered as little as 91%% instead of 95%% at n = 10 in our simulations; treat it as approximate.", n);
 end
 
 %% Compute sample statistics
@@ -171,10 +181,10 @@ Cb = 2 / (v + 1 / v + u^2);
 
 %% Confidence interval via Z-transformation
 % Large-sample variance of Z = atanh(ccc) under bivariate normality (Lin
-% 1989, eq. 2), with the coefficients of the u^2 and u^4 terms as in R
-% DescTools::CCC (2 and 1/2, where the 1989 print has 4 and 2; understood to
-% be Lin's 2000 correction). Written with Cb = ccc / r, so that ccc^2/r^2 =
-% Cb^2 and nothing is divided by r (finite at r = 0).
+% 1989, eq. 2). The coefficients of the u^2 and u^4 terms are 2 and 1/2, as
+% corrected by Lin (2000); the 1989 print has 4 and 2 (McBride, 2005, eq. A.9
+% and footnote 23). R's DescTools::CCC uses the same. Written with Cb = ccc / r,
+% so that ccc^2/r^2 = Cb^2 and nothing is divided by r (finite at r = 0).
 if abs(ccc) < 1
     Z = atanh(ccc);
 else
