@@ -60,8 +60,10 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %     0.50 to 0.75: Moderate reliability
 %     below 0.50  : Poor reliability
 %   These bands were made for the intraclass correlation (ICC). They apply here
-%   because, with the two raters or visits treated as fixed, the CCC is the ICC for
-%   absolute agreement of single measurements, ICC(A,1) (Carrasco & Jover, 2003).
+%   because, with the two raters or visits treated as fixed, the CCC equals the ICC
+%   for absolute agreement of single measurements, ICC(A,1), in the population
+%   (Carrasco & Jover, 2003). In a sample of n pairs the two differ slightly:
+%   ICC(A,1) = CCC / (1 - (1 - CCC)/n). See the README.
 %   They do not match the consistency form, ICC(3,1), which ignores a constant
 %   offset. Koo & Li advise at least 30 varied subjects and 3 raters; the CCC has 2.
 %   kooLiBand gives the band of an interval from elsewhere, such as a bootstrap.
@@ -188,7 +190,7 @@ sigma2 = sqrt(var2);
 
 sigma12 = sum((y1 - mu1) .* (y2 - mu2)) / n;
 
-%% Concordance Correlation Coefficient (Lin 1989, Eq. 1)
+%% Concordance Correlation Coefficient (Lin 1989, p. 258)
 numerator = 2 * sigma12;
 denominator = var1 + var2 + (mu1 - mu2)^2;
 ccc = numerator / denominator;
@@ -196,6 +198,7 @@ ccc = numerator / denominator;
 %% Decomposition into precision (r) and accuracy (Cb)
 r = sigma12 / (sigma1 * sigma2);
 
+% Location shift u and scale shift v, as defined in Lin (1989), p. 258
 u = (mu1 - mu2) / sqrt(sigma1 * sigma2);
 v = sigma1 / sigma2;
 
@@ -213,8 +216,9 @@ else
     Z = sign(ccc) * Inf;
 end
 
+% The cut-off of 1e-12 is our own convention for "|ccc| = 1 to rounding".
 if 1 - abs(ccc) > 1e-12
-    q = 1 - ccc^2;
+    q = 1 - ccc^2;   % the factor (1 - rho_c^2) in Lin's eq. 2
     varZ = (1 / (n - 2)) * ( (1 - r^2) * Cb^2 / q ...
         + 2 * ccc^2 * Cb * (1 - ccc) * u^2 / q^2 ...
         - ccc^2 * Cb^2 * u^4 / (2 * q^2) );

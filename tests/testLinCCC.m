@@ -60,8 +60,7 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testCompareRSuccessPathWhenAvailable(testCase)
-            testCase.assumeTrue(~isempty(which_test_rscript()), ...
-                "Rscript not on path on this machine; success-path test not applicable.");
+            testCase.assumeTrue(concordance.internal.findRscript() ~= "", "Rscript not found.");
             rng(1);
             y1 = randn(50, 1) * 10 + 100;
             y2 = y1 + randn(50, 1) * 3;
@@ -79,8 +78,7 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testCompareRIntervalWithShiftScaleAndAlpha(testCase)
-            testCase.assumeTrue(~isempty(which_test_rscript()), ...
-                "Rscript not on path on this machine; success-path test not applicable.");
+            testCase.assumeTrue(concordance.internal.findRscript() ~= "", "Rscript not found.");
             rng(3);
             y1 = randn(25, 1);
             y2 = 0.8 + 1.4 * y1 + 0.6 * randn(25, 1);
@@ -93,8 +91,7 @@ classdef testLinCCC < matlab.unittest.TestCase
 
         function testCompareRPEFRAgreesWithinValidatedThreshold(testCase)
             suppressSmallSample(testCase);
-            testCase.assumeTrue(~isempty(which_test_rscript()), ...
-                "Rscript not on path on this machine; success-path test not applicable.");
+            testCase.assumeTrue(concordance.internal.findRscript() ~= "", "Rscript not found.");
             y1 = [494,395,516,434,476,557,413,442,650,433,417,656,267,478,178,423,427]';
             y2 = [512,430,520,428,500,600,364,380,658,445,432,626,260,477,259,350,451]';
             result = linCCC(y1, y2, 0.05, CompareR=true);
@@ -330,7 +327,7 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testCompareRWithUndefinedIntervalStaysNumeric(testCase)
-            testCase.assumeTrue(~isempty(which_test_rscript()), "Rscript not available.");
+            testCase.assumeTrue(concordance.internal.findRscript() ~= "", "Rscript not found.");
             rng(8);
             a = randn(25, 1);
             res = linCCC(a, a, 0.05, CompareR=true);
@@ -483,14 +480,4 @@ testCase.verifyFalse(res.rInfo.available);
 testCase.verifyTrue(all(isnan([res.rInfo.ccc res.rInfo.gap res.rInfo.cccCI])));
 testCase.verifyGreaterThan(strlength(res.rInfo.message), 0);
 testCase.verifyTrue(isfinite(res.ccc));
-end
-
-function p = which_test_rscript()
-%WHICH_TEST_RSCRIPT Independent check that Rscript runs, used only to decide
-%   whether to run or skip the live R tests.
-if system('Rscript --version') == 0
-    p = 'Rscript';
-else
-    p = '';
-end
 end
