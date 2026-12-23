@@ -100,6 +100,9 @@ mutants = [ ...
  "band 0.99",       L, "oneSidedLimit > 0.99", "oneSidedLimit > 0.98"
  "band 0.95",       L, "oneSidedLimit > 0.95", "oneSidedLimit > 0.94"
  "band 0.90",       L, "oneSidedLimit > 0.90", "oneSidedLimit > 0.89"
+ "R bounds not checked", L, "elseif any(isfinite(ciMatlab) & ~isfinite(values(2:3)))", "elseif false"
+ "R bounds: both only", L, "any(isfinite(ciMatlab) & ~isfinite(values(2:3)))", "all(isfinite(ciMatlab) & ~isfinite(values(2:3)))"
+ "R bounds: ours ignored", L, "any(isfinite(ciMatlab) & ~isfinite(values(2:3)))", "any(~isfinite(values(2:3)))"
  "alpha not 1-a",   T, "conf.level = 1 - %.17g", "conf.level = 0.95 + 0*%.17g"];
 addpath(fullfile(copyFolder, "toolbox"));
 removePath = onCleanup(@() rmpath(fullfile(copyFolder, "toolbox")));

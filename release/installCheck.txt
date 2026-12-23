@@ -53,7 +53,7 @@ In testLinCCC/testNaNPairwiseDeletion (line 54)]
 .....[Warning: CompareR: Rscript not found (CONCORDANCE_RSCRIPT, PATH or standard
 folders). Install R from https://www.r-project.org Returning
 rInfo.available=false.] 
-[> In linCCC>unavailable (line 341)
+[> In linCCC>unavailable (line 344)
 In linCCC>linCCCCompareR (line 297)
 In linCCC (line 248)
 In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 114)]
@@ -72,7 +72,7 @@ Interpretation (Koo & Li 2016, bands for the ICC), 95% interval [0.9031, 0.9781]
 
 Interpretation (McBride 2005), lower one-sided 95% limit 0.9138:
   Moderate agreement
-........ .........
+........ ..........
 Done testLinCCC
 __________
 
@@ -81,5 +81,5 @@ Failure Summary:
      Name                                                 Failed  Incomplete  Reason(s)
     ==================================================================================================
      testLimitsOfAgreement/testMatchesLiveBlandAltmanLeh              X       Filtered by assumption.
-INSTALLED TESTS pass 69 fail 0 incomplete 1 of 70
+INSTALLED TESTS pass 70 fail 0 incomplete 1 of 71
 uninstalled; environment as found

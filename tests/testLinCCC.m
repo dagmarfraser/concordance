@@ -386,6 +386,27 @@ classdef testLinCCC < matlab.unittest.TestCase
             testCase.verifySubstring(res.rInfo.message, "no finite CCC");
         end
 
+        function testMissingRBoundIsNotAvailable(testCase)
+            testCase.assumeFalse(ispc, "Unix shell stand-in.");
+            rng(4);
+            a = randn(25, 1);
+            b = a + randn(25, 1);
+            for values = ["0.9,NA,0.95" "0.9,0.8,NA" "0.9,NA,NA"]
+                exe = fullfile(tempFolder(testCase), "Rscript");
+                writelines(["#!/bin/sh"
+                    "out=$(sed -n 's/^write.csv(result_df, ""\([^""]*\)"".*/\1/p' ""$1"")"
+                    "printf 'ccc,lo,hi\n" + values + "\n' > ""$out"""], exe);
+                fileattrib(exe, "+x", "u");
+                useRscript(testCase, exe);
+                res = testCase.verifyWarning(@() linCCC(a, b, 0.05, CompareR=true), "linCCC:RFailed");
+                testCase.verifyFalse(res.rInfo.available);
+                testCase.verifySubstring(res.rInfo.message, "no finite confidence bound");
+            end
+            % With |ccc| = 1 linCCC has no bounds either, and nothing is wrong.
+            res = testCase.verifyWarningFree(@() linCCC(a, a, 0.05, CompareR=true));
+            testCase.verifyTrue(res.rInfo.available);
+        end
+
         function testFindRscriptSplitsWindowsStylePath(testCase)
             root = tempFolder(testCase);
             touch(fullfile(root, "Rscript.exe"));

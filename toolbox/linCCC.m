@@ -245,7 +245,7 @@ limits95 = tanh(Z + norminv(0.975) * seZ * [-1 1]);   % 95% whatever alpha is
 cccResults.kooLi = kooLiBand(limits95);
 
 if options.CompareR
-    cccResults.rInfo = linCCCCompareR(y1, y2, alpha, ccc);
+    cccResults.rInfo = linCCCCompareR(y1, y2, alpha, ccc, cccCI);
 else
     cccResults.rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
         "cccCI", [NaN NaN], "message", "CompareR not requested");
@@ -285,7 +285,7 @@ end
 
 end
 
-function rInfo = linCCCCompareR(y1, y2, alpha, cccMatlab)
+function rInfo = linCCCCompareR(y1, y2, alpha, cccMatlab, ciMatlab)
 %LINCCCCOMPARER Optional R (DescTools::CCC) cross-validation panel.
 %   Every failure warns and returns available=false, with a distinct
 %   identifier: linCCC:NoR, linCCC:NoDescTools, linCCC:RFailed. Path search,
@@ -329,6 +329,9 @@ end
 
 if ~isfinite(values(1))
     rInfo = unavailable("linCCC:RFailed", "R returned no finite CCC.");
+    return
+elseif any(isfinite(ciMatlab) & ~isfinite(values(2:3)))   % at |ccc| = 1 neither side has bounds
+    rInfo = unavailable("linCCC:RFailed", "R returned no finite confidence bound where linCCC has one.");
     return
 end
 

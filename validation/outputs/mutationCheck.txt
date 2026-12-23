@@ -1,5 +1,5 @@
-none (control)         failed  0 of 39 (incomplete 0)
-n-1 variances          failed 11 : caught
+none (control)         failed  0 of 40 (incomplete 0)
+n-1 variances          failed 13 : caught
 cov n-1                failed 10 : caught
 drop mean term         failed  6 : caught
 Cb wrong               failed  5 : caught
@@ -16,8 +16,8 @@ no const check         failed  1 : caught
 no Inf check           failed  1 : caught
 small n <= 20          failed  1 : caught
 small n < 10           failed  2 : caught
-fail = available       failed  7 : caught
-silent failure         failed  6 : caught
+fail = available       failed  8 : caught
+silent failure         failed  7 : caught
 DescTools code         failed  1 : caught
 no CCC check           failed  1 : caught
 R bounds swapped       failed  2 : caught
@@ -69,5 +69,8 @@ limits: print level    failed  1 : caught
 band 0.99              failed  1 : caught
 band 0.95              failed  1 : caught
 band 0.90              failed  1 : caught
+R bounds not checked   failed  1 : caught
+R bounds: both only    failed  1 : caught
+R bounds: ours ignored failed  2 : caught
 alpha not 1-a          failed  1 : caught
-MUTATION 0 of 71 survived
+MUTATION 0 of 74 survived

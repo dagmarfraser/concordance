@@ -169,7 +169,7 @@ or the package is missing, or the call fails, `linCCC` warns and returns `rInfo.
 - Closed forms, symmetry, `ccc = r * Cb`, behaviour at |CCC| = 1 and at zero
   correlation, input checks and R failure paths.
 - Limits of agreement: see below.
-- Mutation checks: 71 deliberate errors introduced into a copy of the code.
+- Mutation checks: 74 deliberate errors introduced into a copy of the code.
   The tests caught all of them.
 
 **Not tested**
@@ -187,7 +187,7 @@ went unnoticed. The check scripts and their saved output are in `validation/`.
 results = runtests('/path/to/concordance/tests');
 ```
 
-There are 71 tests. Live R tests need R installed. Check that all 71 are
+There are 72 tests. Live R tests need R installed. Check that all 72 are
 listed: a test file that fails to load is not counted.
 
 ## Limits of agreement

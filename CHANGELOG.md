@@ -9,6 +9,8 @@
   `cccCI(1)` for `LowerCI` and `cccCI(2)` for `UpperCI`. The names now match those of `limitsOfAgreement`.
 - **Fixed:** `CompareR` could miss an installed R when MATLAB was opened from the macOS Dock, which does not pass on the
   shell's PATH. It now also looks in the standard install folders on macOS and Linux.
+- **Fixed:** `CompareR` said nothing when R returned no confidence bound where `linCCC` has one. It now warns
+  (`linCCC:RFailed`) and returns `rInfo.available = false`.
 - **Changed label:** called with no output, `linCCC` prints the McBride (2005) band of the lower one-sided 95% confidence
   limit, as McBride proposed, and prints that limit. Up to v1.1.1 it printed the band of the CCC itself, which is more
   generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.

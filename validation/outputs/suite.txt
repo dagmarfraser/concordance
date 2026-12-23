@@ -1,28 +1,28 @@
 Running testICCRelation
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testICCRelation/testCCCIsRTimesCb (line 24)]
+[> In linCCC (line 177)
+In testICCRelation/testCCCIsRTimesCb (line 28)]
 .[Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testICCRelation/testICCAFromCCC (line 29)]
+[> In linCCC (line 177)
+In testICCRelation/testICCAFromCCC (line 33)]
 ..[Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 56)]
+[> In linCCC (line 177)
+In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 60)]
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 57)]
+[> In linCCC (line 177)
+In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 61)]
 .[Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 66)]
+[> In linCCC (line 177)
+In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 70)]
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 71)]
+[> In linCCC (line 177)
+In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 75)]
 ...... .
 Done testICCRelation
 __________
@@ -40,18 +40,15 @@ __________
 Running testLinCCC
 ....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
-In testLinCCC/testNaNPairwiseDeletion (line 50)]
-..Rscript (R) version 4.6.0 (2026-04-24)
-.Rscript (R) version 4.6.0 (2026-04-24)
-.Rscript (R) version 4.6.0 (2026-04-24)
-.[Warning: CompareR: Rscript not found (CONCORDANCE_RSCRIPT, PATH or standard
+[> In linCCC (line 177)
+In testLinCCC/testNaNPairwiseDeletion (line 54)]
+.....[Warning: CompareR: Rscript not found (CONCORDANCE_RSCRIPT, PATH or standard
 folders). Install R from https://www.r-project.org Returning
 rInfo.available=false.] 
-[> In linCCC>unavailable (line 337)
-In linCCC>linCCCCompareR (line 293)
-In linCCC (line 244)
-In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 113)]
+[> In linCCC>unavailable (line 344)
+In linCCC>linCCCCompareR (line 297)
+In linCCC (line 248)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 114)]
 . .......... ..
 Lin's Concordance Correlation Coefficient
 =========================================
@@ -67,8 +64,7 @@ Interpretation (Koo & Li 2016, bands for the ICC), 95% interval [0.9031, 0.9781]
 
 Interpretation (McBride 2005), lower one-sided 95% limit 0.9138:
   Moderate agreement
-......Rscript (R) version 4.6.0 (2026-04-24)
-.. .........
+........ ..........
 Done testLinCCC
 __________
 
@@ -77,7 +73,7 @@ Running testToolboxSelfContained
 Done testToolboxSelfContained
 __________
 
-SUITE pass 71 fail 0 incomplete 0 of 71
+SUITE pass 72 fail 0 incomplete 0 of 72
   pass       testICCRelation/testCCCIsRTimesCb
   pass       testICCRelation/testICCAFromCCC
   pass       testICCRelation/testICCAFromCCCOnRandomSmallSamples
@@ -143,6 +139,7 @@ SUITE pass 71 fail 0 incomplete 0 of 71
   pass       testLinCCC/testUnixCommandRunsWithSpacesAndApostrophe
   pass       testLinCCC/testRScriptTextUsesForwardSlashes
   pass       testLinCCC/testNonFiniteRResultIsNotAvailable
+  pass       testLinCCC/testMissingRBoundIsNotAvailable
   pass       testLinCCC/testFindRscriptSplitsWindowsStylePath
   pass       testLinCCC/testUntestedWindowsWarning
   pass       testLinCCC/testFindRscriptOnUnixSplitsPathAndHonoursOverride
