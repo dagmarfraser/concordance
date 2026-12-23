@@ -37,7 +37,8 @@ rng(47); y1 = randn(200, 1) * 10 + 100; y2 = y1 + randn(200, 1) * 2;
 res = linCCC(y1, y2, 0.05, CompareR=true);
 matlabCCC(6) = res.ccc; rCCC(6) = res.rInfo.ccc; gap(6) = res.rInfo.gap;
 
-% Bland-Altman (1986) PEFR data -- Wright peak flow meter measurements.
+% Bland-Altman (1986) PEFR data -- the first reading of each of 17 people with
+% a Wright peak flow meter (y1) and with a mini Wright meter (y2).
 % Source: Bland JM, Altman DG (1986). Statistical methods for assessing
 % agreement between two methods of clinical measurement. Lancet 327:307-310.
 % This exact dataset also appears in DescTools' and epiR's own
@@ -62,7 +63,7 @@ fprintf("All cases pass: %d\n", all(gap < 0.001));
 res = linCCC(y1, y2, 0.05, CompareR=true);
 fprintf("linCCC    [%.6f, %.6f]\n", res.LowerCI, res.UpperCI);
 fprintf("DescTools [%.6f, %.6f]\n", res.rInfo.LowerCI, res.rInfo.UpperCI);
-%[text] Agreement with another program is not proof of correctness. The suite therefore also simulates data with a known CCC and checks that the nominal 95% interval covers it about 95% of the time. In the fuller simulation in `validation/` coverage was 91.0 to 95.4% for n = 10 to 100, lowest at small n, for bivariate normal data. Non-normal data were not tested. `linCCC` warns below 20 pairs. `validation/` also holds a mutation check: deliberate errors introduced into a copy of the code, which the tests must catch.
+%[text] Agreement with another program is not proof of correctness. The suite therefore also simulates data with a known CCC and checks that the nominal 95% interval covers it about 95% of the time. The fuller simulation (`validation/outputs/coverageCheck.txt`) finds a little less than 95% at small n, for bivariate normal data. Non-normal data were not tested. `linCCC` warns below 20 pairs. `validation/` also holds a mutation check: deliberate errors introduced into a copy of the code, which the tests must catch.
 %[text] ## What this means for using this toolbox
 %[text] - `CompareR` doesn't need to be true every time you use it: the stored references in the tests cover the point value and the interval.
 %[text] - `CompareR=true` gives you a live second opinion for any specific dataset you're worried about, at the cost of an R + DescTools dependency and the shell-out overhead of calling R.

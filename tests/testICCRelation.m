@@ -32,6 +32,20 @@ classdef testICCRelation < matlab.unittest.TestCase
             testCase.verifyEqual(m.iccA, s.ccc / (1 - (1 - s.ccc) / n), "RelTol", 1e-12);
         end
 
+        function testICCAFromCCCOnRandomSmallSamples(testCase)
+            % The relation is exact at any n, with any shift and any difference in scale.
+            warningState = warning("off", "linCCC:SmallSample");
+            testCase.addTeardown(@() warning(warningState));
+            rng(20261223);
+            for i = 1:2000
+                n = randi([5 40]);
+                y1 = randn(n, 1);
+                y2 = 2*rand*y1 + rand*randn(n, 1) + randn;
+                ccc = linCCC(y1, y2).ccc;
+                testCase.verifyEqual(iccForms(y1, y2).iccA, ccc / (1 - (1 - ccc) / n), "AbsTol", 1e-12);
+            end
+        end
+
         function testVisitShiftLowersCCCButNotConsistencyICC(testCase)
             y1 = testCase.Pefr1;
             y2 = testCase.Pefr2;

@@ -10,7 +10,13 @@ CCC = 0.9708
           Z: 2.1064
         seZ: 0.1881
       alpha: 0.0500
+      kooLi: "Excellent"
       rInfo: [1×1 struct]
+
+
+ans = 
+
+    "Good to excellent"
 
 
 Lin's Concordance Correlation Coefficient
@@ -22,18 +28,28 @@ Location shift = 0.0288
 Scale shift    = 0.9783
 N              = 30
 
+Interpretation (Koo & Li 2016, bands for the ICC), 95% interval [0.9400, 0.9859]:
+  Excellent reliability
+
 Interpretation (McBride 2005), lower one-sided 95% limit 0.9465:
   Moderate agreement
 Pearson r = 1.0000 (looks great)
 CCC       = 0.1344 (correctly flags the disagreement)
 Cb        = 0.1344 (the accuracy penalty driving that gap)
+
+Bland and Altman 95% limits of agreement (y1 - y2)
+==================================================
+                 Estimate   95% confidence interval
+Bias               0.3191   [-0.6895, 1.328]
+Lower limit        -4.975   [-6.718, -3.232]
+Upper limit         5.613   [3.87, 7.356]
+SD of differences = 2.701, N = 30
 MATLAB: 0.9708, R: 0.9708, gap: 0.000000
 DOC OK toolbox/doc/GettingStarted.m (last warning: '' )
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
-variance and covered as little as 91% instead of 95% at n = 10 in our
-simulations; treat it as approximate.] 
-[> In linCCC (line 152)
-In WhyValidatedAgainstR (line 48)
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In WhyValidatedAgainstR (line 49)
 In run (line 100)
 In checkDocsRun>runOne_local (line 18)
 In checkDocsRun (line 10)] 
@@ -51,16 +67,15 @@ In checkDocsRun (line 10)]
 Max gap across all 7 cases: 0.000000 (criterion: < 0.001)
 All cases pass: 1
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
-variance and covered as little as 91% instead of 95% at n = 10 in our
-simulations; treat it as approximate.] 
-[> In linCCC (line 152)
-In WhyValidatedAgainstR (line 62)
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In WhyValidatedAgainstR (line 63)
 In run (line 100)
 In checkDocsRun>runOne_local (line 18)
 In checkDocsRun (line 10)] 
 linCCC    [0.850492, 0.978726]
 DescTools [0.850492, 0.978726]
-DOC OK toolbox/doc/WhyValidatedAgainstR.m (last warning: 'linCCC:SmallSample' Only 17 pairs. The confidence interval rests on a large-sample variance and covered as little as 91% instead of 95% at n = 10 in our simulations; treat it as approximate.)
+DOC OK toolbox/doc/WhyValidatedAgainstR.m (last warning: 'linCCC:SmallSample' Only 17 pairs. The confidence interval rests on a large-sample variance; treat it as approximate.)
 Scenario 1 (good agreement): CCC=0.987 [0.975, 0.993], r=0.987, Cb=1.000
 Scenario 2 (systematic bias): CCC=0.902 [0.849, 0.938], r=0.990, Cb=0.912, u=-0.437
 Scenario 3 (proportional bias): CCC=0.902 [0.852, 0.935], r=0.990, Cb=0.910, v=0.780

@@ -208,7 +208,8 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testLabelIsForTheLowerOneSidedLimit(testCase)
-            % Spread of the differences, and the band of the limit. In the 2nd, 4th and 6th cases the CCC is in a higher band.
+            % Spread of the differences, and the band of the limit. In the 2nd, 4th
+            % and 6th cases the CCC is in a higher band.
             cases = {0.02, "Almost perfect"; 0.03, "Substantial"; 0.05, "Substantial"; ...
                 0.052, "Moderate"; 0.07, "Moderate"; 0.075, "Poor"};
             a = linspace(0, 1, 30)';
@@ -223,11 +224,29 @@ classdef testLinCCC < matlab.unittest.TestCase
                 end
             end
         end
+        function testKooLiLabelIsForThe95PercentInterval(testCase)
+            % Spread of the differences, and the bands of the two ends of the interval.
+            cases = {0.02, "Excellent"; 0.11, "Good to excellent"; 0.12, "Good"; ...
+                0.16, "Moderate to good"; 0.22, "Moderate"; 0.26, "Poor to moderate"; 0.60, "Poor"};
+            a = linspace(0, 1, 200)';
+            for i = 1:size(cases, 1)
+                [spread, want] = cases{i, :};
+                b = a + spread * sqrt(2) * (-1).^(1:200)';
+                s = linCCC(a, b);
+                for alpha = [0.05 0.20]   % the label does not depend on alpha
+                    printed = string(evalc("linCCC(a, b, alpha);"));
+                    testCase.verifySubstring(printed, ...
+                        sprintf("95%% interval [%.4f, %.4f]:\n  %s reliability", s.LowerCI, s.UpperCI, want));
+                    testCase.verifyEqual(linCCC(a, b, alpha).kooLi, want);
+                end
+            end
+        end
         function testNoLabelWithoutALimit(testCase)
-            y = (1:25)'; %#ok<NASGU>
+            y = (1:25)';
+            testCase.verifyTrue(ismissing(linCCC(y, y).kooLi));
             printed = string(evalc("linCCC(y, y);"));
-            testCase.verifySubstring(printed, "No label");
-            testCase.verifyFalse(contains(printed, "agreement"));
+            testCase.verifyEqual(count(printed, "No label"), 2);
+            testCase.verifyFalse(contains(printed, ["agreement" "reliability"]));
         end
         function testClosedFormsAndDecomposition(testCase)
             suppressSmallSample(testCase);

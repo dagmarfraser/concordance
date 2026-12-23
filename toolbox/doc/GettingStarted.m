@@ -1,5 +1,5 @@
 %[text] # Getting Started with `concordance`
-%[text] A single-function toolbox: Lin's Concordance Correlation Coefficient (CCC), a measure of agreement between two continuous variables.
+%[text] Agreement between two continuous measurements: Lin's Concordance Correlation Coefficient (CCC) with `linCCC`, and Bland and Altman's limits of agreement with `limitsOfAgreement`.
 %[text] ## Installation
 %[text] Add the toolbox folder to your path:
 %[text] ```matlabCodeExample
@@ -23,13 +23,23 @@ disp(result)
 %[text] - `LowerCI`/|UpperCI| -- 95% confidence interval on `ccc` (or whatever level you specify via the third input argument).
 %[text] - `u`, `v` -- location shift and scale shift, the two components that make up `Cb`. Useful for diagnosing **why** Cb is low, not just that it is.
 %[text] - `n` -- sample size actually used (after NaN-pair removal). \
+%[text] ## Interpreting the value (Koo and Li, 2016)
+%[text] Koo and Li's bands are for the intraclass correlation. The CCC is one form of it, the absolute-agreement ICC(A,1), so they can be used here too. They are for the 95% confidence interval, which can span two bands:
+%[text] - above 0.90: excellent reliability
+%[text] - 0.75 to 0.90: good reliability
+%[text] - 0.50 to 0.75: moderate reliability
+%[text] - below 0.50: poor reliability \
+%[text] The field `kooLi` holds the band. `kooLiBand` gives it for an interval of your own, such as a bootstrap:
+kooLiBand([0.81 0.93])
 %[text] ## Interpreting the value (McBride, 2005)
 %[text] McBride's bands are for the lower one-sided 95% confidence limit of the CCC, not for the CCC itself:
 %[text] - above 0.99: almost perfect agreement
 %[text] - 0.95 to 0.99: substantial agreement
 %[text] - 0.90 to 0.95: moderate agreement
 %[text] - below 0.90: poor agreement \
-%[text] That limit is `LowerCI` from `linCCC(methodA, methodB, 0.10)`. Calling with no output argument prints it with its band:
+%[text] That limit is `LowerCI` from `linCCC(methodA, methodB, 0.10)`.
+%[text] These are much stricter than Koo and Li's. Decide which you will report before you see the result, and name it.
+%[text] Calling with no output argument prints both labels:
 linCCC(methodA, methodB);
 %%
 %[text] ## Why CCC, not just Pearson r
@@ -39,6 +49,16 @@ resultBiased = linCCC(methodA, biasedMethod);
 fprintf("Pearson r = %.4f (looks great)\n", resultBiased.r);
 fprintf("CCC       = %.4f (correctly flags the disagreement)\n", resultBiased.ccc);
 fprintf("Cb        = %.4f (the accuracy penalty driving that gap)\n", resultBiased.Cb);
+%%
+%[text] ## How far apart are the two methods? Limits of agreement
+%[text] The CCC has no units. Bland and Altman's limits of agreement do: about 95% of the differences between the two methods are expected to lie between them.
+agreement = limitsOfAgreement(methodA, methodB);
+limitsOfAgreement(methodA, methodB);
+%[text] Plot the differences against the averages. The limits assume that the bias and the spread are the same over the whole range, and that each pair comes from a different person or item.
+scatter(agreement.average, agreement.difference, "filled")
+yline([agreement.lowerLimit agreement.bias agreement.upperLimit], "-", ["lower limit" "bias" "upper limit"])
+xlabel("Average of the two methods")
+ylabel("Method A - method B")
 %%
 %[text] ## Optional: cross-validate against R
 %[text] If you have R and the DescTools package installed, `CompareR=true` computes the same CCC via R's `DescTools::CCC()` for an independent second opinion on any specific dataset you're checking:

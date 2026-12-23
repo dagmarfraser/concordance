@@ -1,7 +1,7 @@
 function mutationCheck()
 %MUTATIONCHECK Mutate a temporary copy of the toolbox and run its tests.
-%   The 12 mutations of the first check plus mutations of the warning and
-%   R-comparison code. The repository is never modified.
+%   Each mutant is one deliberate error, run against the test file of the function
+%   it is in. The repository is never modified.
 %   Prints one line per mutant.
 root = fileparts(fileparts(mfilename("fullpath")));
 copyFolder = string(tempname);
@@ -9,13 +9,17 @@ mkdir(copyFolder);
 removeCopy = onCleanup(@() rmdir(copyFolder, "s"));
 copyfile(fullfile(root, "toolbox"), fullfile(copyFolder, "toolbox"));
 mkdir(fullfile(copyFolder, "tests"));
-copyfile(fullfile(root, "tests", "testLinCCC.m"), fullfile(copyFolder, "tests"));
+for testFile = ["testLinCCC.m" "testKooLiBand.m" "testLimitsOfAgreement.m"]
+    copyfile(fullfile(root, "tests", testFile), fullfile(copyFolder, "tests"));
+end
 
 L = "linCCC.m";
 F = "+concordance/+internal/findRscript.m";
 C = "+concordance/+internal/rscriptCommand.m";
 T = "+concordance/+internal/rscriptText.m";
 W = "+concordance/+internal/warnIfUntestedPlatform.m";
+K = "kooLiBand.m";
+A = "limitsOfAgreement.m";
 % Each row: mutant name, file, the exact text replaced, the replacement. The first row changes nothing.
 mutants = [ ...
  "none (control)",  L, "linCCC", "linCCC"
@@ -56,6 +60,34 @@ mutants = [ ...
  "label from CCC",  L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = ccc;"
  "label two-sided", L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = LowerCI;"
  "no label check",  L, "if isnan(oneSidedLimit)", "if false"
+ "Koo-Li one-sided", L, "norminv(0.975) * seZ * [-1 1]", "norminv(0.95) * seZ * [-1 1]"
+ "Koo-Li uses alpha", L, "norminv(0.975) * seZ * [-1 1]", "zCrit * seZ * [-1 1]"
+ "Koo-Li no NaN print", L, "if ismissing(cccResults.kooLi)", "if false"
+ "Koo-Li no NaN check", K, "if any(isnan(limits))", "if false"
+ "Koo-Li one NaN",  K, "any(isnan(limits))", "all(isnan(limits))"
+ "Koo-Li no order check", K, "limits(1) > limits(2) || ", ""
+ "Koo-Li no range check", K, " || any(abs(limits) > 1)", ""
+ "Koo-Li cut 0.50",  K, "(limits >= 0.50)", "(limits > 0.50)"
+ "Koo-Li cut 0.75",  K, "(limits >= 0.75)", "(limits > 0.75)"
+ "Koo-Li cut 0.90",  K, "(limits > 0.90)", "(limits >= 0.90)"
+ "Koo-Li lower only", K, "if place(1) == place(2)", "if true"
+ "limits: population SD", A, "std(difference)", "std(difference, 1)"
+ "limits: 2 SD",    A, "bias - 1.96 * sd", "bias - 2 * sd"
+ "limits: 2 SD up", A, "bias + 1.96 * sd", "bias + 2 * sd"
+ "limits: 1986 SE", A, "sd * sqrt(1 / n + 1.96^2 / (2 * (n - 1)))", "sd * sqrt(3 / n)"
+ "limits: SE n for n-1", A, "(2 * (n - 1))", "(2 * n)"
+ "limits: SE of bias", A, "seBias = sd / sqrt(n)", "seBias = sd / sqrt(n - 1)"
+ "limits: normal for t", A, "tinv(1 - alpha / 2, n - 1)", "norminv(1 - alpha / 2)"
+ "limits: t on n",  A, "tinv(1 - alpha / 2, n - 1)", "tinv(1 - alpha / 2, n)"
+ "limits: one-sided", A, "tinv(1 - alpha / 2, n - 1)", "tinv(1 - alpha, n - 1)"
+ "limits: CIs swapped", A, "upperLimitCI = upperLimit +", "upperLimitCI = lowerLimit +"
+ "limits: sign",    A, "difference = y1 - y2", "difference = y2 - y1"
+ "limits: average", A, "(y1 + y2) / 2", "y1"
+ "limits: NaN y1 only", A, "~isnan(y1) & ~isnan(y2)", "~isnan(y1)"
+ "limits: NaN y2 only", A, "~isnan(y1) & ~isnan(y2)", "~isnan(y2)"
+ "limits: 2 pairs", A, "if n < 3", "if n < 2"
+ "limits: no Inf check", A, "if any(isinf(y1)) || any(isinf(y2))", "if false"
+ "limits: print level", A, "100 * (1 - alpha)", "100 * alpha"
  "band 0.99",       L, "oneSidedLimit > 0.99", "oneSidedLimit > 0.98"
  "band 0.95",       L, "oneSidedLimit > 0.95", "oneSidedLimit > 0.94"
  "band 0.90",       L, "oneSidedLimit > 0.90", "oneSidedLimit > 0.89"
@@ -70,14 +102,16 @@ for i = 1:size(mutants, 1)
     assert(contains(src, original), "mutation target missing: %s", name);
     writelines(replace(src, original, replacement), target);
     % Clear cached functions so the tests load the mutant.
-    clear linCCC testLinCCC
     clear functions %#ok<CLFUNC>
     rehash
-    evalc('results = runtests(fullfile(copyFolder, "tests", "testLinCCC.m"));');
+    testFile = "testLinCCC.m";
+    if file == K, testFile = "testKooLiBand.m"; end
+    if file == A, testFile = "testLimitsOfAgreement.m"; end
+    evalc('results = runtests(fullfile(copyFolder, "tests", testFile));');
     writelines(src, target);
     nFailed = sum([results.Failed]);
     if i == 1
-        fprintf("%-20s failed %2d of %d (incomplete %d)\n", name, nFailed, numel(results), ...
+        fprintf("%-22s failed %2d of %d (incomplete %d)\n", name, nFailed, numel(results), ...
             sum([results.Incomplete]));
     else
         if nFailed == 0
@@ -86,8 +120,8 @@ for i = 1:size(mutants, 1)
         else
             state = "caught";
         end
-        fprintf("%-20s failed %2d : %s\n", name, nFailed, state);
+        fprintf("%-22s failed %2d : %s\n", name, nFailed, state);
     end
 end
-fprintf("MUTATION %d of %d survived (first 12 are the v001 set)\n", nSurvived, size(mutants, 1) - 1);
+fprintf("MUTATION %d of %d survived\n", nSurvived, size(mutants, 1) - 1);
 end

@@ -36,12 +36,13 @@ fprintf("PEFR ccc %.6f CI [%.6f, %.6f]; R CI [%.6f, %.6f]\n", L.ccc, L.LowerCI, 
     q.rInfo.LowerCI, q.rInfo.UpperCI);
 assert(max(abs([L.LowerCI L.UpperCI] - [0.850491873169 0.978726279170])) < 1e-9);
 
-% The test file, copied away from the repository so only the installed toolbox is used.
+% The test files, copied away from the repository so only the installed toolbox is used.
 testFolder = string(tempname);
 mkdir(fullfile(testFolder, "tests"));
-copyfile(fullfile(root, "tests", "testLinCCC.m"), fullfile(testFolder, "tests"));
-setenv("CONCORDANCE_LEGACY_DIR", "");
-results = runtests(fullfile(testFolder, "tests", "testLinCCC.m"));
+for testFile = ["testLinCCC.m" "testLimitsOfAgreement.m" "testKooLiBand.m"]
+    copyfile(fullfile(root, "tests", testFile), fullfile(testFolder, "tests"));
+end
+results = runtests(fullfile(testFolder, "tests"));
 fprintf("INSTALLED TESTS pass %d fail %d incomplete %d of %d\n", sum([results.Passed]), ...
     sum([results.Failed]), sum([results.Incomplete]), numel(results));
 assert(~any([results.Failed]));

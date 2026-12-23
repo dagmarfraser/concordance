@@ -7,7 +7,18 @@
 - **Changed label:** called with no output, `linCCC` prints the McBride (2005) band of the lower one-sided 95% confidence
   limit, as McBride proposed, and prints that limit. Up to v1.1.1 it printed the band of the CCC itself, which is more
   generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.
-  No returned value changes. The worked example follows.
+  No existing field changes. The worked example follows.
+- **New function `limitsOfAgreement`:** Bland and Altman's 95% limits of agreement, with confidence intervals for the bias
+  and for each limit. Tested against the examples of their 1986 and 1999 papers, against R `BlandAltmanLeh` 0.3.1, and by a
+  coverage simulation (`validation/limitsCoverageCheck.m`).
+- **New field `kooLi` and new function `kooLiBand`:** the band of Koo and Li (2016) for the 95% confidence interval, naming
+  two bands if the interval spans them. `linCCC` also prints it, before McBride's. `kooLiBand` takes any interval, such as a
+  bootstrap. The bands are for the intraclass correlation, of which the CCC is the
+  absolute-agreement form (Carrasco and Jover, 2003). The relation ICC(A,1) = CCC / (1 - (1 - CCC)/n) is now also tested
+  on 2,000 random data sets of 5 to 40 pairs.
+- `linCCC` help: shorter, with the coverage numbers left to `validation/outputs/coverageCheck.txt`. The text of the
+  `linCCC:SmallSample` warning no longer quotes them. `WhyValidatedAgainstR` now says that the second column of the PEFR
+  data is the mini Wright meter.
 - Removed the test against `linCCC_v001`, the internal function this toolbox grew from, with `CONCORDANCE_LEGACY_DIR` and
   `suiteLegacy.txt`. That file is not in the repository, so the test was always skipped for users. The closed-form tests and
   the stored DescTools values cover the same results: with it off, `mutationCheck` misses none of 35 deliberate errors.

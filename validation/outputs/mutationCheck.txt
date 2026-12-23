@@ -1,37 +1,65 @@
-none (control)       failed  0 of 37 (incomplete 1)
-n-1 variances        failed 11 : caught
-cov n-1              failed  9 : caught
-drop mean term       failed  6 : caught
-Cb wrong             failed  5 : caught
-u sign               failed  2 : caught
-v inverted           failed  2 : caught
-alpha ignored        failed  3 : caught
-one-sided z          failed  5 : caught
-1/n for 1/(n-2)      failed  4 : caught
-SE x3                failed  6 : caught
-SE /5                failed  6 : caught
-NaN y1 only          failed  1 : caught
-u4 term sign         failed  2 : caught
-no const check       failed  1 : caught
-no Inf check         failed  1 : caught
-small n <= 20        failed  1 : caught
-small n < 10         failed  2 : caught
-fail = available     failed  7 : caught
-silent failure       failed  6 : caught
-DescTools code       failed  1 : caught
-no CCC check         failed  1 : caught
-R bounds swapped     failed  2 : caught
-override falls back  failed  2 : caught
-win separator        failed  1 : caught
-no Windows warn      failed  1 : caught
-no call              failed  1 : caught
-no unix escape       failed  2 : caught
-backslashes kept     failed  1 : caught
-label from CCC       failed  2 : caught
-label two-sided      failed  1 : caught
-no label check       failed  1 : caught
-band 0.99            failed  1 : caught
-band 0.95            failed  1 : caught
-band 0.90            failed  1 : caught
-alpha not 1-a        failed  1 : caught
-MUTATION 0 of 35 survived (first 12 are the v001 set)
+none (control)         failed  0 of 37 (incomplete 0)
+n-1 variances          failed 11 : caught
+cov n-1                failed 10 : caught
+drop mean term         failed  6 : caught
+Cb wrong               failed  5 : caught
+u sign                 failed  2 : caught
+v inverted             failed  2 : caught
+alpha ignored          failed  3 : caught
+one-sided z            failed  6 : caught
+1/n for 1/(n-2)        failed  4 : caught
+SE x3                  failed  7 : caught
+SE /5                  failed  7 : caught
+NaN y1 only            failed  1 : caught
+u4 term sign           failed  2 : caught
+no const check         failed  1 : caught
+no Inf check           failed  1 : caught
+small n <= 20          failed  1 : caught
+small n < 10           failed  2 : caught
+fail = available       failed  7 : caught
+silent failure         failed  6 : caught
+DescTools code         failed  1 : caught
+no CCC check           failed  1 : caught
+R bounds swapped       failed  2 : caught
+override falls back    failed  2 : caught
+win separator          failed  1 : caught
+no Windows warn        failed  1 : caught
+no call                failed  1 : caught
+no unix escape         failed  2 : caught
+backslashes kept       failed  1 : caught
+label from CCC         failed  2 : caught
+label two-sided        failed  1 : caught
+no label check         failed  1 : caught
+Koo-Li one-sided       failed  1 : caught
+Koo-Li uses alpha      failed  1 : caught
+Koo-Li no NaN print    failed  1 : caught
+Koo-Li no NaN check    failed  1 : caught
+Koo-Li one NaN         failed  1 : caught
+Koo-Li no order check  failed  1 : caught
+Koo-Li no range check  failed  1 : caught
+Koo-Li cut 0.50        failed  1 : caught
+Koo-Li cut 0.75        failed  1 : caught
+Koo-Li cut 0.90        failed  1 : caught
+Koo-Li lower only      failed  1 : caught
+limits: population SD  failed  6 : caught
+limits: 2 SD           failed  5 : caught
+limits: 2 SD up        failed  5 : caught
+limits: 1986 SE        failed  2 : caught
+limits: SE n for n-1   failed  1 : caught
+limits: SE of bias     failed  3 : caught
+limits: normal for t   failed  3 : caught
+limits: t on n         failed  2 : caught
+limits: one-sided      failed  4 : caught
+limits: CIs swapped    failed  3 : caught
+limits: sign           failed  8 : caught
+limits: average        failed  1 : caught
+limits: NaN y1 only    failed  1 : caught
+limits: NaN y2 only    failed  3 : caught
+limits: 2 pairs        failed  1 : caught
+limits: no Inf check   failed  1 : caught
+limits: print level    failed  1 : caught
+band 0.99              failed  1 : caught
+band 0.95              failed  1 : caught
+band 0.90              failed  1 : caught
+alpha not 1-a          failed  1 : caught
+MUTATION 0 of 63 survived

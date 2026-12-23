@@ -4,9 +4,13 @@ A small, standalone MATLAB toolbox for Lin's Concordance Correlation
 Coefficient (CCC). The CCC measures agreement between two continuous
 variables: how close paired values fall to the 45-degree identity line. It is
 stricter than Pearson correlation. Two variables can correlate perfectly while
-disagreeing completely, and the CCC catches that. The toolbox has one public
-function, `linCCC`, which returns the CCC, a confidence interval, and a split
-into precision (Pearson r) and accuracy (bias correction factor Cb).
+disagreeing completely, and the CCC catches that. There are three functions:
+
+- `linCCC` returns the CCC, a confidence interval, and a split into precision
+  (Pearson r) and accuracy (bias correction factor Cb).
+- `limitsOfAgreement` returns Bland and Altman's 95% limits of agreement: how far
+  apart two measurements are likely to be, in the units of the measurement.
+- `kooLiBand` names Koo and Li's reliability band for a confidence interval.
 
 Originally written for a kinematics research project
 ([velocity-curvature-power-law-simulation](https://github.com/dagmarfraser/velocity-curvature-power-law-simulation)),
@@ -57,6 +61,10 @@ fprintf('CCC = %.4f, 95%% CI [%.4f, %.4f]\n', ...
 linCCC(methodA, methodB, 0.01)   % 99% interval
 
 linCCC(methodA, methodB);        % no output: prints a summary
+
+limitsOfAgreement(methodA, methodB);   % the same for the limits of agreement
+
+kooLiBand([0.81 0.93])           % "Good to excellent"
 ```
 
 See `toolbox/doc/GettingStarted.m` for a tour, and
@@ -75,6 +83,7 @@ example that separates good agreement from offset and scale bias.
 | `n` | Pairs used, after removing pairs with `NaN` |
 | `Z`, `seZ` | `atanh(ccc)` and its standard error |
 | `alpha` | Significance level used |
+| `kooLi` | Koo and Li's (2016) band of the 95% interval |
 | `rInfo` | R comparison (see below) |
 
 `u` is `(mean(y1) - mean(y2))` scaled, and `v` is `std(y1) / std(y2)`. R's
@@ -85,11 +94,24 @@ normal data. Two of its coefficients differ from the 1989 print: they are the
 corrected ones of Lin (2000, item 3), also given by McBride (2005, eq. A.9).
 The bounds match R's `DescTools::CCC()`.
 
-With no output argument, `linCCC` prints one of McBride's (2005) bands (almost
-perfect above 0.99, substantial above 0.95, moderate above 0.90, otherwise
-poor). As McBride proposed, the band is that of the lower one-sided 95%
+`kooLi` is the band of Koo and Li (2016): excellent above 0.90, good above 0.75,
+moderate above 0.50, otherwise poor. It is for the 95% confidence interval, as Koo
+and Li advise, whatever `alpha` you use, so one result can span two bands, such
+as "Good to excellent". The bands were made for the intraclass correlation, and
+apply here because the CCC is its absolute-agreement form (see "Relation to the
+intraclass correlation"). Koo and Li advise at least 30 varied subjects and 3
+raters; the CCC has 2. `kooLiBand([lower upper])` gives the band of an interval
+from elsewhere, such as a bootstrap.
+
+With no output argument, `linCCC` prints that band, and beside it one of McBride's
+(2005): almost perfect above 0.99, substantial above 0.95, moderate above 0.90,
+otherwise poor. As McBride proposed, this is the band of the lower one-sided 95%
 confidence limit, not of the CCC itself. The limit is printed too; it is
 `LowerCI` from `linCCC(y1, y2, 0.10)`, whatever `alpha` you use.
+
+The two scales can disagree strongly: a CCC of 0.89 can be "poor agreement" on one
+and "good to excellent reliability" on the other. Decide which one you will
+report before you see the result, and name it.
 
 ## Input checks
 
@@ -99,7 +121,8 @@ confidence limit, not of the CCC itself. The limit is printed too; it is
 - Fewer than 20 pairs gives a warning (`linCCC:SmallSample`). Treat the
   interval as approximate. The limit of 20 is our own convention, based on
   `validation/coverageCheck.m`: the nominal 95% interval covered as little as
-  91% at 10 pairs. McBride (2005) advises at least 25, preferably 50.
+  91% at 10 pairs (`validation/outputs/coverageCheck.txt`). McBride (2005)
+  advises at least 25, preferably 50.
 - At |CCC| = 1 the interval is `NaN`.
 
 ## Optional comparison with R
@@ -131,7 +154,8 @@ warns and returns `rInfo.available = false`.
   91.1 to 95.4% and 90.8 to 95.4%.
 - Closed forms, symmetry, `ccc = r * Cb`, behaviour at |CCC| = 1 and at zero
   correlation, input checks and R failure paths.
-- Mutation checks: 29 deliberate errors introduced into a copy of the code.
+- Limits of agreement: see below.
+- Mutation checks: 63 deliberate errors introduced into a copy of the code.
   The tests caught all of them.
 
 **Not tested**
@@ -149,8 +173,60 @@ went unnoticed. The check scripts and their saved output are in `validation/`.
 results = runtests('/path/to/concordance/tests');
 ```
 
-There are 47 tests. Live R tests need Rscript on the PATH. Check that all 47 are
+There are 69 tests. Live R tests need Rscript on the PATH. Check that all 69 are
 listed: a test file that fails to load is not counted.
+
+## Limits of agreement
+
+The CCC is one number without units, and it depends on how varied the people are:
+the same errors give a higher CCC in a more varied group. The limits of agreement
+(Bland and Altman, 1986) answer a different question: how far apart will the two
+measurements of one person be? About 95% of the differences are expected to lie
+between bias - 1.96 SD and bias + 1.96 SD, where the bias and the SD are those of
+the differences. The two go well together: the CCC for comparison with other studies,
+the limits for judging whether the disagreement matters.
+
+```matlab
+a = limitsOfAgreement(methodA, methodB);
+fprintf('bias %.2f, limits %.2f to %.2f\n', a.bias, a.lowerLimit, a.upperLimit);
+```
+
+There is no scale of good and poor limits. Decide beforehand how large a
+difference would matter.
+
+Look at the differences against the averages before trusting the limits:
+
+```matlab
+scatter(a.average, a.difference)
+yline([a.lowerLimit a.bias a.upperLimit])
+```
+
+- **The spread grows with the average:** take logs of both measurements first.
+  `exp` of the limits then gives limits for the ratio of the two (Bland and
+  Altman, 1999, section 3.1).
+- **Several pairs per person:** the limits can be too narrow, because they assume
+  that every pair is independent. Bland and Altman (2007) give methods for this
+  case. `limitsOfAgreement` does not do them.
+
+The function also gives a confidence interval for the bias and for each limit.
+Bland and Altman (1986) round 1.96 to 2 in their examples and use an approximate
+standard error for the limits. We use 1.96 and the fuller standard error of their 1999
+paper (section 2.2). In R, `BlandAltmanLeh` uses 1.96 with the 1986 standard error, so
+its intervals for the limits are slightly different; its other values are the same.
+
+Half the distance between the limits is 1.96 SD of the differences, which for
+two visits is the minimal detectable change described in the next section.
+
+**Tested**
+
+- The worked examples of the 1986 paper (peak flow, 17 people) and the 1999 paper
+  (blood pressure, 85 people).
+- Bias, SD, limits and the interval of the bias against R `BlandAltmanLeh` 0.3.1
+  on both data sets, stored and live.
+- Coverage of the intervals by seeded simulation with normal differences:
+  `validation/outputs/limitsCoverageCheck.txt`. The nominal 95% interval covered the
+  bias 94.6 to 95.2% of the time, and each limit about 92% at 5 pairs, 93% at 10,
+  94% at 17 and 30, and 95% at 100.
 
 ## Relation to the intraclass correlation
 
@@ -163,7 +239,10 @@ methods or two raters.
 With observers treated as fixed, the CCC is the absolute-agreement ICC,
 ICC(A,1) (Carrasco and Jover, 2003). For two sets of n paired values the
 sample estimates are related exactly:
-`ICC(A,1) = CCC / (1 - (1 - CCC) / n)`.
+`ICC(A,1) = CCC / (1 - (1 - CCC) / n)`. In the population they are the same
+number, so the confidence interval of the CCC is also one for this ICC.
+Agreement between two single measurements, by the same two raters or visits, is
+also the form Koo and Li (2016) recommend for test-retest studies.
 
 The consistency form, ICC(3,1) (ICC(C,1) in McGraw and Wong, 1996), is a
 different measure. It ignores a shift between the two visits: add a constant
@@ -256,10 +335,20 @@ deliberately break the code (see Validation). We have not run either of the two 
   Research 19(1):231-240. PMID 15705040, https://pubmed.ncbi.nlm.nih.gov/15705040/
 - Bland JM, Altman DG (1986). Statistical methods for assessing agreement
   between two methods of clinical measurement. Lancet 327:307-310. (Source of
-  the PEFR data.)
+  the PEFR data and of the limits of agreement.)
+- Bland JM, Altman DG (1999). Measuring agreement in method comparison studies.
+  Statistical Methods in Medical Research 8(2):135-160.
+  doi:10.1177/096228029900800204
+- Bland JM, Altman DG (2007). Agreement between methods of measurement with
+  multiple observations per individual. Journal of Biopharmaceutical Statistics
+  17(4):571-582. doi:10.1080/10543400701329422
+- Lehnert B (2015). BlandAltmanLeh: Plots (Slightly Extended) Bland-Altman Plots.
+  R package version 0.3.1. doi:10.32614/CRAN.package.BlandAltmanLeh
 - Signorell A (2025). DescTools: Tools for Descriptive Statistics. R package
   version 0.99.60.
-
+- Koo TK, Li MY (2016). A guideline of selecting and reporting intraclass
+  correlation coefficients for reliability research. Journal of Chiropractic
+  Medicine 15(2):155-163. doi:10.1016/j.jcm.2016.02.012
 - Matthew R (2018). f_CCC. MATLAB Central File Exchange 66896. https://www.mathworks.com/matlabcentral/fileexchange/66896-f_ccc
   (https://github.com/robertpetermatthew/f_CCC)
 - Salarian A (2016). Intraclass Correlation Coefficient (ICC), version 1.3.1. MATLAB Central File Exchange 22099.

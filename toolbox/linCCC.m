@@ -14,11 +14,8 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   y1    - First measurement vector (n x 1)
 %   y2    - Second measurement vector (n x 1), same length as y1
 %   alpha - Significance level for the confidence interval, in (0, 1)
-%           exclusive. Default 0.05. NOTE: this is the standard
-%           statistical significance-level "alpha" (Lin 1989's own
-%           notation) -- it has no connection whatsoever to the
-%           "alpha" (spectral exponent) terminology used in the
-%           unrelated fractalnoise toolbox, if you have both installed.
+%           exclusive. Default 0.05. Not the spectral exponent "alpha" of
+%           our fractal-noise toolbox.
 %   CompareR - Name-value, default false. If true, also computes CCC via
 %           R's DescTools::CCC() (Signorell, 2025) on the same data for
 %           independent cross-validation, returned in rInfo. See
@@ -29,14 +26,17 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %     .ccc      - Concordance correlation coefficient (rho_c)
 %     .r        - Pearson correlation coefficient (precision)
 %     .Cb       - Bias correction factor (accuracy)
-%     .LowerCI  - Lower confidence bound (Z-transformed)
-%     .UpperCI  - Upper confidence bound (Z-transformed)
+%     .LowerCI  - Lower confidence bound, worked out on the Z scale and
+%                 returned as a CCC
+%     .UpperCI  - Upper confidence bound, likewise
 %     .n        - Sample size (after NaN-pair removal)
 %     .u        - Location shift (standardised mean difference)
 %     .v        - Scale shift (SD ratio)
 %     .Z        - Z-transformed CCC (for asymptotic inference)
 %     .seZ      - Standard error of Z
 %     .alpha    - Significance level used
+%     .kooLi    - Koo & Li's (2016) band of the 95% confidence interval, such as
+%                 "Good" or "Good to excellent"; <missing> at |CCC| = 1
 %     .rInfo    - Struct, populated only when CompareR=true:
 %         .available - logical, true only if R returned a finite result
 %         .ccc       - R's computed CCC (NaN if unavailable)
@@ -52,8 +52,23 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   NaN removal), linCCC:NonFiniteInput (Inf), linCCC:ConstantInput.
 %   At |CCC| = 1 the interval is NaN.
 %
+% INTERPRETATION (Koo & Li, 2016):
+%   kooLi and the first printed label name the band of the 95% confidence
+%   interval, whatever alpha you use. If the two ends lie in different bands, both
+%   are named ("Good to excellent"):
+%     above 0.90  : Excellent reliability
+%     0.75 to 0.90: Good reliability
+%     0.50 to 0.75: Moderate reliability
+%     below 0.50  : Poor reliability
+%   These bands were made for the intraclass correlation (ICC). They apply here
+%   because, with the two raters or visits treated as fixed, the CCC is the ICC for
+%   absolute agreement of single measurements, ICC(A,1) (Carrasco & Jover, 2003).
+%   They do not match the consistency form, ICC(3,1), which ignores a constant
+%   offset. Koo & Li advise at least 30 varied subjects and 3 raters; the CCC has 2.
+%   kooLiBand gives the band of an interval from elsewhere, such as a bootstrap.
+%
 % INTERPRETATION (McBride, 2005):
-%   The printed label is for the lower one-sided 95% confidence limit of the
+%   The second printed label is for the lower one-sided 95% confidence limit of the
 %   CCC, as McBride proposed, not for the CCC itself:
 %     above 0.99  : Almost perfect agreement
 %     0.95 to 0.99: Substantial agreement
@@ -61,6 +76,8 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %     below 0.90  : Poor agreement
 %   This limit is LowerCI from linCCC(y1, y2, 0.10), whatever alpha you use for
 %   the interval. Up to v1.1.1 the label was for the CCC, which is more generous.
+%   These bands are much stricter than Koo & Li's: decide which to report before
+%   you see the result, and name it.
 %
 % FORMULA:
 %   rho_c = 2*sigma_12 / (sigma_1^2 + sigma_2^2 + (mu_1 - mu_2)^2)
@@ -80,8 +97,8 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %
 % WARNINGS:
 %   linCCC:SmallSample when fewer than 20 pairs remain. The limit of 20 is our
-%   own convention: in validation/coverageCheck.m the nominal 95% interval
-%   covered as little as 91% at n = 10, 93% at n = 17 and 94% at n = 30.
+%   own convention; validation/outputs/coverageCheck.txt shows how often the
+%   interval covers the true value at small n.
 %   McBride (2005) advises at least 25 pairs, and preferably 50.
 %
 % VALIDATION:
@@ -97,7 +114,7 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %
 % REFERENCES:
 %   Lin LI-K (1989). A concordance correlation coefficient to evaluate
-%   reproducibility. Biometrics 45(1):255-268.
+%   reproducibility. Biometrics 45(1):255-268. doi:10.2307/2532051
 %   Lin LI-K (2000). A note on the concordance correlation coefficient.
 %   Biometrics 56(1):324-325. doi:10.1111/j.0006-341X.2000.00324.x
 %   [Letter, printed under "Corrections". Its item 3 corrects two
@@ -105,16 +122,21 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   McBride GB (2005). A proposal for strength-of-agreement criteria
 %   for Lin's concordance correlation coefficient. NIWA Client Report
 %   HAM2005-062.
+%   Koo TK, Li MY (2016). A guideline of selecting and reporting intraclass
+%   correlation coefficients for reliability research. Journal of Chiropractic
+%   Medicine 15(2):155-163. doi:10.1016/j.jcm.2016.02.012
+%   Carrasco JL, Jover L (2003). Estimating the generalized concordance
+%   correlation coefficient through variance components. Biometrics
+%   59(4):849-858. doi:10.1111/j.0006-341X.2003.00099.x
 %   Bland JM, Altman DG (1986). Statistical methods for assessing
 %   agreement between two methods of clinical measurement. Lancet
-%   327:307-310.
+%   327:307-310. [Source of the test data; see also limitsOfAgreement]
 %   Signorell A (2025). DescTools: Tools for Descriptive Statistics.
 %   R package version 0.99.60.
 %
+% See also limitsOfAgreement, kooLiBand
+%
 % Toolbox: concordance
-% Extracted from: src/functions/linCCC_v001.m (point estimates unchanged;
-% the interval, input checks and R comparison differ from v1.1.0)
-% (PowerLawSimulationPreReg, session 52)
 
 arguments
     y1 (:, 1) double
@@ -143,6 +165,7 @@ if any(isinf(y1)) || any(isinf(y2))
         "y1 and y2 must not contain Inf (NaN pairs are removed; Inf is not).");
 end
 
+% == is exact on purpose: a constant input repeats one unchanged value.
 if all(y1 == y1(1)) || all(y2 == y2(1))
     error("linCCC:ConstantInput", ...
         "y1 and y2 must each vary: Pearson r and the interval are undefined for a constant input.");
@@ -150,8 +173,7 @@ end
 
 if n < 20
     warning("linCCC:SmallSample", ...
-        "Only %d pairs. The confidence interval rests on a large-sample variance " + ...
-        "and covered as little as 91%% instead of 95%% at n = 10 in our simulations; treat it as approximate.", n);
+        "Only %d pairs. The confidence interval rests on a large-sample variance; treat it as approximate.", n);
 end
 
 %% Compute sample statistics
@@ -219,6 +241,8 @@ cccResults.v = v;
 cccResults.Z = Z;
 cccResults.seZ = seZ;
 cccResults.alpha = alpha;
+limits95 = tanh(Z + norminv(0.975) * seZ * [-1 1]);   % 95% whatever alpha is
+cccResults.kooLi = kooLiBand(limits95);
 
 if options.CompareR
     cccResults.rInfo = linCCCCompareR(y1, y2, alpha, ccc);
@@ -237,6 +261,12 @@ if nargout == 0
     fprintf("Location shift = %.4f\n", u);
     fprintf("Scale shift    = %.4f\n", v);
     fprintf("N              = %d\n", n);
+    fprintf("\nInterpretation (Koo & Li 2016, bands for the ICC), 95%% interval [%.4f, %.4f]:\n", limits95);
+    if ismissing(cccResults.kooLi)
+        fprintf("  No label: there is no confidence interval at |CCC| = 1\n");
+    else
+        fprintf("  %s reliability\n", cccResults.kooLi);
+    end
     oneSidedLimit = tanh(Z - norminv(0.95) * seZ);
     fprintf("\nInterpretation (McBride 2005), lower one-sided 95%% limit %.4f:\n", oneSidedLimit);
     if isnan(oneSidedLimit)

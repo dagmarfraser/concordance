@@ -6,7 +6,7 @@ classdef testToolboxSelfContained < matlab.unittest.TestCase
 % Deliberately separate from testLinCCC.m, which may add other project
 % paths for its own CompareR / source-comparison purposes. This class
 % adds ONLY the toolbox directory to a freshly restored default path and
-% confirms the public function still resolves and runs correctly -- see
+% confirms the public functions still resolve and run correctly -- see
 % docs/README_MakingToolboxes_v002.md ("Self-containment is not proven
 % by tests that add convenience paths").
 
@@ -35,6 +35,8 @@ classdef testToolboxSelfContained < matlab.unittest.TestCase
             testCase.verifyEqual(cccResults.n, 50);
             testCase.verifyTrue(cccResults.LowerCI <= cccResults.ccc);
             testCase.verifyTrue(cccResults.UpperCI >= cccResults.ccc);
+            testCase.verifyEqual(kooLiBand([cccResults.LowerCI cccResults.UpperCI]), cccResults.kooLi);
+            testCase.verifyEqual(limitsOfAgreement(y1, y2).n, 50);
         end
     end
 end
