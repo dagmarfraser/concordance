@@ -33,9 +33,9 @@ classdef testToolboxSelfContained < matlab.unittest.TestCase
             testCase.verifyTrue(cccResults.ccc > 0.9);
             testCase.verifyTrue(cccResults.ccc <= 1);
             testCase.verifyEqual(cccResults.n, 50);
-            testCase.verifyTrue(cccResults.LowerCI <= cccResults.ccc);
-            testCase.verifyTrue(cccResults.UpperCI >= cccResults.ccc);
-            testCase.verifyEqual(kooLiBand([cccResults.LowerCI cccResults.UpperCI]), cccResults.kooLi);
+            testCase.verifyTrue(cccResults.cccCI(1) <= cccResults.ccc);
+            testCase.verifyTrue(cccResults.cccCI(2) >= cccResults.ccc);
+            testCase.verifyEqual(kooLiBand(cccResults.cccCI), cccResults.kooLi);
             testCase.verifyEqual(limitsOfAgreement(y1, y2).n, 50);
         end
     end

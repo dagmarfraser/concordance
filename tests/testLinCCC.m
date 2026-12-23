@@ -73,8 +73,8 @@ classdef testLinCCC < matlab.unittest.TestCase
             testCase.verifyEqual(result.ccc, result.rInfo.ccc, "AbsTol", 0.001, ...
                 "MATLAB and R CCC should agree within the validated 0.001 threshold");
             testCase.verifyEqual(result.rInfo.message, "");
-            testCase.verifyEqual([result.LowerCI result.UpperCI], ...
-                [result.rInfo.LowerCI result.rInfo.UpperCI], "AbsTol", 1e-6, ...
+            testCase.verifyEqual(result.cccCI, ...
+                result.rInfo.cccCI, "AbsTol", 1e-6, ...
                 "Confidence bounds must agree with R, not only the point value");
         end
 
@@ -86,8 +86,8 @@ classdef testLinCCC < matlab.unittest.TestCase
             y2 = 0.8 + 1.4 * y1 + 0.6 * randn(25, 1);
             for a = [0.01 0.05 0.2]
                 result = linCCC(y1, y2, a, CompareR=true);
-                testCase.verifyEqual([result.LowerCI result.UpperCI], ...
-                    [result.rInfo.LowerCI result.rInfo.UpperCI], "AbsTol", 1e-6);
+                testCase.verifyEqual(result.cccCI, ...
+                    result.rInfo.cccCI, "AbsTol", 1e-6);
             end
         end
 
@@ -102,17 +102,8 @@ classdef testLinCCC < matlab.unittest.TestCase
         end
 
         function testCompareRDegradesGracefullyWhenRscriptUnavailable(testCase)
-            % Simulates R absence by stripping PATH for the duration of
-            % this test, rather than requiring a machine without R.
-            % Restores PATH afterward via addTeardown regardless of
-            % test outcome.
-            originalPath = getenv("PATH");
-            setenv("PATH", "/usr/bin:/bin");
-            testCase.addTeardown(@() setenv("PATH", originalPath));
-
-            testCase.assumeTrue(isempty(which_test_rscript()), ...
-                "Rscript still resolvable even with a stripped PATH on this machine; " + ...
-                "degraded-mode simulation not applicable here.");
+            % An override that names no file stands in for a machine without R.
+            useRscript(testCase, "/nowhere/Rscript");
 
             rng(2);
             y1 = randn(30, 1) * 5 + 50;
@@ -157,7 +148,7 @@ classdef testLinCCC < matlab.unittest.TestCase
                 ref = cases{i, 3};
                 res = linCCC(cases{i, 1}, cases{i, 2}, ref(1));
                 testCase.verifyEqual( ...
-                    [res.ccc res.LowerCI res.UpperCI res.Cb 1/res.v -res.u], ref(2:7), ...
+                    [res.ccc res.cccCI res.Cb 1/res.v -res.u], ref(2:7), ...
                     "AbsTol", 1e-9, sprintf("DescTools reference case %d", i));
             end
         end
@@ -179,7 +170,7 @@ classdef testLinCCC < matlab.unittest.TestCase
                 for m = 1:M
                     z = randn(stream, n, 2);
                     res = linCCC(z(:, 1), mu + sd2 * (rho * z(:, 1) + sqrt(1 - rho^2) * z(:, 2)));
-                    hit(m) = res.LowerCI <= truth && truth <= res.UpperCI;
+                    hit(m) = res.cccCI(1) <= truth && truth <= res.cccCI(2);
                 end
                 testCase.verifyGreaterThan(mean(hit), 0.92, sprintf("under-coverage, set %d", k));
                 testCase.verifyLessThan(mean(hit), 0.97, sprintf("over-coverage, set %d", k));
@@ -192,8 +183,8 @@ classdef testLinCCC < matlab.unittest.TestCase
             b = 0.3 + 1.2 * a + 0.5 * randn(25, 1);
             ab = linCCC(a, b);
             ba = linCCC(b, a);
-            testCase.verifyEqual([ab.ccc ab.LowerCI ab.UpperCI], ...
-                [ba.ccc ba.LowerCI ba.UpperCI], "AbsTol", 1e-12);
+            testCase.verifyEqual([ab.ccc ab.cccCI], ...
+                [ba.ccc ba.cccCI], "AbsTol", 1e-12);
             testCase.verifyEqual(ab.u, -ba.u, "AbsTol", 1e-12);
             testCase.verifyEqual(ab.v, 1 / ba.v, "AbsTol", 1e-12);
         end
@@ -203,7 +194,7 @@ classdef testLinCCC < matlab.unittest.TestCase
             a = randn(25, 1);
             res = linCCC(a, a);
             testCase.verifyEqual(res.ccc, 1, "AbsTol", 1e-12);
-            testCase.verifyTrue(all(isnan([res.LowerCI res.UpperCI res.seZ])), ...
+            testCase.verifyTrue(all(isnan([res.cccCI res.seZ])), ...
                 "No asymptotic interval exists at |CCC| = 1");
         end
 
@@ -216,7 +207,7 @@ classdef testLinCCC < matlab.unittest.TestCase
             for i = 1:size(cases, 1)
                 [spread, want] = cases{i, :};
                 b = a + spread * sqrt(2) * (-1).^(1:30)';
-                limit = linCCC(a, b, 0.10).LowerCI;
+                limit = linCCC(a, b, 0.10).cccCI(1);
                 for alpha = [0.05 0.20]   % the label does not depend on alpha
                     printed = string(evalc("linCCC(a, b, alpha);"));
                     testCase.verifySubstring(printed, "limit " + sprintf("%.4f", limit));
@@ -236,7 +227,7 @@ classdef testLinCCC < matlab.unittest.TestCase
                 for alpha = [0.05 0.20]   % the label does not depend on alpha
                     printed = string(evalc("linCCC(a, b, alpha);"));
                     testCase.verifySubstring(printed, ...
-                        sprintf("95%% interval [%.4f, %.4f]:\n  %s reliability", s.LowerCI, s.UpperCI, want));
+                        sprintf("95%% interval [%.4f, %.4f]:\n  %s reliability", s.cccCI, want));
                     testCase.verifyEqual(linCCC(a, b, alpha).kooLi, want);
                 end
             end
@@ -344,8 +335,9 @@ classdef testLinCCC < matlab.unittest.TestCase
             a = randn(25, 1);
             res = linCCC(a, a, 0.05, CompareR=true);
             testCase.verifyTrue(res.rInfo.available);
-            testCase.verifyClass(res.rInfo.LowerCI, "double");
-            testCase.verifyTrue(isnan(res.rInfo.LowerCI));
+            testCase.verifySize(res.rInfo.cccCI, [1 2]);
+            testCase.verifyClass(res.rInfo.cccCI, "double");
+            testCase.verifyTrue(all(isnan(res.rInfo.cccCI)));
         end
 
         function testUnixCommandQuoting(testCase)
@@ -416,6 +408,32 @@ classdef testLinCCC < matlab.unittest.TestCase
             testCase.verifyEqual(concordance.internal.findRscript(false, root, "/nowhere/Rscript"), "", ...
                 "A set but wrong override must not silently fall back");
         end
+
+        function testFindRscriptWithAnEmptyPathUsesTheStandardFolders(testCase)
+            % MATLAB opened from the Dock may not see the shell's PATH.
+            root = tempFolder(testCase);
+            touch(fullfile(root, "Rscript"));
+            exe = string(fullfile(root, "Rscript"));
+            testCase.verifyEqual(concordance.internal.findRscript(false, "", "", ["/nowhere" root]), exe);
+            testCase.verifyEqual(concordance.internal.findRscript(false, "", "", "/nowhere"), "");
+            onPath = tempFolder(testCase);
+            touch(fullfile(onPath, "Rscript"));
+            testCase.verifyEqual(concordance.internal.findRscript(false, onPath, "", root), ...
+                string(fullfile(onPath, "Rscript")), "The PATH comes first");
+            testCase.verifyEqual(concordance.internal.findRscript(false, "", "/nowhere/Rscript", root), "", ...
+                "A set but wrong override must not silently fall back");
+            touch(fullfile(root, "Rscript.exe"));
+            testCase.verifyEqual(concordance.internal.findRscript(true, "", "", root), "", ...
+                "The standard folders are not for Windows");
+        end
+
+        function testFindRscriptWithAnEmptyPathFindsAnInstalledR(testCase)
+            folders = ["/usr/local/bin" "/opt/homebrew/bin" "/Library/Frameworks/R.framework/Resources/bin" "/usr/bin"];
+            installed = fullfile(folders, "Rscript");
+            installed = installed(isfile(installed));
+            testCase.assumeFalse(ispc || isempty(installed), "No Rscript in a standard folder.");
+            testCase.verifyEqual(concordance.internal.findRscript(false, "", ""), installed(1));
+        end
     end
 end
 
@@ -462,7 +480,7 @@ a = randn(25, 1);
 b = a + 0.2 * randn(25, 1);
 res = testCase.verifyWarning(@() linCCC(a, b, 0.05, CompareR=true), warningId);
 testCase.verifyFalse(res.rInfo.available);
-testCase.verifyTrue(all(isnan([res.rInfo.ccc res.rInfo.gap res.rInfo.LowerCI res.rInfo.UpperCI])));
+testCase.verifyTrue(all(isnan([res.rInfo.ccc res.rInfo.gap res.rInfo.cccCI])));
 testCase.verifyGreaterThan(strlength(res.rInfo.message), 0);
 testCase.verifyTrue(isfinite(res.ccc));
 end

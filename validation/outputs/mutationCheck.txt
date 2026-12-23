@@ -1,4 +1,4 @@
-none (control)         failed  0 of 37 (incomplete 0)
+none (control)         failed  0 of 39 (incomplete 0)
 n-1 variances          failed 11 : caught
 cov n-1                failed 10 : caught
 drop mean term         failed  6 : caught
@@ -21,7 +21,12 @@ silent failure         failed  6 : caught
 DescTools code         failed  1 : caught
 no CCC check           failed  1 : caught
 R bounds swapped       failed  2 : caught
-override falls back    failed  2 : caught
+override falls back    failed  4 : caught
+no standard folders    failed  2 : caught
+standard folders first failed  2 : caught
+standard on Windows    failed  1 : caught
+one-sided pair         failed  6 : caught
+pair reversed          failed  6 : caught
 win separator          failed  1 : caught
 no Windows warn        failed  1 : caught
 no call                failed  1 : caught
@@ -65,4 +70,4 @@ band 0.99              failed  1 : caught
 band 0.95              failed  1 : caught
 band 0.90              failed  1 : caught
 alpha not 1-a          failed  1 : caught
-MUTATION 0 of 66 survived
+MUTATION 0 of 71 survived

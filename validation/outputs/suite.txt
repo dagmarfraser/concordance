@@ -45,13 +45,13 @@ In testLinCCC/testNaNPairwiseDeletion (line 50)]
 ..Rscript (R) version 4.6.0 (2026-04-24)
 .Rscript (R) version 4.6.0 (2026-04-24)
 .Rscript (R) version 4.6.0 (2026-04-24)
-.zsh:1: command not found: Rscript
-[Warning: CompareR: Rscript not found (PATH or CONCORDANCE_RSCRIPT). Install R
-from https://www.r-project.org Returning rInfo.available=false.] 
-[> In linCCC>unavailable (line 341)
-In linCCC>linCCCCompareR (line 297)
-In linCCC (line 248)
-In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 122)]
+.[Warning: CompareR: Rscript not found (CONCORDANCE_RSCRIPT, PATH or standard
+folders). Install R from https://www.r-project.org Returning
+rInfo.available=false.] 
+[> In linCCC>unavailable (line 337)
+In linCCC>linCCCCompareR (line 293)
+In linCCC (line 244)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 113)]
 . .......... ..
 Lin's Concordance Correlation Coefficient
 =========================================
@@ -68,7 +68,7 @@ Interpretation (Koo & Li 2016, bands for the ICC), 95% interval [0.9031, 0.9781]
 Interpretation (McBride 2005), lower one-sided 95% limit 0.9138:
   Moderate agreement
 ......Rscript (R) version 4.6.0 (2026-04-24)
-.. .......
+.. .........
 Done testLinCCC
 __________
 
@@ -77,7 +77,7 @@ Running testToolboxSelfContained
 Done testToolboxSelfContained
 __________
 
-SUITE pass 69 fail 0 incomplete 0 of 69
+SUITE pass 71 fail 0 incomplete 0 of 71
   pass       testICCRelation/testCCCIsRTimesCb
   pass       testICCRelation/testICCAFromCCC
   pass       testICCRelation/testICCAFromCCCOnRandomSmallSamples
@@ -146,4 +146,6 @@ SUITE pass 69 fail 0 incomplete 0 of 69
   pass       testLinCCC/testFindRscriptSplitsWindowsStylePath
   pass       testLinCCC/testUntestedWindowsWarning
   pass       testLinCCC/testFindRscriptOnUnixSplitsPathAndHonoursOverride
+  pass       testLinCCC/testFindRscriptWithAnEmptyPathUsesTheStandardFolders
+  pass       testLinCCC/testFindRscriptWithAnEmptyPathFindsAnInstalledR
   pass       testToolboxSelfContained/testCoreFunctionWorksWithOnlyToolboxOnPath

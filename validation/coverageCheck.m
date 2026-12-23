@@ -7,6 +7,8 @@ function coverageCheck(linCCCFile, options)
 %
 %       git -C <repo> show ce2f616:toolbox/linCCC.m > /tmp/linCCC.m
 %
+%   A copy from before v2.0.0 has other field names: use this script from tag v1.1.1 for it.
+%
 %   For each case and sample size (a cell), M data sets with a known CCC;
 %   reports the mean standard error of Z and the share of nominal 95% intervals
 %   that contain the true CCC. Also evaluates the variance as printed in Lin
@@ -39,8 +41,7 @@ p1 = [494,395,516,434,476,557,413,442,650,433,417,656,267,478,178,423,427]';
 p2 = [512,430,520,428,500,600,364,380,658,445,432,626,260,477,259,350,451]';
 L = linCCC(p1, p2);
 lines = sprintf("ref %s : %s", label, which("linCCC"));
-lines(end + 1) = sprintf("PEFR ccc %.6f CI [%.6f %.6f]  (DescTools [0.850492 0.978726])", L.ccc, L.LowerCI, ...
-    L.UpperCI);
+lines(end + 1) = sprintf("PEFR ccc %.6f CI [%.6f %.6f]  (DescTools [0.850492 0.978726])", L.ccc, L.cccCI);
 
 % Fixed lists: a cell's substream comes from its place in these, so do not reorder them.
 SAMPLE_SIZES = [10 17 30 100];

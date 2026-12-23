@@ -61,8 +61,8 @@ fprintf("All cases pass: %d\n", all(gap < 0.001));
 %[text] ## The confidence interval
 %[text] A matching point value says nothing about the interval, so the bounds are compared in their own right, here on the PEFR data. The test suite also compares them with stored DescTools values for cases with location and scale shifts and several levels, so R is not needed to catch a change.
 res = linCCC(y1, y2, 0.05, CompareR=true);
-fprintf("linCCC    [%.6f, %.6f]\n", res.LowerCI, res.UpperCI);
-fprintf("DescTools [%.6f, %.6f]\n", res.rInfo.LowerCI, res.rInfo.UpperCI);
+fprintf("linCCC    [%.6f, %.6f]\n", res.cccCI);
+fprintf("DescTools [%.6f, %.6f]\n", res.rInfo.cccCI);
 %[text] Agreement with another program is not proof of correctness. The suite therefore also simulates data with a known CCC and checks that the nominal 95% interval covers it about 95% of the time. The fuller simulation (`validation/outputs/coverageCheck.txt`) finds a little less than 95% at small n, for bivariate normal data. Non-normal data were not tested. `linCCC` warns below 20 pairs. `validation/` also holds a mutation check: deliberate errors introduced into a copy of the code, which the tests must catch.
 %[text] ## What this means for using this toolbox
 %[text] - `CompareR` doesn't need to be true every time you use it: the stored references in the tests cover the point value and the interval.

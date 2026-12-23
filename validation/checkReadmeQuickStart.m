@@ -7,7 +7,7 @@ rng(1);
 methodA = randn(30, 1) * 10 + 100;
 methodB = methodA + randn(30, 1) * 3;
 result = linCCC(methodA, methodB);
-fprintf('CCC = %.4f, 95%% CI [%.4f, %.4f]\n', result.ccc, result.LowerCI, result.UpperCI);
+fprintf('CCC = %.4f, 95%% CI [%.4f, %.4f]\n', result.ccc, result.cccCI);
 linCCC(methodA, methodB, 0.01)
 linCCC(methodA, methodB);
 limitsOfAgreement(methodA, methodB);

@@ -32,9 +32,9 @@ warningState = warning("off", "linCCC:SmallSample");
 L = linCCC(y1, y2);
 q = linCCC(y1, y2, 0.05, CompareR=true);
 warning(warningState);
-fprintf("PEFR ccc %.6f CI [%.6f, %.6f]; R CI [%.6f, %.6f]\n", L.ccc, L.LowerCI, L.UpperCI, ...
-    q.rInfo.LowerCI, q.rInfo.UpperCI);
-assert(max(abs([L.LowerCI L.UpperCI] - [0.850491873169 0.978726279170])) < 1e-9);
+fprintf("PEFR ccc %.6f CI [%.6f, %.6f]; R CI [%.6f, %.6f]\n", L.ccc, L.cccCI, ...
+    q.rInfo.cccCI);
+assert(max(abs(L.cccCI - [0.850491873169 0.978726279170])) < 1e-9);
 
 % The test files, copied away from the repository so only the installed toolbox is used.
 testFolder = string(tempname);

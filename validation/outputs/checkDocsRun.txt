@@ -1,17 +1,16 @@
 CCC = 0.9708
-        ccc: 0.9708
-          r: 0.9715
-         Cb: 0.9993
-    LowerCI: 0.9400
-    UpperCI: 0.9859
-          n: 30
-          u: 0.0288
-          v: 0.9783
-          Z: 2.1064
-        seZ: 0.1881
-      alpha: 0.0500
-      kooLi: "Excellent"
-      rInfo: [1×1 struct]
+      ccc: 0.9708
+        r: 0.9715
+       Cb: 0.9993
+    cccCI: [0.9400 0.9859]
+        n: 30
+        u: 0.0288
+        v: 0.9783
+        Z: 2.1064
+      seZ: 0.1881
+    alpha: 0.0500
+    kooLi: "Excellent"
+    rInfo: [1×1 struct]
 
 
 ans = 
@@ -51,7 +50,7 @@ MATLAB: 0.9708, R: 0.9708, gap: 0.000000
 DOC OK toolbox/doc/GettingStarted.m (last warning: '' )
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
+[> In linCCC (line 174)
 In WhyValidatedAgainstR (line 49)
 In run (line 100)
 In checkDocsRun>runOne_local (line 18)
@@ -71,7 +70,7 @@ Max gap across all 7 cases: 0.000000 (criterion: < 0.001)
 All cases pass: 1
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample
 variance; treat it as approximate.] 
-[> In linCCC (line 175)
+[> In linCCC (line 174)
 In WhyValidatedAgainstR (line 63)
 In run (line 100)
 In checkDocsRun>runOne_local (line 18)

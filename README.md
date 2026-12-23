@@ -27,7 +27,7 @@ then generalised into this standalone, dependency-light package. Also on
 > wide.** In simulation a nominal 95% interval covered the true value 99.6 to
 > 100% of the time.
 >
-> - **Affected:** `LowerCI`, `UpperCI` and `seZ`.
+> - **Affected:** `LowerCI` and `UpperCI` (now `cccCI`), and `seZ`.
 > - **Not affected:** `ccc`, `r`, `Cb`, `u` and `v`.
 > - **Who should rerun:** anyone who reported an interval or standard error
 >   from an earlier version, or made a decision from one (for example a
@@ -35,6 +35,18 @@ then generalised into this standalone, dependency-light package. Also on
 
 For example, on the Bland-Altman peak flow data (n = 17) the old 95% interval
 was [0.718, 0.989]. The correct one is [0.850, 0.979].
+
+## Changed in 2.0.0: field names
+
+`linCCC` returns its interval as one pair, `cccCI = [lower upper]`, in place of
+`LowerCI` and `UpperCI`, in the same style as `limitsOfAgreement`. The values are the
+same. To update a call:
+
+| Before | Now |
+|---|---|
+| `result.LowerCI` | `result.cccCI(1)` |
+| `result.UpperCI` | `result.cccCI(2)` |
+| `result.rInfo.LowerCI`, `result.rInfo.UpperCI` | `result.rInfo.cccCI` |
 
 ## Installation
 
@@ -55,7 +67,7 @@ methodB = methodA + randn(30, 1) * 3;
 
 result = linCCC(methodA, methodB);
 fprintf('CCC = %.4f, 95%% CI [%.4f, %.4f]\n', ...
-    result.ccc, result.LowerCI, result.UpperCI);
+    result.ccc, result.cccCI);
 % CCC = 0.9708, 95% CI [0.9400, 0.9859]
 
 linCCC(methodA, methodB, 0.01)   % 99% interval
@@ -76,7 +88,7 @@ example that separates good agreement from offset and scale bias.
 | Field | Meaning |
 |---|---|
 | `ccc` | Concordance correlation coefficient (Lin 1989, 1/n moments) |
-| `LowerCI`, `UpperCI` | Confidence interval, via the Z-transformation |
+| `cccCI` | Confidence interval `[lower upper]`, via the Z-transformation |
 | `r` | Pearson correlation (precision) |
 | `Cb` | Bias correction factor (accuracy); `ccc = r * Cb` |
 | `u`, `v` | Location shift and scale shift |
@@ -100,14 +112,16 @@ and Li advise, whatever `alpha` you use, so one result can span two bands, such
 as "Good to excellent". The bands were made for the intraclass correlation, and
 apply here because the CCC is its absolute-agreement form (see "Relation to the
 intraclass correlation"). Koo and Li advise at least 30 varied subjects and 3
-raters; the CCC has 2. `kooLiBand([lower upper])` gives the band of an interval
-from elsewhere, such as a bootstrap.
+raters; the CCC has 2. They do not say where the edges themselves belong: we count
+exactly 0.50 as moderate, and exactly 0.75 and 0.90 as good.
+`kooLiBand([lower upper])` gives the band of an interval from elsewhere, such as a
+bootstrap.
 
 With no output argument, `linCCC` prints that band, and beside it one of McBride's
 (2005): almost perfect above 0.99, substantial above 0.95, moderate above 0.90,
 otherwise poor. As McBride proposed, this is the band of the lower one-sided 95%
 confidence limit, not of the CCC itself. The limit is printed too; it is
-`LowerCI` from `linCCC(y1, y2, 0.10)`, whatever `alpha` you use.
+`cccCI(1)` from `linCCC(y1, y2, 0.10)`, whatever `alpha` you use.
 
 The two scales can disagree strongly: a CCC of 0.89 can be "poor agreement" on one
 and "good to excellent reliability" on the other. Decide which one you will
@@ -134,8 +148,8 @@ result = linCCC(methodA, methodB, 0.05, CompareR=true);
 This computes the CCC and its interval again with `DescTools::CCC()` and
 returns them in `result.rInfo`. It needs R with the `DescTools` package. Rscript
 is taken from the environment variable `CONCORDANCE_RSCRIPT` if set, otherwise
-from the PATH. If R or the package is missing, or the call fails, `linCCC`
-warns and returns `rInfo.available = false`.
+from the PATH, otherwise from the standard install folders on macOS and Linux. If R
+or the package is missing, or the call fails, `linCCC` warns and returns `rInfo.available = false`.
 
 **`CompareR` is untested on Windows.** There it warns
 (`linCCC:CompareRUntestedWindows`) and attempts the call.
@@ -155,7 +169,7 @@ warns and returns `rInfo.available = false`.
 - Closed forms, symmetry, `ccc = r * Cb`, behaviour at |CCC| = 1 and at zero
   correlation, input checks and R failure paths.
 - Limits of agreement: see below.
-- Mutation checks: 66 deliberate errors introduced into a copy of the code.
+- Mutation checks: 71 deliberate errors introduced into a copy of the code.
   The tests caught all of them.
 
 **Not tested**
@@ -173,7 +187,7 @@ went unnoticed. The check scripts and their saved output are in `validation/`.
 results = runtests('/path/to/concordance/tests');
 ```
 
-There are 69 tests. Live R tests need Rscript on the PATH. Check that all 69 are
+There are 71 tests. Live R tests need R installed. Check that all 71 are
 listed: a test file that fails to load is not counted.
 
 ## Limits of agreement

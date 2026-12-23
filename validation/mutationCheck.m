@@ -47,18 +47,24 @@ mutants = [ ...
  "DescTools code",  L, "if status == 3", "if status == 33"
  "no CCC check",    L, "if ~isfinite(values(1))", "if false"
  "R bounds swapped", L, ...
-     """LowerCI"", values(2), ""UpperCI"", values(3)", ...
-     """LowerCI"", values(3), ""UpperCI"", values(2)"
+     """cccCI"", values(2:3)", ...
+     """cccCI"", values([3 2])"
  "override falls back", F, ...
      "    return" + newline + "end" + newline + "if isWindows", ...
      "    if exe ~= """", return, end" + newline + "end" + newline + "if isWindows"
+ "no standard folders", F, "; extraFolders(:)]", "]"
+ "standard folders first", F, "[strip(folders(folders ~= """"), """"""""); extraFolders(:)]", ...
+     "[extraFolders(:); strip(folders(folders ~= """"), """""""")]"
+ "standard on Windows", F, "extraFolders = strings(1, 0);", ""
+ "one-sided pair",  L, "tanh(Z + zCrit * seZ * [-1 1])", "tanh(Z + zCrit * seZ * [0 1])"
+ "pair reversed",   L, "tanh(Z + zCrit * seZ * [-1 1])", "tanh(Z + zCrit * seZ * [1 -1])"
  "win separator",   F, "separator = "";""", "separator = "":"""
  "no Windows warn", W, "if isWindows", "if false"
  "no call",         C, """call """"""", """"""""""
  "no unix escape",  C, "replace(s, ""'"", ""'\''"")", "s"
  "backslashes kept",T, "replace(f, ""\"", ""/"")", "f"
  "label from CCC",  L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = ccc;"
- "label two-sided", L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = LowerCI;"
+ "label two-sided", L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = cccCI(1);"
  "no label check",  L, "if isnan(oneSidedLimit)", "if false"
  "Koo-Li one-sided", L, "norminv(0.975) * seZ * [-1 1]", "norminv(0.95) * seZ * [-1 1]"
  "Koo-Li uses alpha", L, "norminv(0.975) * seZ * [-1 1]", "zCrit * seZ * [-1 1]"

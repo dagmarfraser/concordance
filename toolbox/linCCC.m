@@ -26,9 +26,8 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %     .ccc      - Concordance correlation coefficient (rho_c)
 %     .r        - Pearson correlation coefficient (precision)
 %     .Cb       - Bias correction factor (accuracy)
-%     .LowerCI  - Lower confidence bound, worked out on the Z scale and
-%                 returned as a CCC
-%     .UpperCI  - Upper confidence bound, likewise
+%     .cccCI    - Confidence interval of the CCC, [lower upper], worked out on
+%                 the Z scale and returned as a CCC
 %     .n        - Sample size (after NaN-pair removal)
 %     .u        - Location shift (standardised mean difference)
 %     .v        - Scale shift (SD ratio)
@@ -41,7 +40,7 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %         .available - logical, true only if R returned a finite result
 %         .ccc       - R's computed CCC (NaN if unavailable)
 %         .gap       - abs(cccResults.ccc - rInfo.ccc) (NaN if unavailable)
-%         .LowerCI, .UpperCI - R's confidence bounds (NaN if unavailable)
+%         .cccCI     - R's confidence interval (NaN if unavailable)
 %         .message   - string, empty on success; explains why
 %                      available=false otherwise
 %         When CompareR=false (default), rInfo has available=false and
@@ -74,7 +73,7 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %     0.95 to 0.99: Substantial agreement
 %     0.90 to 0.95: Moderate agreement
 %     below 0.90  : Poor agreement
-%   This limit is LowerCI from linCCC(y1, y2, 0.10), whatever alpha you use for
+%   This limit is cccCI(1) from linCCC(y1, y2, 0.10), whatever alpha you use for
 %   the interval. Up to v1.1.1 the label was for the CCC, which is more generous.
 %   These bands are much stricter than Koo & Li's: decide which to report before
 %   you see the result, and name it.
@@ -92,7 +91,8 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   (linCCC:NoR, linCCC:NoDescTools or linCCC:RFailed) and returns
 %   rInfo.available=false with the reason in rInfo.message. Rscript is taken
 %   from the environment variable CONCORDANCE_RSCRIPT if set, otherwise from
-%   PATH. CompareR is UNTESTED ON WINDOWS: there it warns
+%   PATH, otherwise from the standard install folders (macOS and Linux).
+%   CompareR is UNTESTED ON WINDOWS: there it warns
 %   (linCCC:CompareRUntestedWindows) and attempts the call.
 %
 % WARNINGS:
@@ -224,17 +224,13 @@ else
 end
 
 zCrit = norminv(1 - alpha / 2);
-zLower = Z - zCrit * seZ;
-zUpper = Z + zCrit * seZ;
-LowerCI = tanh(zLower);
-UpperCI = tanh(zUpper);
+cccCI = tanh(Z + zCrit * seZ * [-1 1]);
 
 %% Package results
 cccResults.ccc = ccc;
 cccResults.r = r;
 cccResults.Cb = Cb;
-cccResults.LowerCI = LowerCI;
-cccResults.UpperCI = UpperCI;
+cccResults.cccCI = cccCI;
 cccResults.n = n;
 cccResults.u = u;
 cccResults.v = v;
@@ -248,14 +244,14 @@ if options.CompareR
     cccResults.rInfo = linCCCCompareR(y1, y2, alpha, ccc);
 else
     cccResults.rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
-        "LowerCI", NaN, "UpperCI", NaN, "message", "CompareR not requested");
+        "cccCI", [NaN NaN], "message", "CompareR not requested");
 end
 
 %% Display if no output requested
 if nargout == 0
     fprintf("\nLin's Concordance Correlation Coefficient\n");
     fprintf("=========================================\n");
-    fprintf("CCC (rho_c)    = %.4f [%.4f, %.4f]\n", ccc, LowerCI, UpperCI);
+    fprintf("CCC (rho_c)    = %.4f [%.4f, %.4f]\n", ccc, cccCI);
     fprintf("Precision (r)  = %.4f\n", r);
     fprintf("Accuracy (Cb)  = %.4f\n", Cb);
     fprintf("Location shift = %.4f\n", u);
@@ -294,7 +290,7 @@ function rInfo = linCCCCompareR(y1, y2, alpha, cccMatlab)
 concordance.internal.warnIfUntestedPlatform();
 exe = concordance.internal.findRscript();
 if exe == ""
-    rInfo = unavailable("linCCC:NoR", "Rscript not found (PATH or CONCORDANCE_RSCRIPT). " + ...
+    rInfo = unavailable("linCCC:NoR", "Rscript not found (CONCORDANCE_RSCRIPT, PATH or standard folders). " + ...
         "Install R from https://www.r-project.org");
     return
 end
@@ -333,14 +329,14 @@ if ~isfinite(values(1))
 end
 
 rInfo = struct("available", true, "ccc", values(1), "gap", abs(cccMatlab - values(1)), ...
-    "LowerCI", values(2), "UpperCI", values(3), "message", "");
+    "cccCI", values(2:3), "message", "");
 end
 
 function rInfo = unavailable(id, message)
 % Warns with the given identifier and returns an empty rInfo.
 warning(id, "%s", "CompareR: " + message + " Returning rInfo.available=false.");
 rInfo = struct("available", false, "ccc", NaN, "gap", NaN, ...
-    "LowerCI", NaN, "UpperCI", NaN, "message", string(message));
+    "cccCI", [NaN NaN], "message", string(message));
 end
 
 function x = asNumber(x)

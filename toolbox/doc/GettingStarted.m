@@ -20,7 +20,7 @@ disp(result)
 %[text] - `ccc` -- the concordance correlation coefficient itself, in \[-1, 1\]. This is the number you usually want.
 %[text] - `r` -- Pearson correlation (precision: are the two variables  **linearly related**, regardless of whether they agree in absolute terms).
 %[text] - `Cb` -- bias correction factor (accuracy: do the two variables fall on the 45-degree identity line, or just some other straight line).  `ccc = r * Cb`.
-%[text] - `LowerCI`/|UpperCI| -- 95% confidence interval on `ccc` (or whatever level you specify via the third input argument).
+%[text] - `cccCI` -- 95% confidence interval on `ccc`, `[lower upper]` (or whatever level you specify via the third input argument).
 %[text] - `u`, `v` -- location shift and scale shift, the two components that make up `Cb`. Useful for diagnosing **why** Cb is low, not just that it is.
 %[text] - `n` -- sample size actually used (after NaN-pair removal). \
 %[text] ## Interpreting the value (Koo and Li, 2016)
@@ -37,7 +37,7 @@ kooLiBand([0.81 0.93])
 %[text] - 0.95 to 0.99: substantial agreement
 %[text] - 0.90 to 0.95: moderate agreement
 %[text] - below 0.90: poor agreement \
-%[text] That limit is `LowerCI` from `linCCC(methodA, methodB, 0.10)`.
+%[text] That limit is `cccCI(1)` from `linCCC(methodA, methodB, 0.10)`.
 %[text] These are much stricter than Koo and Li's. Decide which you will report before you see the result, and name it.
 %[text] Calling with no output argument prints both labels:
 linCCC(methodA, methodB);

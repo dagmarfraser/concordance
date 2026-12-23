@@ -17,6 +17,8 @@ function band = kooLiBand(limits)
 %              0.75 to 0.90: Good
 %              0.50 to 0.75: Moderate
 %              below 0.50  : Poor
+%            Koo and Li do not say where the edges themselves belong. We count
+%            exactly 0.50 as Moderate, 0.75 as Good and 0.90 as Good.
 %
 % ERRORS:
 %   kooLiBand:InvalidLimits if the lower end is above the upper end, or either is
@@ -55,6 +57,8 @@ if limits(1) > limits(2) || any(abs(limits) > 1)
 end
 
 names = ["Poor" "Moderate" "Good" "Excellent"];
+% The edges are our reading: Koo and Li write "between" for the middle bands and
+% "greater than 0.90" for the top one, so 0.50 and 0.75 go up and 0.90 does not.
 place = 1 + (limits >= 0.50) + (limits >= 0.75) + (limits > 0.90);
 if place(1) == place(2)
     band = names(place(1));

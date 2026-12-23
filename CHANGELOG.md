@@ -2,19 +2,24 @@
 
 `concordance` follows semantic versioning.
 
-## Unreleased
+## Unreleased (to be v2.0.0: field names change)
 
+- **Breaking: one field for the interval.** `linCCC` returns `cccCI = [lower upper]` in place of `LowerCI` and `UpperCI`,
+  and `rInfo.cccCI` in place of `rInfo.LowerCI` and `rInfo.UpperCI`. The values are the same. In old code, write
+  `cccCI(1)` for `LowerCI` and `cccCI(2)` for `UpperCI`. The names now match those of `limitsOfAgreement`.
+- **Fixed:** `CompareR` could miss an installed R when MATLAB was opened from the macOS Dock, which does not pass on the
+  shell's PATH. It now also looks in the standard install folders on macOS and Linux.
 - **Changed label:** called with no output, `linCCC` prints the McBride (2005) band of the lower one-sided 95% confidence
   limit, as McBride proposed, and prints that limit. Up to v1.1.1 it printed the band of the CCC itself, which is more
   generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.
-  No existing field changes. The worked example follows.
+  The worked example follows.
 - **New function `limitsOfAgreement`:** Bland and Altman's 95% limits of agreement, with confidence intervals for the bias
   and for each limit (the 1999 formula, and beside it the simpler 1986 one). Tested against the examples of their 1986
   and 1999 papers, against R `BlandAltmanLeh` 0.3.1, and by a coverage simulation (`validation/limitsCoverageCheck.m`).
 - **New field `kooLi` and new function `kooLiBand`:** the band of Koo and Li (2016) for the 95% confidence interval, naming
   two bands if the interval spans them. `linCCC` also prints it, before McBride's. `kooLiBand` takes any interval, such as a
-  bootstrap. The bands are for the intraclass correlation, of which the CCC is the
-  absolute-agreement form (Carrasco and Jover, 2003). The relation ICC(A,1) = CCC / (1 - (1 - CCC)/n) is now also tested
+  bootstrap. Koo and Li do not say where the edges belong; the help gives our reading. The bands are for the intraclass
+  correlation, of which the CCC is the absolute-agreement form (Carrasco and Jover, 2003). The relation ICC(A,1) = CCC / (1 - (1 - CCC)/n) is now also tested
   on 2,000 random data sets of 5 to 40 pairs.
 - `linCCC` help: shorter, with the coverage numbers left to `validation/outputs/coverageCheck.txt`. The text of the
   `linCCC:SmallSample` warning no longer quotes them. `WhyValidatedAgainstR` now says that the second column of the PEFR

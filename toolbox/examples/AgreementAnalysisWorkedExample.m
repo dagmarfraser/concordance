@@ -12,7 +12,7 @@ deviceB_good = deviceA + randn(n, 1) * 3;
 
 result1 = linCCC(deviceA, deviceB_good);
 fprintf("Scenario 1 (good agreement): CCC=%.3f [%.3f, %.3f], r=%.3f, Cb=%.3f\n", ...
-    result1.ccc, result1.LowerCI, result1.UpperCI, result1.r, result1.Cb);
+    result1.ccc, result1.cccCI, result1.r, result1.Cb);
 %%
 %[text] ## Scenario 2: systematic bias, hidden by a high correlation
 %[text] Device B reads consistently ~8 bpm high -- a calibration offset. Pearson r stays high because the two still move together perfectly; only CCC penalises the offset.
@@ -20,7 +20,7 @@ deviceB_biased = deviceA + 8 + randn(n, 1) * 3;
 
 result2 = linCCC(deviceA, deviceB_biased);
 fprintf("Scenario 2 (systematic bias): CCC=%.3f [%.3f, %.3f], r=%.3f, Cb=%.3f, u=%.3f\n", ...
-    result2.ccc, result2.LowerCI, result2.UpperCI, result2.r, result2.Cb, result2.u);
+    result2.ccc, result2.cccCI, result2.r, result2.Cb, result2.u);
 %%
 %[text] Notice `r` barely moved from Scenario 1, but `ccc` dropped and `Cb` shows why: the location shift `u` is now nonzero and substantial. A report that only quoted Pearson r here would miss a real, fixable calibration problem.
 %[text] ## Scenario 3: proportional bias (scale error)
@@ -29,7 +29,7 @@ deviceB_scaled = 70 + (deviceA - 70) * 1.25 + randn(n, 1) * 3;
 
 result3 = linCCC(deviceA, deviceB_scaled);
 fprintf("Scenario 3 (proportional bias): CCC=%.3f [%.3f, %.3f], r=%.3f, Cb=%.3f, v=%.3f\n", ...
-    result3.ccc, result3.LowerCI, result3.UpperCI, result3.r, result3.Cb, result3.v);
+    result3.ccc, result3.cccCI, result3.r, result3.Cb, result3.v);
 %%
 %[text] Here the scale shift `v` (ratio of standard deviations) is the component driving the Cb penalty, not `u`. Distinguishing these two failure modes matters in practice: a fixed offset (Scenario 2) is often correctable with a simple additive calibration; a scale error (Scenario 3) usually needs a multiplicative correction, or points to a more fundamental measurement problem across the device's range.
 %[text] ## Visual comparison
@@ -53,11 +53,11 @@ end
 %%
 %[text] All three scatter plots look like a strong linear relationship at a glance -- the visual difference between them is subtle. The CCC values make the distinction explicit and quantifiable in a way eyeballing a scatter plot does not reliably do.
 %[text] ## Reporting the result
-%[text] A defensible write-up states the CCC, its confidence interval, the sample size, and the McBride (2005) interpretation band -- not just a bare number. McBride takes the band of the lower one-sided 95% confidence limit, not of the CCC itself. That limit is `LowerCI` at alpha = 0.10:
+%[text] A defensible write-up states the CCC, its confidence interval, the sample size, and the McBride (2005) interpretation band -- not just a bare number. McBride takes the band of the lower one-sided 95% confidence limit, not of the CCC itself. That limit is `cccCI(1)` at alpha = 0.10:
 oneSided = linCCC(deviceA, deviceB_biased, 0.10);
 fprintf("\nExample reportable sentence:\n");
 fprintf("""Device A and Device B showed %s (CCC = %.3f, 95%% CI [%.3f, %.3f], n = %d).""\n", ...
-    lower(string(mcBrideBand(oneSided.LowerCI))), result2.ccc, result2.LowerCI, result2.UpperCI, result2.n);
+    lower(string(mcBrideBand(oneSided.cccCI(1)))), result2.ccc, result2.cccCI, result2.n);
 %%
 %[text] ## Cross-references
 %[text] - `linCCC.m` docstring -- full formula and citation list

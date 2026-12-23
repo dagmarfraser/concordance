@@ -49,7 +49,6 @@ bias 0.32, limits -4.97 to 5.61
     available: 1
           ccc: 0.9708
           gap: 1.4433e-15
-      LowerCI: 0.9400
-      UpperCI: 0.9859
+        cccCI: [0.9400 0.9859]
       message: ""
 
