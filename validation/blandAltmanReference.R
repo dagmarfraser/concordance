@@ -1,13 +1,16 @@
 # Reference values stored in tests/testLimitsOfAgreement.m. Run: Rscript validation/blandAltmanReference.R
-# bland.altman.stats gives the intervals of the limits from the 1986 approximation, 3*s^2/n, so only the
-# bias, the SD, the limits and the interval of the bias are compared.
+# bland.altman.stats gives the intervals of the limits from the 1986 approximation, 3*s^2/n: they are compared
+# with the fields of limitsOfAgreement that end in 1986.
 library(BlandAltmanLeh)
 cat("BlandAltmanLeh", as.character(packageVersion("BlandAltmanLeh")), "\n")
-cat("case bias sd lower.limit upper.limit bias.ci.lower bias.ci.upper\n")
+cat("case bias sd lower.limit upper.limit bias.ci.lower bias.ci.upper",
+    "lower.limit.ci.lower lower.limit.ci.upper upper.limit.ci.lower upper.limit.ci.upper\n")
 pr <- function(name, y1, y2) {
   o <- bland.altman.stats(y1, y2)
   cat(name, sprintf("%.12f", c(o$mean.diffs, o$critical.diff / o$two, o$lower.limit, o$upper.limit,
-                               o$CI.lines[["mean.diff.ci.lower"]], o$CI.lines[["mean.diff.ci.upper"]])), "\n")
+                               o$CI.lines[["mean.diff.ci.lower"]], o$CI.lines[["mean.diff.ci.upper"]],
+                               o$CI.lines[["lower.limit.ci.lower"]], o$CI.lines[["lower.limit.ci.upper"]],
+                               o$CI.lines[["upper.limit.ci.lower"]], o$CI.lines[["upper.limit.ci.upper"]])), "\n")
 }
 # Bland and Altman (1986): first reading with the Wright and the mini Wright peak flow meter, 17 people
 pr("peakFlow",

@@ -21,6 +21,10 @@ classdef testLimitsOfAgreement < matlab.unittest.TestCase
             testCase.verifyEqual(a.biasCI, [-22.0 17.8], "AbsTol", 0.1);
             % The paper uses 2 SD here, and rounds the bias and the SD first.
             testCase.verifyEqual(a.bias + 2 * a.sd * [-1 1], [-79.7 75.5], "AbsTol", 0.1);
+            % Its intervals are for the 2 SD limits, so compare the standard error and the half-width.
+            testCase.verifyEqual(a.seLimit1986, 16.3, "AbsTol", 0.05);
+            testCase.verifyEqual(diff(a.lowerLimitCI1986) / 2, (114.3 - 45.1) / 2, "AbsTol", 0.1);
+            testCase.verifyEqual(diff(a.upperLimitCI1986) / 2, (110.1 - 40.9) / 2, "AbsTol", 0.1);
         end
 
         function testBloodPressureExampleOf1999(testCase)
@@ -47,13 +51,16 @@ classdef testLimitsOfAgreement < matlab.unittest.TestCase
         end
 
         function testMatchesStoredBlandAltmanLeh(testCase)
-            % R BlandAltmanLeh 0.3.1, from validation/blandAltmanReference.R: bias, SD, limits, bias interval.
+            % R BlandAltmanLeh 0.3.1, from validation/blandAltmanReference.R: bias, SD, limits, bias interval,
+            % and the 1986 intervals of the limits.
             [wright, miniWright] = peakFlow();
             [observer, machine] = bloodPressure();
             verifyMatchesR(testCase, wright, miniWright, [-2.117647058824 38.765129873607 -78.097301611094 ...
-                73.862007493447 -22.048837696645 17.813543578998]);
+                73.862007493447 -22.048837696645 17.813543578998 ...
+                -112.619136451142 -43.575466771046 39.340172653399 108.383842333495]);
             verifyMatchesR(testCase, observer, machine, [-16.294117647059 19.610992744238 -54.731663425766 ...
-                22.143428131648 -20.524110780758 -12.064124513360]);
+                22.143428131648 -20.524110780758 -12.064124513360 ...
+                -62.058226449000 -47.405100402531 14.816865108414 29.469991154883]);
         end
 
         function testMatchesLiveBlandAltmanLeh(testCase)
@@ -76,6 +83,7 @@ classdef testLimitsOfAgreement < matlab.unittest.TestCase
             % Differences -1, 0, 1 have SD 1, so the variance is 1/3 + 1.96^2 / 4.
             a = limitsOfAgreement([-1; 0; 1], [0; 0; 0]);
             testCase.verifyEqual(a.seLimit, sqrt(1/3 + 1.96^2 / 4), "AbsTol", 1e-12);
+            testCase.verifyEqual(a.seLimit1986, 1, "AbsTol", 1e-12);   % 3/n = 1 at n = 3
         end
 
         function testAlphaChangesTheIntervalsOnly(testCase)
@@ -87,6 +95,8 @@ classdef testLimitsOfAgreement < matlab.unittest.TestCase
             testCase.verifyEqual(b.biasCI, b.bias + t * b.seBias * [-1 1], "AbsTol", 1e-9);
             testCase.verifyEqual(b.lowerLimitCI, b.lowerLimit + t * b.seLimit * [-1 1], "AbsTol", 1e-9);
             testCase.verifyEqual(b.upperLimitCI, b.upperLimit + t * b.seLimit * [-1 1], "AbsTol", 1e-9);
+            testCase.verifyEqual(b.lowerLimitCI1986, b.lowerLimit + t * b.seLimit1986 * [-1 1], "AbsTol", 1e-9);
+            testCase.verifyEqual(b.upperLimitCI1986, b.upperLimit + t * b.seLimit1986 * [-1 1], "AbsTol", 1e-9);
             testCase.verifyEqual(b.alpha, 0.10);
         end
 
@@ -145,6 +155,8 @@ classdef testLimitsOfAgreement < matlab.unittest.TestCase
             testCase.verifySubstring(printed, sprintf("-16.29   [%.4g, %.4g]", a.biasCI));
             testCase.verifySubstring(printed, sprintf("-54.73   [%.4g, %.4g]", a.lowerLimitCI));
             testCase.verifySubstring(printed, sprintf("22.14   [%.4g, %.4g]", a.upperLimitCI));
+            testCase.verifySubstring(printed, sprintf("-54.73   [%.4g, %.4g]", a.lowerLimitCI1986));
+            testCase.verifySubstring(printed, sprintf("22.14   [%.4g, %.4g]", a.upperLimitCI1986));
             testCase.verifySubstring(printed, "N = 85");
         end
     end
@@ -152,7 +164,8 @@ end
 
 function verifyMatchesR(testCase, y1, y2, fromR)
 a = limitsOfAgreement(y1, y2);
-testCase.verifyEqual([a.bias a.sd a.lowerLimit a.upperLimit a.biasCI], fromR, "AbsTol", 1e-9);
+testCase.verifyEqual([a.bias a.sd a.lowerLimit a.upperLimit a.biasCI a.lowerLimitCI1986 a.upperLimitCI1986], ...
+    fromR, "AbsTol", 1e-9);
 end
 
 function [wright, miniWright] = peakFlow()

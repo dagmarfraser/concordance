@@ -155,7 +155,7 @@ warns and returns `rInfo.available = false`.
 - Closed forms, symmetry, `ccc = r * Cb`, behaviour at |CCC| = 1 and at zero
   correlation, input checks and R failure paths.
 - Limits of agreement: see below.
-- Mutation checks: 63 deliberate errors introduced into a copy of the code.
+- Mutation checks: 66 deliberate errors introduced into a copy of the code.
   The tests caught all of them.
 
 **Not tested**
@@ -209,10 +209,17 @@ yline([a.lowerLimit a.bias a.upperLimit])
   case. `limitsOfAgreement` does not do them.
 
 The function also gives a confidence interval for the bias and for each limit.
-Bland and Altman (1986) round 1.96 to 2 in their examples and use an approximate
-standard error for the limits. We use 1.96 and the fuller standard error of their 1999
-paper (section 2.2). In R, `BlandAltmanLeh` uses 1.96 with the 1986 standard error, so
-its intervals for the limits are slightly different; its other values are the same.
+The papers give two formulas for the interval of a limit, and both are returned:
+
+| Fields | Variance of a limit | Source |
+|---|---|---|
+| `lowerLimitCI`, `upperLimitCI` | s²(1/n + 1.96²/(2(n - 1))) | Bland and Altman (1999, section 2.2) |
+| `lowerLimitCI1986`, `upperLimitCI1986` | 3s²/n, a simpler approximation | Bland and Altman (1986); R `BlandAltmanLeh` |
+
+They differ little: the 1986 interval is 6% narrower at 5 pairs, 2% narrower at 10, and
+very slightly wider from 26 pairs. We suggest the 1999 one, which is the fuller formula. The limits
+themselves are the same in both, with 1.96 SD; the 1986 paper rounds 1.96 to 2 in its
+examples.
 
 Half the distance between the limits is 1.96 SD of the differences, which for
 two visits is the minimal detectable change described in the next section.
@@ -221,12 +228,13 @@ two visits is the minimal detectable change described in the next section.
 
 - The worked examples of the 1986 paper (peak flow, 17 people) and the 1999 paper
   (blood pressure, 85 people).
-- Bias, SD, limits and the interval of the bias against R `BlandAltmanLeh` 0.3.1
-  on both data sets, stored and live.
+- Bias, SD, limits, the interval of the bias and the 1986 intervals of the limits
+  against R `BlandAltmanLeh` 0.3.1 on both data sets, stored and live.
 - Coverage of the intervals by seeded simulation with normal differences:
   `validation/outputs/limitsCoverageCheck.txt`. The nominal 95% interval covered the
   bias 94.6 to 95.2% of the time, and each limit about 92% at 5 pairs, 93% at 10,
-  94% at 17 and 30, and 95% at 100.
+  94% at 17 and 30, and 95% at 100. The 1986
+  intervals did the same or slightly worse: about 91% at 5 pairs and 93% at 10.
 
 ## Relation to the intraclass correlation
 

@@ -27,6 +27,8 @@ function agreement = limitsOfAgreement(y1, y2, alpha)
 %     .upperLimitCI - Confidence interval of the upper limit, [lower upper]
 %     .seBias       - Standard error of the bias
 %     .seLimit      - Standard error of each limit
+%     .lowerLimitCI1986, .upperLimitCI1986, .seLimit1986
+%                   - The same three from the simpler 1986 formula (see FORMULA)
 %     .n            - Pairs used, after removing pairs with NaN
 %     .alpha        - Significance level used
 %     .difference   - The differences, y1 - y2 (n x 1)
@@ -56,15 +58,19 @@ function agreement = limitsOfAgreement(y1, y2, alpha)
 %   var(bias)    = sd^2 / n
 %   var(limit)   = sd^2 * (1/n + 1.96^2 / (2 * (n - 1)))
 %   interval     = estimate -/+ t * standard error, t on n - 1 degrees of freedom
-%   Bland & Altman (1986) round 1.96 to 2 in their examples, and take var(limit)
-%   as about 3 * sd^2 / n. We use 1.96 and the fuller variance, both from their
-%   1999 paper (sections 2 and 2.2).
+%   These are from Bland & Altman (1999, sections 2 and 2.2). Their 1986 paper
+%   rounds 1.96 to 2 in its examples and takes var(limit) as about 3 * sd^2 / n.
+%   The fields ending in 1986 use that variance, still with 1.96 for the limits, as
+%   the R package BlandAltmanLeh does. The two differ little: the 1986 intervals are
+%   narrower up to 25 pairs (by 6% at 5 pairs, 2% at 10) and very slightly wider
+%   above that. Report one, and say which.
 %
 % VALIDATION:
 %   Tested against the worked examples of the 1986 paper (peak flow, 17 people)
-%   and the 1999 paper (blood pressure, 85 people). The intervals are approximate
-%   at small n: validation/outputs/limitsCoverageCheck.txt shows how often they
-%   cover the true values.
+%   and the 1999 paper (blood pressure, 85 people), and against R BlandAltmanLeh
+%   0.3.1 (everything but the 1999 intervals of the limits). The intervals are
+%   approximate at small n: validation/outputs/limitsCoverageCheck.txt shows how
+%   often they cover the true values.
 %
 % REFERENCES:
 %   Bland JM, Altman DG (1986). Statistical methods for assessing agreement
@@ -115,6 +121,7 @@ upperLimit = bias + 1.96 * sd;
 %% Standard errors and confidence intervals (Bland & Altman, 1999, section 2.2)
 seBias = sd / sqrt(n);
 seLimit = sd * sqrt(1 / n + 1.96^2 / (2 * (n - 1)));
+seLimit1986 = sd * sqrt(3 / n);   % the simpler formula of Bland & Altman (1986)
 t = tinv(1 - alpha / 2, n - 1);
 
 %% Package results
@@ -127,6 +134,9 @@ agreement.lowerLimitCI = lowerLimit + t * seLimit * [-1 1];
 agreement.upperLimitCI = upperLimit + t * seLimit * [-1 1];
 agreement.seBias = seBias;
 agreement.seLimit = seLimit;
+agreement.lowerLimitCI1986 = lowerLimit + t * seLimit1986 * [-1 1];
+agreement.upperLimitCI1986 = upperLimit + t * seLimit1986 * [-1 1];
+agreement.seLimit1986 = seLimit1986;
 agreement.n = n;
 agreement.alpha = alpha;
 agreement.difference = difference;
@@ -140,6 +150,9 @@ if nargout == 0
     fprintf("Bias           %10.4g   [%.4g, %.4g]\n", bias, agreement.biasCI);
     fprintf("Lower limit    %10.4g   [%.4g, %.4g]\n", lowerLimit, agreement.lowerLimitCI);
     fprintf("Upper limit    %10.4g   [%.4g, %.4g]\n", upperLimit, agreement.upperLimitCI);
+    fprintf("With the simpler 1986 formula for the intervals of the limits:\n");
+    fprintf("Lower limit    %10.4g   [%.4g, %.4g]\n", lowerLimit, agreement.lowerLimitCI1986);
+    fprintf("Upper limit    %10.4g   [%.4g, %.4g]\n", upperLimit, agreement.upperLimitCI1986);
     fprintf("SD of differences = %.4g, N = %d\n", sd, n);
     clear agreement
 end

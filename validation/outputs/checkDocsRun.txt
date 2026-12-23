@@ -43,6 +43,9 @@ Bland and Altman 95% limits of agreement (y1 - y2)
 Bias               0.3191   [-0.6895, 1.328]
 Lower limit        -4.975   [-6.718, -3.232]
 Upper limit         5.613   [3.87, 7.356]
+With the simpler 1986 formula for the intervals of the limits:
+Lower limit        -4.975   [-6.722, -3.228]
+Upper limit         5.613   [3.866, 7.36]
 SD of differences = 2.701, N = 30
 MATLAB: 0.9708, R: 0.9708, gap: 0.000000
 DOC OK toolbox/doc/GettingStarted.m (last warning: '' )

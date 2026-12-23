@@ -44,11 +44,14 @@ Koo-Li lower only      failed  1 : caught
 limits: population SD  failed  6 : caught
 limits: 2 SD           failed  5 : caught
 limits: 2 SD up        failed  5 : caught
+limits: 1986 as 1999   failed  3 : caught
+limits: 1986 n-1       failed  3 : caught
+limits: 1986 CIs swapped failed  2 : caught
 limits: 1986 SE        failed  2 : caught
 limits: SE n for n-1   failed  1 : caught
 limits: SE of bias     failed  3 : caught
 limits: normal for t   failed  3 : caught
-limits: t on n         failed  2 : caught
+limits: t on n         failed  3 : caught
 limits: one-sided      failed  4 : caught
 limits: CIs swapped    failed  3 : caught
 limits: sign           failed  8 : caught
@@ -62,4 +65,4 @@ band 0.99              failed  1 : caught
 band 0.95              failed  1 : caught
 band 0.90              failed  1 : caught
 alpha not 1-a          failed  1 : caught
-MUTATION 0 of 63 survived
+MUTATION 0 of 66 survived

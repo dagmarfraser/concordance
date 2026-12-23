@@ -9,8 +9,8 @@
   generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.
   No existing field changes. The worked example follows.
 - **New function `limitsOfAgreement`:** Bland and Altman's 95% limits of agreement, with confidence intervals for the bias
-  and for each limit. Tested against the examples of their 1986 and 1999 papers, against R `BlandAltmanLeh` 0.3.1, and by a
-  coverage simulation (`validation/limitsCoverageCheck.m`).
+  and for each limit (the 1999 formula, and beside it the simpler 1986 one). Tested against the examples of their 1986
+  and 1999 papers, against R `BlandAltmanLeh` 0.3.1, and by a coverage simulation (`validation/limitsCoverageCheck.m`).
 - **New field `kooLi` and new function `kooLiBand`:** the band of Koo and Li (2016) for the 95% confidence interval, naming
   two bands if the interval spans them. `linCCC` also prints it, before McBride's. `kooLiBand` takes any interval, such as a
   bootstrap. The bands are for the intraclass correlation, of which the CCC is the
