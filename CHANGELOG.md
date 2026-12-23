@@ -2,7 +2,7 @@
 
 `concordance` follows semantic versioning.
 
-## Unreleased (to be v2.0.0: field names change)
+## v2.0.0 -- 2026-12-23
 
 - **Breaking: one field for the interval.** `linCCC` returns `cccCI = [lower upper]` in place of `LowerCI` and `UpperCI`,
   and `rInfo.cccCI` in place of `rInfo.LowerCI` and `rInfo.UpperCI`. The values are the same. In old code, write
