@@ -14,5 +14,31 @@
         [
             {"name":"cccResults", "type":["struct", "scalar"]}
         ]
+    },
+
+    "limitsOfAgreement":
+    {
+        "inputs":
+        [
+            {"name":"y1", "kind":"required", "type":["numeric", "column"]},
+            {"name":"y2", "kind":"required", "type":["numeric", "column"]},
+            {"name":"alpha", "kind":"ordered", "type":["numeric", "scalar"]}
+        ],
+        "outputs":
+        [
+            {"name":"agreement", "type":["struct", "scalar"]}
+        ]
+    },
+
+    "kooLiBand":
+    {
+        "inputs":
+        [
+            {"name":"limits", "kind":"required", "type":["numeric", "size=1,2"]}
+        ],
+        "outputs":
+        [
+            {"name":"band", "type":["string", "scalar"]}
+        ]
     }
 }

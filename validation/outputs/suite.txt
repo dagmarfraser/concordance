@@ -1,0 +1,149 @@
+Running testICCRelation
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testICCRelation/testCCCIsRTimesCb (line 24)]
+.[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testICCRelation/testICCAFromCCC (line 29)]
+..[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 56)]
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 57)]
+.[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 66)]
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 71)]
+...... .
+Done testICCRelation
+__________
+
+Running testKooLiBand
+.....
+Done testKooLiBand
+__________
+
+Running testLimitsOfAgreement
+.......... .....
+Done testLimitsOfAgreement
+__________
+
+Running testLinCCC
+....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
+variance; treat it as approximate.] 
+[> In linCCC (line 175)
+In testLinCCC/testNaNPairwiseDeletion (line 50)]
+..Rscript (R) version 4.6.0 (2026-04-24)
+.Rscript (R) version 4.6.0 (2026-04-24)
+.Rscript (R) version 4.6.0 (2026-04-24)
+.zsh:1: command not found: Rscript
+[Warning: CompareR: Rscript not found (PATH or CONCORDANCE_RSCRIPT). Install R
+from https://www.r-project.org Returning rInfo.available=false.] 
+[> In linCCC>unavailable (line 341)
+In linCCC>linCCCCompareR (line 297)
+In linCCC (line 248)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 122)]
+. .......... ..
+Lin's Concordance Correlation Coefficient
+=========================================
+CCC (rho_c)    = 0.9536 [0.9031, 0.9781]
+Precision (r)  = 0.9770
+Accuracy (Cb)  = 0.9761
+Location shift = -0.1520
+Scale shift    = 0.8516
+N              = 20
+
+Interpretation (Koo & Li 2016, bands for the ICC), 95% interval [0.9031, 0.9781]:
+  Excellent reliability
+
+Interpretation (McBride 2005), lower one-sided 95% limit 0.9138:
+  Moderate agreement
+......Rscript (R) version 4.6.0 (2026-04-24)
+.. .......
+Done testLinCCC
+__________
+
+Running testToolboxSelfContained
+.
+Done testToolboxSelfContained
+__________
+
+SUITE pass 69 fail 0 incomplete 0 of 69
+  pass       testICCRelation/testCCCIsRTimesCb
+  pass       testICCRelation/testICCAFromCCC
+  pass       testICCRelation/testICCAFromCCCOnRandomSmallSamples
+  pass       testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC
+  pass       testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual
+  pass       testICCRelation/testSEMFromICCEqualsVarianceComponentRoute
+  pass       testICCRelation/testRepeatedMeasuresANOVALinks
+  pass       testICCRelation/testMDCFromSEM
+  pass       testICCRelation/testAttenuationOfGroupEffectBySqrtICC
+  pass       testICCRelation/testANCOVASlopeAndResidualSD
+  pass       testICCRelation/testMixedModelGivesICCAndSEM
+  pass       testKooLiBand/testOneBand
+  pass       testKooLiBand/testTwoBands
+  pass       testKooLiBand/testValuesOnTheCuts
+  pass       testKooLiBand/testNoIntervalGivesMissing
+  pass       testKooLiBand/testInvalidLimitsError
+  pass       testLimitsOfAgreement/testPeakFlowExampleOf1986
+  pass       testLimitsOfAgreement/testBloodPressureExampleOf1999
+  pass       testLimitsOfAgreement/testBloodPressureWithoutTwoOutliersOf1999
+  pass       testLimitsOfAgreement/testMatchesStoredBlandAltmanLeh
+  pass       testLimitsOfAgreement/testMatchesLiveBlandAltmanLeh
+  pass       testLimitsOfAgreement/testStandardErrorOfALimit
+  pass       testLimitsOfAgreement/testAlphaChangesTheIntervalsOnly
+  pass       testLimitsOfAgreement/testSwappingTheInputsMirrorsTheLimits
+  pass       testLimitsOfAgreement/testLogsGiveLimitsForTheRatio
+  pass       testLimitsOfAgreement/testDifferenceAndAverageAreReturnedForAPlot
+  pass       testLimitsOfAgreement/testNaNInTheSecondInputRemovesThePair
+  pass       testLimitsOfAgreement/testIdenticalInputsAgreeExactly
+  pass       testLimitsOfAgreement/testRowInputsAreAccepted
+  pass       testLimitsOfAgreement/testInputErrors
+  pass       testLimitsOfAgreement/testPrintedSummary
+  pass       testLinCCC/testPEFRCanonicalDataset
+  pass       testLinCCC/testAlphaOutOfRangeErrors
+  pass       testLinCCC/testUnequalLengthErrorsWithClearMessage
+  pass       testLinCCC/testInsufficientDataErrors
+  pass       testLinCCC/testNaNPairwiseDeletion
+  pass       testLinCCC/testDefaultRInfoWhenNotRequested
+  pass       testLinCCC/testCompareRSuccessPathWhenAvailable
+  pass       testLinCCC/testCompareRIntervalWithShiftScaleAndAlpha
+  pass       testLinCCC/testCompareRPEFRAgreesWithinValidatedThreshold
+  pass       testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable
+  pass       testLinCCC/testIntervalAndDecompositionMatchStoredDescTools
+  pass       testLinCCC/testIntervalCoverageBySimulation
+  pass       testLinCCC/testSymmetry
+  pass       testLinCCC/testIdenticalVectorsGiveOneAndNoInterval
+  pass       testLinCCC/testLabelIsForTheLowerOneSidedLimit
+  pass       testLinCCC/testKooLiLabelIsForThe95PercentInterval
+  pass       testLinCCC/testNoLabelWithoutALimit
+  pass       testLinCCC/testClosedFormsAndDecomposition
+  pass       testLinCCC/testZeroCorrelationGivesFiniteInterval
+  pass       testLinCCC/testConstantInputErrors
+  pass       testLinCCC/testInfiniteInputErrors
+  pass       testLinCCC/testSmallSampleWarnsBelowTwenty
+  pass       testLinCCC/testNoSmallSampleWarningAtTwenty
+  pass       testLinCCC/testSmallSampleCountsPairsAfterNaNRemoval
+  pass       testLinCCC/testBadRscriptPathIsReported
+  pass       testLinCCC/testFailingRCallIsNotReportedAvailable
+  pass       testLinCCC/testRSucceedingWithoutOutputIsNotAvailable
+  pass       testLinCCC/testMissingDescToolsIsReported
+  pass       testLinCCC/testCompareRWithUndefinedIntervalStaysNumeric
+  pass       testLinCCC/testUnixCommandQuoting
+  pass       testLinCCC/testWindowsCommandQuoting
+  pass       testLinCCC/testUnixCommandRunsWithSpacesAndApostrophe
+  pass       testLinCCC/testRScriptTextUsesForwardSlashes
+  pass       testLinCCC/testNonFiniteRResultIsNotAvailable
+  pass       testLinCCC/testFindRscriptSplitsWindowsStylePath
+  pass       testLinCCC/testUntestedWindowsWarning
+  pass       testLinCCC/testFindRscriptOnUnixSplitsPathAndHonoursOverride
+  pass       testToolboxSelfContained/testCoreFunctionWorksWithOnlyToolboxOnPath

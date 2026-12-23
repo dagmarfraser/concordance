@@ -10,20 +10,27 @@ arguments
 end
 exe = "";
 if override ~= ""
-    if isfile(override), exe = override; end
+    if isfile(override)
+        exe = override;
+    end
     return
 end
 if isWindows
-    separator = ";"; names = ["Rscript.exe" "Rscript.bat"];
+    separator = ";";
+    names = ["Rscript.exe" "Rscript.bat"];
 else
-    separator = ":"; names = "Rscript";
+    separator = ":";
+    names = "Rscript";
 end
 folders = split(searchPath, separator);
 folders = strip(folders(folders ~= ""), """");
 for folder = folders(:)'
     for name = names
         candidate = string(fullfile(folder, name));
-        if isfile(candidate), exe = candidate; return, end
+        if isfile(candidate)
+            exe = candidate;
+            return
+        end
     end
 end
 end

@@ -4,6 +4,44 @@
 
 ## Unreleased
 
+- **Changed label:** called with no output, `linCCC` prints the McBride (2005) band of the lower one-sided 95% confidence
+  limit, as McBride proposed, and prints that limit. Up to v1.1.1 it printed the band of the CCC itself, which is more
+  generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.
+  No existing field changes. The worked example follows.
+- **New function `limitsOfAgreement`:** Bland and Altman's 95% limits of agreement, with confidence intervals for the bias
+  and for each limit (the 1999 formula, and beside it the simpler 1986 one). Tested against the examples of their 1986
+  and 1999 papers, against R `BlandAltmanLeh` 0.3.1, and by a coverage simulation (`validation/limitsCoverageCheck.m`).
+- **New field `kooLi` and new function `kooLiBand`:** the band of Koo and Li (2016) for the 95% confidence interval, naming
+  two bands if the interval spans them. `linCCC` also prints it, before McBride's. `kooLiBand` takes any interval, such as a
+  bootstrap. The bands are for the intraclass correlation, of which the CCC is the
+  absolute-agreement form (Carrasco and Jover, 2003). The relation ICC(A,1) = CCC / (1 - (1 - CCC)/n) is now also tested
+  on 2,000 random data sets of 5 to 40 pairs.
+- `linCCC` help: shorter, with the coverage numbers left to `validation/outputs/coverageCheck.txt`. The text of the
+  `linCCC:SmallSample` warning no longer quotes them. `WhyValidatedAgainstR` now says that the second column of the PEFR
+  data is the mini Wright meter.
+- Removed the test against `linCCC_v001`, the internal function this toolbox grew from, with `CONCORDANCE_LEGACY_DIR` and
+  `suiteLegacy.txt`. That file is not in the repository, so the test was always skipped for users. The closed-form tests and
+  the stored DescTools values cover the same results: with it off, `mutationCheck` misses none of 35 deliberate errors.
+- Files in `release/` and `validation/` have plain names, edited in place; git keeps earlier versions (tag `v1.1.1`
+  holds the old ones). Scripts: `release/buildToolbox_v001.m`, `runSuite_v001.m`, `checkDocsRun_v001.m`,
+  `checkReadmeQuickStart_v001.m`, `descToolsReference_v001.R` lose `_v001`; `coverageCheck_v002.m` and
+  `mutationCheck_v002.m` become `coverageCheck.m` and `mutationCheck.m`, and their superseded `_v001` versions are
+  removed. Outputs: `suite_v110.txt`, `suite_v110_legacy.txt`, `mutationCheck_v110.txt`,
+  `coverageCheck_v002_worktree.txt`, `checkDocsRun_v110.txt`, `checkReadmeQuickStart_v110.txt`,
+  `descToolsReference_v001.txt` become `suite.txt`, `suiteLegacy.txt`, `mutationCheck.txt`, `coverageCheck.txt`,
+  `checkDocsRun.txt`, `checkReadmeQuickStart.txt`, `descToolsReference.txt`; the defect records become
+  `coverageCheck_ce2f616.txt` and `mutationCheck_ce2f616.txt`; `testsAgainstUnfixed_v001.txt` and `_v002.txt` become
+  `testsAgainstUnfixedInterval.txt` and `testsAgainstUnfixedWarnings.txt`. Removed as superseded: `suite_v002*.txt`,
+  `suiteAfterFix*.txt`, `mutationCheck_v002.txt`, `*_v001_worktree.txt`, `checkDocsRun_v001.txt`.
+  `release/installCheck.m` (used for v1.1.0, not committed then) and its output are now in the repository.
+- `validation/coverageCheck.m` follows the seed practice: each case and sample size draws from its own substream
+  (threefry4x64_20, numbered from the cell's identity), three master seeds are run (20261130, 1729, 271828) and a
+  manifest is saved. Coverage of the nominal 95% interval, quoted in the README and `WhyValidatedAgainstR`, moves from
+  91.3 to 95.3% to 91.0 to 95.4% (the other two masters: 91.1 to 95.4%, 90.8 to 95.4%). `linCCC` is unchanged.
+- Sources checked, no change to any computed value. The two variance coefficients that differ from the 1989 print are
+  Lin's (2000, item 3) correction, checked in the letter itself. The limit of 20 pairs for
+  `linCCC:SmallSample` is labelled as our own convention, based on `validation/coverageCheck.m`; the warning text no
+  longer credits it to Lin (1989). DescTools is cited as Signorell (2025) throughout.
 - README: define the ICC and the SEM before using them, and spell out every acronym on first use (PEFR, SD, ANOVA, ANCOVA); relate the SEM to the minimal detectable change (MDC = 1.96 × √2 × SEM), with a test.
 
 ## v1.1.1 -- 2026-12-08
@@ -117,6 +155,6 @@ comparison scenario distinguishing good agreement, systematic bias, and
 proportional/scale bias -- deliberately new content, not reusing the
 PEFR dataset already covered in the validation doc), and a 10-test suite.
 
-See `docs/README_MakingToolboxes_v001.md` (in the parent
+See `docs/README_MakingToolboxes_v002.md` (in the parent
 `PowerLawSimulationPreReg` project) for the general lessons this
 extraction drew on, from building `fractalnoise` first.
