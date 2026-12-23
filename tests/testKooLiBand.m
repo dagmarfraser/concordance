@@ -5,8 +5,13 @@ classdef testKooLiBand < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function addToolboxPath(testCase)
+            % release/installCheck runs a copy of this file with no toolbox folder beside it. The
+            % installed toolbox is then the one tested.
             toolboxDir = fullfile(fileparts(mfilename("fullpath")), "..", "toolbox");
-            testCase.applyFixture(matlab.unittest.fixtures.PathFixture(toolboxDir));
+            if isfolder(toolboxDir)
+                testCase.applyFixture(matlab.unittest.fixtures.PathFixture(toolboxDir));
+            end
+            testCase.assertNotEmpty(which("kooLiBand"), "The concordance toolbox is not on the path.");
         end
     end
 

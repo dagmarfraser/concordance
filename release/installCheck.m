@@ -21,9 +21,9 @@ info = matlab.addons.toolbox.installToolbox(mltbx);
 uninstall = onCleanup(@() matlab.addons.toolbox.uninstallToolbox(info));
 fprintf("installed %s %s %s\n", info.Name, info.Version, info.Guid);
 assert(string(info.Version) == version && string(info.Guid) == guid);
-resolvedFile = string(which("linCCC"));
-fprintf("linCCC resolves to %s\n", resolvedFile);
-assert(~startsWith(resolvedFile, root), "development copy on path");
+copies = string(which("linCCC", "-all"));
+fprintf("linCCC resolves to %s\n", copies(1));
+assert(isscalar(copies) && ~startsWith(copies, root), "Another copy is on the path: " + join(copies, ", "));
 
 % Peak expiratory flow rate example: the bounds must match DescTools.
 y1 = [494,395,516,434,476,557,413,442,650,433,417,656,267,478,178,423,427]';
@@ -39,16 +39,16 @@ assert(max(abs(L.cccCI - [0.850491873169 0.978726279170])) < 1e-9);
 % The test files, copied away from the repository so only the installed toolbox is used.
 testFolder = string(tempname);
 mkdir(fullfile(testFolder, "tests"));
-for testFile = ["testLinCCC.m" "testLimitsOfAgreement.m" "testKooLiBand.m"]
+removeTests = onCleanup(@() rmdir(testFolder, "s"));
+for testFile = ["testLinCCC.m" "testLimitsOfAgreement.m" "testKooLiBand.m" "testICCRelation.m"]
     copyfile(fullfile(root, "tests", testFile), fullfile(testFolder, "tests"));
 end
 results = runtests(fullfile(testFolder, "tests"));
 fprintf("INSTALLED TESTS pass %d fail %d incomplete %d of %d\n", sum([results.Passed]), ...
     sum([results.Failed]), sum([results.Incomplete]), numel(results));
-assert(~any([results.Failed]));
-rmdir(testFolder, "s");
+assert(~any([results.Failed]) && any([results.Passed]));
 
-clear uninstall
+clear removeTests uninstall
 installed = matlab.addons.toolbox.installedToolboxes;
 assert(isempty(installed) || ~any(string({installed.Guid}) == guid));
 fprintf("uninstalled; environment as found\n");
