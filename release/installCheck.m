@@ -2,11 +2,11 @@ function installCheck(version)
 %INSTALLCHECK Install the built .mltbx, test the installed copy, uninstall.
 %   Refuses to run if any Concordance Toolbox is already installed.
 arguments
-    version (1,1) string = "2.0.0"
+    version (1,1) string = "2.0.1"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 mltbx = fullfile(root, "release", "Concordance Toolbox.mltbx");
-guid = "e638943e-982c-4acb-8c31-b3ee0ff5f824";
+guid = "295534e3-d3be-47e7-b327-3bcc9750d5b0";
 installed = matlab.addons.toolbox.installedToolboxes;
 assert(isempty(installed) || ~any(string({installed.Guid}) == guid), "Already installed: not touching it.");
 

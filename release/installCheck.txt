@@ -1,5 +1,5 @@
-installed Concordance Toolbox 2.0.0 e638943e-982c-4acb-8c31-b3ee0ff5f824
-linCCC resolves to /private/tmp/concordance_install_check/addons/Toolboxes/Concordance Toolbox/linCCC.m
+installed Concordance Toolbox 2.0.1 295534e3-d3be-47e7-b327-3bcc9750d5b0
+linCCC resolves to /private/tmp/toolbox_id_check/addons/Toolboxes/Concordance Toolbox/linCCC.m
 PEFR ccc 0.942742 CI [0.850492, 0.978726]; R CI [0.850492, 0.978726]
 Running testICCRelation
 [Warning: Only 17 pairs. The confidence interval rests on a large-sample

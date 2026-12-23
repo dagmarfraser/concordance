@@ -1,14 +1,13 @@
 function out = buildToolbox(version)
 %BUILDTOOLBOX Package toolbox/ as release/Concordance Toolbox.mltbx (saved build script).
-%   out = buildToolbox() builds the .mltbx with the same GUID as
-%   v1.0.x, minimum release R2025a. The .mltbx is ignored by git; attach it to
-%   the GitHub Release.
+%   The ID is the one File Exchange holds for this toolbox; it refuses any other.
+%   Minimum release R2025a. The .mltbx is ignored by git; attach it to the GitHub Release.
 arguments
-    version (1,1) string = "2.0.0"
+    version (1,1) string = "2.0.1"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 toolboxFolder = fullfile(root, "toolbox");
-options = matlab.addons.toolbox.ToolboxOptions(toolboxFolder, "e638943e-982c-4acb-8c31-b3ee0ff5f824");
+options = matlab.addons.toolbox.ToolboxOptions(toolboxFolder, "295534e3-d3be-47e7-b327-3bcc9750d5b0");
 options.ToolboxName    = "Concordance Toolbox";
 options.ToolboxVersion = version;
 options.Summary        = "Agreement between two measurements: Lin's concordance correlation (CCC) and limits of agreement.";

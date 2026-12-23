@@ -17,7 +17,7 @@ Originally written for a kinematics research project
 then generalised into this standalone, dependency-light package. Also on
 [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/184267).
 
-**Status:** v2.0.0 (2026-12-23).
+**Status:** v2.0.1 (2026-12-23).
 
 ---
 
@@ -53,6 +53,10 @@ same. To update a call:
 ```matlab
 addpath('/path/to/concordance/toolbox');
 ```
+
+Or install `Concordance Toolbox.mltbx` from the
+[Releases page](https://github.com/dagmarfraser/concordance/releases). If you
+installed an earlier version from GitHub, uninstall it first in the Add-On Manager.
 
 Needs MATLAB and the Statistics and Machine Learning Toolbox (`norminv`).
 The declared minimum release is R2025a. This version was tested on R2026a
