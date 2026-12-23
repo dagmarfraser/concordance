@@ -2,7 +2,7 @@ function installCheck(version)
 %INSTALLCHECK Install the built .mltbx, test the installed copy, uninstall.
 %   Refuses to run if any Concordance Toolbox is already installed.
 arguments
-    version (1,1) string = "2.0.1"
+    version (1,1) string = "2.0.2"
 end
 root = fileparts(fileparts(mfilename("fullpath")));
 mltbx = fullfile(root, "release", "Concordance Toolbox.mltbx");
