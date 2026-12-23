@@ -67,7 +67,7 @@ fprintf("DescTools [%.6f, %.6f]\n", res.rInfo.cccCI);
 %[text] ## What this means for using this toolbox
 %[text] - `CompareR` doesn't need to be true every time you use it: the stored references in the tests cover the point value and the interval.
 %[text] - `CompareR=true` gives you a live second opinion for any specific dataset you're worried about, at the cost of an R + DescTools dependency and the shell-out overhead of calling R.
-%[text] - The Bland-Altman PEFR case is worth knowing by name: if you ever want to sanity-check a **different** CCC implementation (not this one), that dataset and its expected CCC value (~0.9427) is a portable, citable check anyone can run against any implementation. \
+%[text] - The Bland-Altman PEFR case is worth knowing by name: if you ever want to check a **different** CCC implementation (not this one), that dataset and its expected CCC value (~0.9427) is a portable, citable check anyone can run against any implementation. \
 %[text] ## Cross-references
 %[text] - `linCCC.m` docstring -- states what is validated
 %[text] - Lin LI-K (1989). A concordance correlation coefficient to evaluate reproducibility. Biometrics 45(1):255-268.
