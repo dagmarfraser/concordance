@@ -2,54 +2,19 @@ classdef testLinCCC < matlab.unittest.TestCase
 %TESTLINCCC Unit tests for linCCC.m.
 %
 % Toolbox: concordance
-% Covers: source-equivalence (linCCC_v001), the canonical Bland-Altman
-% (1986) PEFR dataset, arguments-block validation, error paths, and
-% both CompareR branches (available and degraded-mode).
-
-    properties (Constant)
-        % No hardcoded personal path here (see CHANGELOG.md 2026-07-20 fix) --
-        % set CONCORDANCE_LEGACY_DIR as an environment variable if you want
-        % to opt in to the source-equivalence check against the original
-        % linCCC_v001.m on your own machine. Unset (the case for every
-        % File Exchange/GitHub user, and previously silently true on every
-        % machine here too, since the old hardcoded path was already
-        % stale) -- the test below filters cleanly, by design.
-    end
+% Covers: the canonical Bland-Altman (1986) PEFR dataset, arguments-block
+% validation, error paths, and both CompareR branches (available and
+% degraded-mode).
 
     methods (TestClassSetup)
-        function addToolboxAndLegacyPaths(testCase)
+        function addToolboxPath(testCase)
             toolboxDir = fullfile(fileparts(mfilename("fullpath")), "..", "toolbox");
             addpath(toolboxDir);
             testCase.addTeardown(@() rmpath(toolboxDir));
-
-            legacyDir = string(getenv("CONCORDANCE_LEGACY_DIR"));
-            if strlength(legacyDir) > 0 && isfolder(legacyDir)
-                addpath(legacyDir);
-                testCase.addTeardown(@() rmpath(legacyDir));
-            end
         end
     end
 
     methods (Test)
-        function testMatchesSourceForSameData(testCase)
-            testCase.assumeTrue(exist("linCCC_v001", "file") == 2, ...
-                "linCCC_v001 not on path; skipping source-equivalence test.");
-            rng(1);
-            y1 = randn(50, 1) * 10 + 100;
-            y2 = y1 + randn(50, 1) * 3;
-
-            resOld = linCCC_v001(y1, y2);
-            resNew = linCCC(y1, y2);
-
-            % Point-estimate regression only, NOT validation. The interval fields
-            % differ on purpose: linCCC_v001 carries the v1.0.0 variance defect.
-            fields = ["ccc", "r", "Cb", "n", "u", "v", "Z", "alpha"];
-            for f = fields
-                testCase.verifyEqual(resNew.(f), resOld.(f), ...
-                    sprintf("Field %s did not match source linCCC_v001", f));
-            end
-        end
-
         function testPEFRCanonicalDataset(testCase)
             suppressSmallSample(testCase);
             % Bland-Altman (1986) PEFR data, also used in DescTools'/epiR's

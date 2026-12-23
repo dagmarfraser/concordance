@@ -34,27 +34,22 @@ Done testICCRelation
 __________
 
 Running testLinCCC
-
-================================================================================
-testLinCCC/testMatchesSourceForSameData was filtered.
-    Test Diagnostic: linCCC_v001 not on path; skipping source-equivalence test.
-================================================================================
-.....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
+....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
 variance and covered as little as 91% instead of 95% at n = 10 in our
 simulations; treat it as approximate.] 
 [> In linCCC (line 152)
-In testLinCCC/testNaNPairwiseDeletion (line 85)]
+In testLinCCC/testNaNPairwiseDeletion (line 50)]
 ..Rscript (R) version 4.6.0 (2026-04-24)
 .Rscript (R) version 4.6.0 (2026-04-24)
 .Rscript (R) version 4.6.0 (2026-04-24)
-. zsh:1: command not found: Rscript
+.zsh:1: command not found: Rscript
 [Warning: CompareR: Rscript not found (PATH or CONCORDANCE_RSCRIPT). Install R
 from https://www.r-project.org Returning rInfo.available=false.] 
 [> In linCCC>unavailable (line 311)
 In linCCC>linCCCCompareR (line 267)
 In linCCC (line 224)
-In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 157)]
-.......... ..
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 122)]
+. .......... .
 Lin's Concordance Correlation Coefficient
 =========================================
 CCC (rho_c)    = 0.9536 [0.9031, 0.9781]
@@ -67,7 +62,7 @@ N              = 20
 Interpretation (McBride 2005), lower one-sided 95% limit 0.9138:
   Moderate agreement
 ......Rscript (R) version 4.6.0 (2026-04-24)
-.. .......
+... ......
 Done testLinCCC
 __________
 
@@ -76,12 +71,7 @@ Running testToolboxSelfContained
 Done testToolboxSelfContained
 __________
 
-Failure Summary:
-
-     Name                                     Failed  Incomplete  Reason(s)
-    ======================================================================================
-     testLinCCC/testMatchesSourceForSameData              X       Filtered by assumption.
-SUITE pass 47 fail 0 incomplete 1 of 48 (legacy dir: '')
+SUITE pass 47 fail 0 incomplete 0 of 47
   pass       testICCRelation/testCCCIsRTimesCb
   pass       testICCRelation/testICCAFromCCC
   pass       testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC
@@ -92,7 +82,6 @@ SUITE pass 47 fail 0 incomplete 1 of 48 (legacy dir: '')
   pass       testICCRelation/testAttenuationOfGroupEffectBySqrtICC
   pass       testICCRelation/testANCOVASlopeAndResidualSD
   pass       testICCRelation/testMixedModelGivesICCAndSEM
-  incomplete testLinCCC/testMatchesSourceForSameData
   pass       testLinCCC/testPEFRCanonicalDataset
   pass       testLinCCC/testAlphaOutOfRangeErrors
   pass       testLinCCC/testUnequalLengthErrorsWithClearMessage

@@ -1,11 +1,11 @@
 # Validation checks
 
-Run from the repository root; saved results are in `outputs/` (local paths replaced by `<repo>`, `<legacy>`, `<home>`).
+Run from the repository root; saved results are in `outputs/` (local paths replaced by `<repo>`, `<home>`).
 The scripts print their results; each output file is the console text of one run.
 
 | Script | Command | Output |
 |---|---|---|
-| `runSuite.m` | `matlab -batch "cd validation; runSuite"` | `suite.txt`, `suiteLegacy.txt` (CONCORDANCE_LEGACY_DIR set) |
+| `runSuite.m` | `matlab -batch "cd validation; runSuite"` | `suite.txt` |
 | `mutationCheck.m` | `mutationCheck()` | `mutationCheck.txt` |
 | `coverageCheck.m` | `coverageCheck()` | `coverageCheck.txt`, `coverageCheckManifest.csv` (three master seeds, one substream per cell) |
 | `checkDocsRun.m` | `checkDocsRun()` | `checkDocsRun.txt` |
@@ -20,4 +20,4 @@ change (the interval fix, then the small-sample and CompareR warnings).
 Up to v1.1.1 these files carried version suffixes (`runSuite_v001.m`, `suite_v110.txt` and so on); the CHANGELOG lists
 the old names, and tag `v1.1.1` holds them.
 
-A test file that fails to load makes `runtests` report only the remaining files: check the test count (46 since v1.1.1; `suite.txt` is the v1.1.0 run of 36).
+A test file that fails to load makes `runtests` report only the remaining files: check the test count against `suite.txt`.

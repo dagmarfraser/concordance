@@ -1,10 +1,9 @@
 function mutationCheck()
 %MUTATIONCHECK Mutate a temporary copy of the toolbox and run its tests.
 %   The 12 mutations of the first check plus mutations of the warning and
-%   R-comparison code. The repository is never modified. The legacy test
-%   stays disabled. Prints one line per mutant.
+%   R-comparison code. The repository is never modified.
+%   Prints one line per mutant.
 root = fileparts(fileparts(mfilename("fullpath")));
-setenv("CONCORDANCE_LEGACY_DIR", "");
 copyFolder = string(tempname);
 mkdir(copyFolder);
 removeCopy = onCleanup(@() rmdir(copyFolder, "s"));

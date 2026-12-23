@@ -149,9 +149,7 @@ went unnoticed. The check scripts and their saved output are in `validation/`.
 results = runtests('/path/to/concordance/tests');
 ```
 
-There are 36 tests. Live R tests need Rscript on the PATH. One comparison with
-the original internal function is skipped unless `CONCORDANCE_LEGACY_DIR` is
-set; it covers point values only and is not validation. Check that all 36 are
+There are 47 tests. Live R tests need Rscript on the PATH. Check that all 47 are
 listed: a test file that fails to load is not counted.
 
 ## Relation to the intraclass correlation

@@ -8,6 +8,9 @@
   limit, as McBride proposed, and prints that limit. Up to v1.1.1 it printed the band of the CCC itself, which is more
   generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.
   No returned value changes. The worked example follows.
+- Removed the test against `linCCC_v001`, the internal function this toolbox grew from, with `CONCORDANCE_LEGACY_DIR` and
+  `suiteLegacy.txt`. That file is not in the repository, so the test was always skipped for users. The closed-form tests and
+  the stored DescTools values cover the same results: with it off, `mutationCheck` misses none of 35 deliberate errors.
 - Files in `release/` and `validation/` have plain names, edited in place; git keeps earlier versions (tag `v1.1.1`
   holds the old ones). Scripts: `release/buildToolbox_v001.m`, `runSuite_v001.m`, `checkDocsRun_v001.m`,
   `checkReadmeQuickStart_v001.m`, `descToolsReference_v001.R` lose `_v001`; `coverageCheck_v002.m` and
