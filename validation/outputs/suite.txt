@@ -1,3 +1,38 @@
+Running testICCRelation
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testICCRelation/testCCCIsRTimesCb (line 24)]
+.[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testICCRelation/testICCAFromCCC (line 29)]
+.[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 42)]
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC (line 43)]
+.[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 52)]
+[Warning: Only 17 pairs. The confidence interval rests on a large-sample
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual (line 57)]
+.......
+Done testICCRelation
+__________
+
 Running testLinCCC
 
 ================================================================================
@@ -5,21 +40,21 @@ testLinCCC/testMatchesSourceForSameData was filtered.
     Test Diagnostic: linCCC_v001 not on path; skipping source-equivalence test.
 ================================================================================
 .....[Warning: Only 18 pairs. The confidence interval rests on a large-sample
-variance (Lin 1989: on target from n = 20, may underestimate at n = 10); treat
-it as approximate.] 
-[> In linCCC (line 141)
-In testLinCCC/testNaNPairwiseDeletion (line 84)]
+variance and covered as little as 91% instead of 95% at n = 10 in our
+simulations; treat it as approximate.] 
+[> In linCCC (line 152)
+In testLinCCC/testNaNPairwiseDeletion (line 85)]
 ..Rscript (R) version 4.6.0 (2026-04-24)
 .Rscript (R) version 4.6.0 (2026-04-24)
 .Rscript (R) version 4.6.0 (2026-04-24)
 . zsh:1: command not found: Rscript
 [Warning: CompareR: Rscript not found (PATH or CONCORDANCE_RSCRIPT). Install R
 from https://www.r-project.org Returning rInfo.available=false.] 
-[> In linCCC>unavailable (line 296)
-In linCCC>linCCCCompareR (line 253)
-In linCCC (line 213)
-In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 155)]
-.......... 
+[> In linCCC>unavailable (line 311)
+In linCCC>linCCCCompareR (line 267)
+In linCCC (line 224)
+In testLinCCC/testCompareRDegradesGracefullyWhenRscriptUnavailable (line 157)]
+.......... ..
 Lin's Concordance Correlation Coefficient
 =========================================
 CCC (rho_c)    = 0.9536 [0.9031, 0.9781]
@@ -29,10 +64,10 @@ Location shift = -0.1520
 Scale shift    = 0.8516
 N              = 20
 
-Interpretation (McBride 2005):
-  Substantial agreement
+Interpretation (McBride 2005), lower one-sided 95% limit 0.9138:
+  Moderate agreement
 ......Rscript (R) version 4.6.0 (2026-04-24)
-.... .....
+.. .......
 Done testLinCCC
 __________
 
@@ -46,7 +81,17 @@ Failure Summary:
      Name                                     Failed  Incomplete  Reason(s)
     ======================================================================================
      testLinCCC/testMatchesSourceForSameData              X       Filtered by assumption.
-SUITE pass 35 fail 0 incomplete 1 of 36 (legacy dir: '')
+SUITE pass 47 fail 0 incomplete 1 of 48 (legacy dir: '')
+  pass       testICCRelation/testCCCIsRTimesCb
+  pass       testICCRelation/testICCAFromCCC
+  pass       testICCRelation/testVisitShiftLowersCCCButNotConsistencyICC
+  pass       testICCRelation/testConsistencyICCIsCCCWhenVisitMeansEqual
+  pass       testICCRelation/testSEMFromICCEqualsVarianceComponentRoute
+  pass       testICCRelation/testRepeatedMeasuresANOVALinks
+  pass       testICCRelation/testMDCFromSEM
+  pass       testICCRelation/testAttenuationOfGroupEffectBySqrtICC
+  pass       testICCRelation/testANCOVASlopeAndResidualSD
+  pass       testICCRelation/testMixedModelGivesICCAndSEM
   incomplete testLinCCC/testMatchesSourceForSameData
   pass       testLinCCC/testPEFRCanonicalDataset
   pass       testLinCCC/testAlphaOutOfRangeErrors
@@ -62,6 +107,8 @@ SUITE pass 35 fail 0 incomplete 1 of 36 (legacy dir: '')
   pass       testLinCCC/testIntervalCoverageBySimulation
   pass       testLinCCC/testSymmetry
   pass       testLinCCC/testIdenticalVectorsGiveOneAndNoInterval
+  pass       testLinCCC/testLabelIsForTheLowerOneSidedLimit
+  pass       testLinCCC/testNoLabelWithoutALimit
   pass       testLinCCC/testClosedFormsAndDecomposition
   pass       testLinCCC/testZeroCorrelationGivesFiniteInterval
   pass       testLinCCC/testConstantInputErrors

@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- **Changed label:** called with no output, `linCCC` prints the McBride (2005) band of the lower one-sided 95% confidence
+  limit, as McBride proposed, and prints that limit. Up to v1.1.1 it printed the band of the CCC itself, which is more
+  generous, so some data now get a lower band. At |CCC| = 1, where there is no limit, it says so instead of giving a label.
+  No returned value changes. The worked example follows.
 - Files in `release/` and `validation/` have plain names, edited in place; git keeps earlier versions (tag `v1.1.1`
   holds the old ones). Scripts: `release/buildToolbox_v001.m`, `runSuite_v001.m`, `checkDocsRun_v001.m`,
   `checkReadmeQuickStart_v001.m`, `descToolsReference_v001.R` lose `_v001`; `coverageCheck_v002.m` and
@@ -21,8 +25,7 @@
   manifest is saved. Coverage of the nominal 95% interval, quoted in the README and `WhyValidatedAgainstR`, moves from
   91.3 to 95.3% to 91.0 to 95.4% (the other two masters: 91.1 to 95.4%, 90.8 to 95.4%). `linCCC` is unchanged.
 - Sources checked, no change to any computed value. The two variance coefficients that differ from the 1989 print are
-  Lin's (2000, item 3) correction, checked in the letter itself. The help, README and documents now say that McBride
-  compares the lower one-sided 95% limit, not the CCC, with the agreement bands. The limit of 20 pairs for
+  Lin's (2000, item 3) correction, checked in the letter itself. The limit of 20 pairs for
   `linCCC:SmallSample` is labelled as our own convention, based on `validation/coverageCheck.m`; the warning text no
   longer credits it to Lin (1989). DescTools is cited as Signorell (2025) throughout.
 - README: define the ICC and the SEM before using them, and spell out every acronym on first use (PEFR, SD, ANOVA, ANCOVA); relate the SEM to the minimal detectable change (MDC = 1.96 × √2 × SEM), with a test.

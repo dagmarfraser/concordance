@@ -87,9 +87,9 @@ The bounds match R's `DescTools::CCC()`.
 
 With no output argument, `linCCC` prints one of McBride's (2005) bands (almost
 perfect above 0.99, substantial above 0.95, moderate above 0.90, otherwise
-poor). McBride compares the lower one-sided 95% confidence limit with these
-bands; `linCCC` prints the band of the CCC itself, which is more generous. For
-McBride's reading, compare `LowerCI` from `linCCC(y1, y2, 0.10)` with the bands.
+poor). As McBride proposed, the band is that of the lower one-sided 95%
+confidence limit, not of the CCC itself. The limit is printed too; it is
+`LowerCI` from `linCCC(y1, y2, 0.10)`, whatever `alpha` you use.
 
 ## Input checks
 

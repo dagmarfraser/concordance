@@ -52,15 +52,15 @@ function cccResults = linCCC(y1, y2, alpha, options)
 %   NaN removal), linCCC:NonFiniteInput (Inf), linCCC:ConstantInput.
 %   At |CCC| = 1 the interval is NaN.
 %
-% INTERPRETATION (bands from McBride, 2005):
-%   CCC > 0.99   : Almost perfect agreement
-%   CCC 0.95-0.99: Substantial agreement
-%   CCC 0.90-0.95: Moderate agreement
-%   CCC < 0.90   : Poor agreement
-%   McBride compares the lower one-sided 95% confidence limit with these
-%   bands, not the CCC itself. The printed label uses the CCC, so it is the
-%   more generous of the two. For McBride's reading, compare LowerCI from
-%   linCCC(y1, y2, 0.10) with the bands.
+% INTERPRETATION (McBride, 2005):
+%   The printed label is for the lower one-sided 95% confidence limit of the
+%   CCC, as McBride proposed, not for the CCC itself:
+%     above 0.99  : Almost perfect agreement
+%     0.95 to 0.99: Substantial agreement
+%     0.90 to 0.95: Moderate agreement
+%     below 0.90  : Poor agreement
+%   This limit is LowerCI from linCCC(y1, y2, 0.10), whatever alpha you use for
+%   the interval. Up to v1.1.1 the label was for the CCC, which is more generous.
 %
 % FORMULA:
 %   rho_c = 2*sigma_12 / (sigma_1^2 + sigma_2^2 + (mu_1 - mu_2)^2)
@@ -237,12 +237,15 @@ if nargout == 0
     fprintf("Location shift = %.4f\n", u);
     fprintf("Scale shift    = %.4f\n", v);
     fprintf("N              = %d\n", n);
-    fprintf("\nInterpretation (McBride 2005):\n");
-    if ccc > 0.99
+    oneSidedLimit = tanh(Z - norminv(0.95) * seZ);
+    fprintf("\nInterpretation (McBride 2005), lower one-sided 95%% limit %.4f:\n", oneSidedLimit);
+    if isnan(oneSidedLimit)
+        fprintf("  No label: there is no confidence limit at |CCC| = 1\n");
+    elseif oneSidedLimit > 0.99
         fprintf("  Almost perfect agreement\n");
-    elseif ccc > 0.95
+    elseif oneSidedLimit > 0.95
         fprintf("  Substantial agreement\n");
-    elseif ccc > 0.90
+    elseif oneSidedLimit > 0.90
         fprintf("  Moderate agreement\n");
     else
         fprintf("  Poor agreement\n");

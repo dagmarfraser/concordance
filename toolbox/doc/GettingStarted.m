@@ -24,12 +24,12 @@ disp(result)
 %[text] - `u`, `v` -- location shift and scale shift, the two components that make up `Cb`. Useful for diagnosing **why** Cb is low, not just that it is.
 %[text] - `n` -- sample size actually used (after NaN-pair removal). \
 %[text] ## Interpreting the value (McBride, 2005)
-%[text] - CCC \> 0.99: almost perfect agreement
-%[text] - CCC 0.95-0.99: substantial agreement
-%[text] - CCC 0.90-0.95: moderate agreement
-%[text] - CCC \< 0.90: poor agreement \
-%[text] McBride compares the lower one-sided 95% confidence limit with these bands, not the CCC itself. That limit is `LowerCI` from `linCCC(methodA, methodB, 0.10)`.
-%[text] Calling with no output argument prints the band of the CCC itself, which is the more generous reading:
+%[text] McBride's bands are for the lower one-sided 95% confidence limit of the CCC, not for the CCC itself:
+%[text] - above 0.99: almost perfect agreement
+%[text] - 0.95 to 0.99: substantial agreement
+%[text] - 0.90 to 0.95: moderate agreement
+%[text] - below 0.90: poor agreement \
+%[text] That limit is `LowerCI` from `linCCC(methodA, methodB, 0.10)`. Calling with no output argument prints it with its band:
 linCCC(methodA, methodB);
 %%
 %[text] ## Why CCC, not just Pearson r

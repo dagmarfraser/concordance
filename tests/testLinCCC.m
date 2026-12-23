@@ -242,6 +242,28 @@ classdef testLinCCC < matlab.unittest.TestCase
                 "No asymptotic interval exists at |CCC| = 1");
         end
 
+        function testLabelIsForTheLowerOneSidedLimit(testCase)
+            % Spread of the differences, and the band of the limit. In the 2nd, 4th and 6th cases the CCC is in a higher band.
+            cases = {0.02, "Almost perfect"; 0.03, "Substantial"; 0.05, "Substantial"; ...
+                0.052, "Moderate"; 0.07, "Moderate"; 0.075, "Poor"};
+            a = linspace(0, 1, 30)';
+            for i = 1:size(cases, 1)
+                [spread, want] = cases{i, :};
+                b = a + spread * sqrt(2) * (-1).^(1:30)';
+                limit = linCCC(a, b, 0.10).LowerCI;
+                for alpha = [0.05 0.20]   % the label does not depend on alpha
+                    printed = string(evalc("linCCC(a, b, alpha);"));
+                    testCase.verifySubstring(printed, "limit " + sprintf("%.4f", limit));
+                    testCase.verifySubstring(printed, want + " agreement");
+                end
+            end
+        end
+        function testNoLabelWithoutALimit(testCase)
+            y = (1:25)'; %#ok<NASGU>
+            printed = string(evalc("linCCC(y, y);"));
+            testCase.verifySubstring(printed, "No label");
+            testCase.verifyFalse(contains(printed, "agreement"));
+        end
         function testClosedFormsAndDecomposition(testCase)
             suppressSmallSample(testCase);
             x = [2 4 5 7 11 12 15]';

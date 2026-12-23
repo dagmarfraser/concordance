@@ -9,8 +9,8 @@ Location shift = 0.0288
 Scale shift    = 0.9783
 N              = 30
 
-Interpretation (McBride 2005):
-  Substantial agreement
+Interpretation (McBride 2005), lower one-sided 95% limit 0.9465:
+  Moderate agreement
 
 Lin's Concordance Correlation Coefficient
 =========================================
@@ -21,8 +21,8 @@ Location shift = 0.0288
 Scale shift    = 0.9783
 N              = 30
 
-Interpretation (McBride 2005):
-  Substantial agreement
+Interpretation (McBride 2005), lower one-sided 95% limit 0.9465:
+  Moderate agreement
     available: 1
           ccc: 0.9708
           gap: 1.4433e-15

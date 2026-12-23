@@ -53,22 +53,23 @@ end
 %%
 %[text] All three scatter plots look like a strong linear relationship at a glance -- the visual difference between them is subtle. The CCC values make the distinction explicit and quantifiable in a way eyeballing a scatter plot does not reliably do.
 %[text] ## Reporting the result
-%[text] A defensible write-up states the CCC, its confidence interval, the sample size, and the McBride (2005) interpretation band -- not just a bare number. The sentence below takes the band of the CCC itself; McBride takes the band of the lower one-sided 95% limit, which is stricter:
+%[text] A defensible write-up states the CCC, its confidence interval, the sample size, and the McBride (2005) interpretation band -- not just a bare number. McBride takes the band of the lower one-sided 95% confidence limit, not of the CCC itself. That limit is `LowerCI` at alpha = 0.10:
+oneSided = linCCC(deviceA, deviceB_biased, 0.10);
 fprintf("\nExample reportable sentence:\n");
-fprintf("""Agreement between Device A and Device B was %s (CCC = %.3f, 95%% CI [%.3f, %.3f], n = %d).""\n", ...
-    lower(string(interpretCCC(result2.ccc))), result2.ccc, result2.LowerCI, result2.UpperCI, result2.n);
+fprintf("""Device A and Device B showed %s (CCC = %.3f, 95%% CI [%.3f, %.3f], n = %d).""\n", ...
+    lower(string(mcBrideBand(oneSided.LowerCI))), result2.ccc, result2.LowerCI, result2.UpperCI, result2.n);
 %%
 %[text] ## Cross-references
 %[text] - `linCCC.m` docstring -- full formula and citation list
 %[text] - `doc/GettingStarted.m` -- basic usage and output interpretation
 %[text] - `doc/WhyValidatedAgainstR.m` -- validation against R's DescTools::CCC \
-function label = interpretCCC(ccc)
-%INTERPRETCCC McBride (2005) interpretation bands, for the reporting sentence above.
-if ccc > 0.99
+function label = mcBrideBand(lowerLimit)
+%MCBRIDEBAND McBride (2005) band of the lower one-sided 95% limit, for the reporting sentence above.
+if lowerLimit > 0.99
     label = "Almost perfect agreement";
-elseif ccc > 0.95
+elseif lowerLimit > 0.95
     label = "Substantial agreement";
-elseif ccc > 0.90
+elseif lowerLimit > 0.90
     label = "Moderate agreement";
 else
     label = "Poor agreement";

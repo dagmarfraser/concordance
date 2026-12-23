@@ -54,6 +54,12 @@ mutants = [ ...
  "no call",         C, """call """"""", """"""""""
  "no unix escape",  C, "replace(s, ""'"", ""'\''"")", "s"
  "backslashes kept",T, "replace(f, ""\"", ""/"")", "f"
+ "label from CCC",  L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = ccc;"
+ "label two-sided", L, "oneSidedLimit = tanh(Z - norminv(0.95) * seZ);", "oneSidedLimit = LowerCI;"
+ "no label check",  L, "if isnan(oneSidedLimit)", "if false"
+ "band 0.99",       L, "oneSidedLimit > 0.99", "oneSidedLimit > 0.98"
+ "band 0.95",       L, "oneSidedLimit > 0.95", "oneSidedLimit > 0.94"
+ "band 0.90",       L, "oneSidedLimit > 0.90", "oneSidedLimit > 0.89"
  "alpha not 1-a",   T, "conf.level = 1 - %.17g", "conf.level = 0.95 + 0*%.17g"];
 addpath(fullfile(copyFolder, "toolbox"));
 removePath = onCleanup(@() rmpath(fullfile(copyFolder, "toolbox")));
