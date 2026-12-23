@@ -58,7 +58,7 @@ Or download `Concordance.Toolbox.mltbx` and `installRelease.m` from the
 [Releases page](https://github.com/dagmarfraser/concordance/releases) into one
 folder, and run `installRelease("Concordance.Toolbox.mltbx")` there. It lists the
 earlier versions it finds and asks before it replaces them. After a double-click,
-MATLAB can keep both versions and go on using the old one.
+MATLAB can keep both versions and go on using the old one. Restart MATLAB afterwards.
 
 Needs MATLAB and the Statistics and Machine Learning Toolbox (`norminv`).
 The declared minimum release is R2025a. This version was tested on R2026a
